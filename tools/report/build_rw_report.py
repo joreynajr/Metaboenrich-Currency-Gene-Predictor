@@ -622,7 +622,7 @@ def build(out):
 <style>{CSS}</style></head><body><main>
 
 <header class="prose">
-  <div class="eyebrow">Metaboenrich · {esc(git_label())}</div>
+  <div class="eyebrow">MetaboCatalyst · {esc(git_label())}</div>
   <h1>Absorbing random walk: benchmark and published datasets</h1>
   <p class="lede">How well the experimental direction-respecting walk (<code>--mode walk</code>) finds the faulty enzyme under
   each orientation, compared with the current-flow method: first on the inborn-error benchmark, then on the lab's published

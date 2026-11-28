@@ -1,7 +1,7 @@
 # Decision log
 
-Methodological choices for Metaboenrich, with the evidence behind each. Newest
-decisions build on older ones; superseded entries are kept and marked.
+Methodological choices for MetaboCatalyst, with the evidence behind each (the earliest entries date from
+Metaboenrich, a separate project that shares this repository). Newest decisions build on older ones; superseded entries are kept and marked.
 "Decided by" names who made the call (DM = David Montefusco).
 
 ## Scope
@@ -437,7 +437,7 @@ numbers are now dropped, reason "D28: ...":
 The testable set goes from 95 units (67 primary, 66 clusters) to 82 (56 primary, 26
 non-primary, 54 clusters). `build_data_figures` now takes registry status as the source of
 membership. Results on the 95-unit set are kept for comparison in
-`results/_sensitivity_95_units_2026-11-24/`. Seven B rows with no recorded sample size
+`results/_out_of_date/_sensitivity_95_units_2026-11-24/`. Seven B rows with no recorded sample size
 (Du 2023 ×2, Hou 2017, Sebaa 2023, Sidorina 2024 ×3, Wangler 2018 group mean) cannot be
 checked; none is testable today.
 Item 2 (the metabolite minimum) is superseded by D29 the same day; item 1 stands.

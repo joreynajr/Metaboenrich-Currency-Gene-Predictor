@@ -543,14 +543,14 @@ def build(out):
     burrage_txt = "; ".join(f"{esc(r.Disease_Group)}: {fint(r.subjects)}" for _, r in burrage.iterrows())
     bench_uc = "; ".join(f"{esc(r.disorder)}: {r.patients}" for _, r in bench[bench.case.isin(["otc", "asld", "arg", "cit"])].iterrows())
 
-    page = f"""<title>Metaboenrich Testing Data</title>
+    page = f"""<title>MetaboCatalyst Testing Data</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap">
 <style>{CSS}</style>
 <main>
 <header class="prose">
-  <div class="eyebrow">Metaboenrich · testing data</div>
+  <div class="eyebrow">MetaboCatalyst · testing data</div>
   <h1>Testing data</h1>
   <p class="lede">What the method is tested on: which papers the data come from, which diseases they cover, how many
   patients each has, and how a metabolite counts as changed. Two collections, kept apart on purpose.</p>

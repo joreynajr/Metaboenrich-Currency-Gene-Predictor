@@ -4,7 +4,7 @@ Re-scores the main comparisons on every unit that was testable before D28 (the a
 minus the D28 sample-size drops, under metabolite floors 0-100 and under the D29 signal rule (>= 3
 significantly changed metabolites in the network). Reports every threshold; it does not pick one.
 
-    python tools/report/rule_sensitivity.py [--archive results/_sensitivity_95_units_2026-11-24]
+    python tools/report/rule_sensitivity.py [--archive results/_out_of_date/_sensitivity_95_units_2026-11-24]
 
 Writes results/rule_sensitivity.md.
 """
@@ -27,7 +27,7 @@ def wins(d, a, b):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--archive", default=str(ROOT / "results/_sensitivity_95_units_2026-11-24"))
+    p.add_argument("--archive", default=str(ROOT / "results/_out_of_date/_sensitivity_95_units_2026-11-24"))
     args = p.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
     arc = Path(args.archive)
