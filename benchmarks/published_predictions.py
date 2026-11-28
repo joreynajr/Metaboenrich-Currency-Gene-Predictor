@@ -46,7 +46,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from metaboenrich import __version__                       # noqa: E402
 from metaboenrich.__main__ import main as metaboenrich    # noqa: E402
 
-MASTER = Path.home() / "Desktop/Electrical Conductivity/Published Test Data/published_test_predictions.xlsx"
+MASTER = Path.home() / "Desktop/MetaboCatalyst/Electrical Conductivity/Metabolomics Published Test Data/published_test_predictions.xlsx"
 ID_TRANSLATION = Path.home() / "Documents/Github/Metaboenrich/src/Metaboenrich/data/id_translation.csv"
 MIN_METABOLITES = 3
 

@@ -20,7 +20,7 @@ from scipy import stats
 
 REPO = Path(__file__).resolve().parents[1]
 OUT = REPO / "results" / "metabolights_daa"
-DATA = Path.home() / "Desktop/Electrical Conductivity/Metabolights Benchmark Data"
+DATA = Path.home() / "Desktop/MetaboCatalyst/Electrical Conductivity/Metabolights Benchmark Data"
 REGISTRY = REPO / "benchmarks" / "data_registry.tsv"
 
 # (study, assay) -> (per-sample file, case group, control group, reason)

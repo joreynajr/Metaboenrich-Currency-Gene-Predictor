@@ -26,7 +26,7 @@ from pathlib import Path
 
 import pandas as pd
 
-DATA = Path.home() / "Desktop/Electrical Conductivity/Metabolights Benchmark Data"
+DATA = Path.home() / "Desktop/MetaboCatalyst/Electrical Conductivity/Metabolights Benchmark Data"
 FTP = "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/{}/{}"
 REPLICATE = re.compile(r"replicate", re.I)
 NOT_SAMPLE = re.compile(r"(^|[^a-z])(qc|pool(ed)?|blank|std|standard)([^a-z]|$)", re.I)

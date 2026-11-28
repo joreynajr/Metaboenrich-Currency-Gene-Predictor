@@ -45,7 +45,7 @@ from metaboenrich.walk import absorbing_walk                     # noqa: E402
 from null_calibration import KEYS, SCORES, Calibrator, registry_units   # noqa: E402
 
 RUN = Path("results/null_calibration/three_rule_decreased_measurable_kNone_n1000_exceed")
-UNIT_MASTER = Path.home() / "Desktop/Electrical Conductivity/unit_master_v2.csv"
+UNIT_MASTER = Path.home() / "Desktop/MetaboCatalyst/Electrical Conductivity/unit_master_v2.csv"
 PRIMARY = {"inherited defect", "gene removed or lost"}
 # One experiment (or shared samples) registered as two studies.
 MERGED = {"ST004490": "TIGAR (ST004490/ST004493)", "ST004493": "TIGAR (ST004490/ST004493)",

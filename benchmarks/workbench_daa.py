@@ -31,7 +31,7 @@ from scipy import stats
 
 REPO = Path(__file__).resolve().parents[1]
 OUT = REPO / "results" / "workbench_daa"
-DATA = Path(r"C:\Users\dmontefusco\Desktop\Electrical Conductivity\Metabolomics_Workbench_Data")
+DATA = Path(r"C:\Users\dmontefusco\Desktop\MetaboCatalyst\Electrical Conductivity\Metabolomics_Workbench_Data")
 PER_SAMPLE = DATA / "workbench_per_sample_data"
 MWTAB = DATA.parent / "workbench_data"
 REGISTRY = REPO / "benchmarks" / "data_registry.tsv"
