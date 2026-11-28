@@ -472,6 +472,34 @@ not Reafect's.
    `tools/null_calibration.py` MIN_METABOLITES) is a reporting subset about null reliability,
    not an inclusion rule; changing it needs a new null run.
 
+### D30. Walk vs Reafect: agreement and complementarity, how it is measured (2026-11-28, DM)
+The head-to-head says who ranks the causal gene higher, not whether the two methods agree or
+find different genes. `tools/report/method_agreement.py` -> `results/method_agreement/` adds
+that, from existing ranks only (`results/reafect_bench/units/`; nothing rerun). Choices:
+1. One list: every analysis uses the shared list of 1,060 genes both methods can rank
+   (`common_ranks.tsv.gz`, mid-ranks). An unscored gene, or every gene when a walk has no
+   sources, sits at the tied tail rank and counts as a miss; no unit is dropped. The own-list
+   to shared-list change is reported, not used.
+2. Rank difference: delta = rank Reafect - rank walk (> 0: walk better). Wilcoxon signed-rank
+   on non-zero deltas over the 75 units, repeated on per-cluster median deltas (52 clusters)
+   because comparisons from one study are not independent.
+3. Agreement: Spearman of the two causal-gene ranks; quadrants at top 10 and top 50.
+4. Complementarity: hit = causal gene's mid-rank <= k, k = 1, 5, 10, 50. "Either" = union.
+   Its gain over the better single method gets a 95% CI from 2,000 cluster bootstraps and is
+   set against what an uninformative second ranking would add, (1 - recall) k / 1,060.
+5. Shared high-ranking genes (beyond the causal gene): per unit, each method's top-k set
+   (k = 10, 50), keeping a tie group whole if it starts at or above rank k and never counting
+   the tied tail. Overlap = shared / smaller set; chance = two random sets of those sizes;
+   p = hypergeometric. Walk up vs walk down is the reference pair. A unit where a walk ranks
+   no gene is skipped for that pair; a walk that reaches very few genes (down: as few as 2)
+   gives small sets, so its overlap is noisy.
+6. Both orientations are always reported. "Best of up/down" takes the better walk rank after
+   seeing the causal gene: an oracle, labelled NOT blind, an upper bound for the blind merge
+   still to come, never a result.
+Group colours: gene loss (primary) vs inhibitor / gain of function (non-primary), Okabe-Ito
+green and reddish purple with circle / triangle markers, so they never reuse the walk-blue /
+Reafect-orange method colours.
+
 ## Open
 
 - Final score: mean of percentile ranks is a placeholder.
