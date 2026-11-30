@@ -593,6 +593,17 @@ move most (FASN, the causal gene in 9 comparisons, has 69 reactions). Judged on 
 an improvement needs confirming on new comparisons before it becomes the default.
 Correction: Reafect's stored EC rank (`reafect_causal_ec_rank`) is 0-based; on its own EC list
 the causal gene is at rank 1 in 6 comparisons, top 10 in 25, top 50 in 34.
+Result (2026-11-30): C0 reproduces the benchmark gene ranks in all 75 comparisons. C1 does not
+pass the rule (clusters 22-18 vs C0, p = 0.64; top 10 13 vs 12, top 50 23 vs 26, median rank 190
+vs 140) and loses to Reafect at gene level (16-34 clusters): averaging a family dilutes a gene
+whose signal sits in one reaction (ASS1 in citrullinaemia 3 -> 183). C2 and C3 beat C0 (43-0,
+40-6 clusters), but that comparison is partly mechanical: an entry rank cannot be worse than
+the gene rank, since merging only removes rivals. The rule's C0 comparison was therefore the
+wrong test for C2/C3; the meaningful one, also fixed above, is against Reafect's EC ranks: C2
+37-33 comparisons, 23-25 clusters (p = 0.89); top 1 6 vs 6, top 10 18 vs 25, top 50 35 vs 34,
+median rank 70 vs 65. C3 is no better than C2. Unscored entries rank just below the last scored
+one; C0/C1 keep the D30 tail mid-rank so that C0 reproduces the benchmark. Not adopted as the
+default yet: it changes what a rank means (entries, not genes) and needs confirming on new data.
 
 ## Open
 
