@@ -389,7 +389,7 @@ def success_bars(ax, o, col, title):
     ax.set_ylim(0, 1); ax.set_title(title, loc="left", fontsize=8)
 
 
-def fig8(o, out):
+def fig8(o, out, name="8_where_each_method_succeeds", level=None):
     fig = plt.figure(figsize=(16, 11))
     gs = fig.add_gridspec(3, 4, height_ratios=[1, 1, 1], hspace=0.75, wspace=0.28)
     axes = []
@@ -412,9 +412,17 @@ def fig8(o, out):
                      "comparisons\neach method ranked the causal gene above the other).\n"
                      "Groups are small and overlap (inborn errors are also\nthe body-fluid and inherited-defect groups), so "
                      "read\nthese as where to look, not as tests.", fontsize=7, transform=lg.transAxes, va="bottom")
-    fig.suptitle(f"Under which conditions does each method find the causal gene? ({len(o)} comparisons, shared list "
-                 "of 1,060 genes)", x=0.01, ha="left", weight="bold", y=0.96, fontsize=11)
-    save(fig, out, "8_where_each_method_succeeds")
+    fig.suptitle(f"Under which conditions does each method find the causal gene? ({len(o)} comparisons, " +
+                 (level or "shared list of 1,060 genes)"), x=0.01, ha="left", weight="bold",
+                 y=0.985 if level else 0.96, fontsize=11)
+    save(fig, out, name)
+
+
+def merged_ranks(oc, path):
+    """Walk ranks with genes that share their best reaction merged into one entry (D34 C2); Reafect's own EC ranks."""
+    m = pd.read_csv(path, sep="\t").set_index("label")
+    return oc.assign(**{"walk rank": oc.comparison.map(m.C2).values,
+                        "Reafect rank": oc.comparison.map(m["Reafect EC"]).values})
 
 
 def fig9(o, out):
@@ -475,6 +483,12 @@ def main(argv=None):
     fig7(g, out)
     oc = outcomes(pu, gt, g_rxn, graph, units, model, reg)
     fig8(oc, out)
+    merged = ROOT / "results/gene_consolidation/per_unit.tsv"
+    om = merged_ranks(oc, merged) if merged.exists() else None
+    if om is not None:
+        fig8(om, out, "8b_where_each_method_succeeds_merged",
+             "ranked as groups:\nwalk genes that share their best reaction merged into one entry (D34); Reafect "
+             "ranked by enzyme class, EC)")
     fig9(oc, out)
 
     with pd.ExcelWriter(out / "genes.xlsx") as xw:
@@ -527,6 +541,16 @@ def main(argv=None):
          f"{(d['walk rank'] <= 50).mean():.0%} | {(d['Reafect rank'] <= 50).mean():.0%} | "
          f"{int((d['walk rank'] < d['Reafect rank']).sum())} | {int((d['walk rank'] > d['Reafect rank']).sum())} |"
          for _, panels in SUCCESS_PANELS for col, _ in panels for k, d in oc.groupby(col)] + [""]
+    if om is not None:
+        L += ["## 6. The same, ranked as groups (D34)", "",
+              "`8b_where_each_method_succeeds_merged.png`: the walk's genes that share their best reaction count as one "
+              "entry; Reafect ranks its own enzyme classes (ECs). Same columns as section 5.", "",
+              "| condition | group | n | walk top 10 | Reafect top 10 | walk top 50 | Reafect top 50 | walk higher | "
+              "Reafect higher |", "|---|---|---|---|---|---|---|---|---|"] + \
+             [f"| {col} | {k} | {len(d)} | {(d['walk rank'] <= 10).mean():.0%} | {(d['Reafect rank'] <= 10).mean():.0%} | "
+              f"{(d['walk rank'] <= 50).mean():.0%} | {(d['Reafect rank'] <= 50).mean():.0%} | "
+              f"{int((d['walk rank'] < d['Reafect rank']).sum())} | {int((d['walk rank'] > d['Reafect rank']).sum())} |"
+              for _, panels in SUCCESS_PANELS for col, _ in panels for k, d in om.groupby(col)] + [""]
     (out / "summary.md").write_text("\n".join(L), encoding="utf-8")
     print(f"wrote {out}")
 
