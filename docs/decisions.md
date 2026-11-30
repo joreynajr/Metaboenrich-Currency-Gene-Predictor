@@ -499,6 +499,29 @@ that, from existing ranks only (`results/reafect_bench/units/`; nothing rerun). 
 Group colours: gene loss (primary) vs inhibitor / gain of function (non-primary), Okabe-Ito
 green and reddish purple with circle / triangle markers, so they never reuse the walk-blue /
 Reafect-orange method colours.
+Amended 2026-11-30: current flow joins the top-gene overlap (all six pairs of Reafect, walk up,
+walk down, flow) and a four-way chart (`four_way_overlap`) counts genes by which of the four
+top-50 lists hold them, over the comparisons where every method ranks genes.
+
+### D31. Profiling the genes each method picks (2026-11-30, DM)
+`tools/report/selection_profile.py` -> `results/selection_profile/` asks what kind of genes
+each method puts at the top, from existing ranks (network and metabolite roles rebuilt with the
+repository code; nothing reranked). Choices:
+1. Top 50 on the shared list (D30 tie rule). Per comparison and per pair Reafect vs one of ours,
+   each gene is "Reafect only", "both", "ours only" or "neither" (the background).
+2. Features: network (reactions per gene, summed metabolite degree of its reactions, contact
+   with a top-1% hub metabolite, isoenzyme partners, mitochondrial reaction); function
+   (majority Human-GEM subsystem; EC class from the SBML annotations, since the Reafect clone
+   is gone); data (hops on the metabolite-reaction graph to the nearest changed and measured
+   metabolite, reaction steps to the causal gene). Genes with no path count as missing.
+   Metabolites per reaction was dropped: it is 2 for nearly every reaction in the pruned graph.
+3. Statistics: average within comparison and category, median over comparisons; paired
+   Wilcoxon "ours only" vs "Reafect only". Subsystem shares are pooled and descriptive, since
+   genes repeat across comparisons.
+4. Data source: per-comparison Reafect-ours overlap (D30) by collection, sample matrix,
+   perturbation and number of changed metabolites. The test set has no B (published) units.
+5. Recurrence: how often a method puts the same gene in its top 50 across comparisons; a gene
+   in the top 50 of many unrelated comparisons reflects the method more than the data.
 
 ## Open
 

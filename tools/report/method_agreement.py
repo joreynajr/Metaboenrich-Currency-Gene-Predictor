@@ -214,7 +214,9 @@ def complementarity(u, out, n):
 
 # ---- 5. top-gene overlap ------------------------------------------------------------------------------------
 PAIRS = [("reafect", "walk_up", "Reafect vs walk ↑src"), ("reafect", "walk_down", "Reafect vs walk ↓src"),
-         ("walk_up", "walk_down", "walk ↑src vs walk ↓src (reference)")]
+         ("reafect", "flow", "Reafect vs current flow"), ("walk_up", "walk_down", "walk ↑src vs walk ↓src"),
+         ("walk_up", "flow", "walk ↑src vs current flow"), ("walk_down", "flow", "walk ↓src vs current flow")]
+FOUR = [("reafect", "Reafect"), ("walk_up", "Walk ↑src"), ("walk_down", "Walk ↓src"), ("flow", "Current flow")]
 
 
 def top_set(r, k):
@@ -248,8 +250,9 @@ def top_gene_overlap(u, c, out, n):
         units_no_shared_gene=("shared", lambda s: int((s == 0).sum()))).reset_index()
     summ["skipped (no sources)"] = summ.apply(lambda r: int(g[(g.pair == r.pair) & (g.k == r.k)].skipped.sum()), axis=1)
 
-    fig, axs = plt.subplots(1, 2, figsize=(10, 3.4), sharey=True)
+    fig, axs = plt.subplots(2, 1, figsize=(10, 6.8), sharey=True)
     for ax, k in zip(axs, (10, 50)):
+        ax.axvline(2.5, color=GREY, lw=0.6)
         for i, (_, _, lab) in enumerate(PAIRS):
             d = ok[(ok.pair == lab) & (ok.k == k)]
             jit = np.random.default_rng(i).uniform(-0.18, 0.18, len(d))
@@ -260,17 +263,59 @@ def top_gene_overlap(u, c, out, n):
             ax.plot([i - 0.3, i + 0.3], [d.overlap.median()] * 2, color=INK, lw=2)
             ax.plot([i - 0.3, i + 0.3], [d.chance.median()] * 2, color=GREY, lw=1, ls="--")
             ax.text(i + 0.33, d.overlap.median(), f"{d.overlap.median():.0%}", va="center", fontsize=7)
-        ax.set_xticks(range(len(PAIRS)), [p[2].replace(" (", "\n(").replace(" vs ", " vs\n", 1) for p in PAIRS])
+        ax.set_xticks(range(len(PAIRS)), [p[2].replace(" vs ", " vs\n", 1) for p in PAIRS])
         ax.set_xlim(-0.5, len(PAIRS) - 0.4); ax.set_ylim(-0.03, 1.03)
-        ax.set_title(f"top {k}", loc="left")
-    axs[0].set_ylabel("share of top-k genes also in the\nother method's top k (overlap coefficient)")
+        ax.set_title(f"top {k}" + ("    left: Reafect vs each of ours; right: our methods with each other" if k == 10
+                                   else ""), loc="left")
+        ax.set_ylabel("share of top-k genes also in the\nother method's top k (overlap coefficient)")
     h = legend_handles() + [plt.Line2D([], [], color=INK, lw=2, label="median"),
                             plt.Line2D([], [], color=GREY, lw=1, ls="--", label="expected by chance")]
-    fig.legend(handles=h, loc="lower left", bbox_to_anchor=(0.0, -0.1), ncol=4, frameon=False)
+    fig.legend(handles=h, loc="lower left", bbox_to_anchor=(0.0, -0.04), ncol=4, frameon=False)
     fig.suptitle(f"How many high-ranking genes the methods share, per comparison (shared list of {n} genes)",
-                 x=0.01, ha="left", weight="bold", y=1.03)
+                 x=0.01, ha="left", weight="bold", y=1.01)
+    fig.tight_layout()
     save(fig, out, "top_gene_overlap")
     return g, summ
+
+
+def four_way(u, c, out, k=50):
+    """Every gene in any of the four top-k lists, by which lists hold it; mean genes per comparison."""
+    pats = {}
+    used = 0
+    for unit in u.label:
+        sets = {m: top_set(c[f"{unit}|{m}"], k) for m, _ in FOUR}
+        if not all(sets.values()):
+            continue
+        used += 1
+        for g in set().union(*sets.values()):
+            key = tuple(g in sets[m] for m, _ in FOUR)
+            pats[key] = pats.get(key, 0) + 1
+    t = pd.DataFrame([{**{lab: k_[i] for i, (_, lab) in enumerate(FOUR)}, "genes per comparison": v / used}
+                      for k_, v in pats.items()]).sort_values("genes per comparison", ascending=False)
+    t["lists"] = t[[lab for _, lab in FOUR]].sum(axis=1)
+    fig = plt.figure(figsize=(10, 4.6))
+    ax = fig.add_axes([0.2, 0.42, 0.78, 0.5]); mx = fig.add_axes([0.2, 0.06, 0.78, 0.32], sharex=ax)
+    x = np.arange(len(t))
+    ax.bar(x, t["genes per comparison"], color=[INK if n_ == 4 else GREY if n_ == 1 else "#4d4d4d"
+                                               for n_ in t.lists], width=0.7)
+    for xi, v in zip(x, t["genes per comparison"]):
+        ax.text(xi, v + 0.3, f"{v:.1f}", ha="center", fontsize=6.8)
+    ax.set_ylabel(f"genes per comparison\n(mean over {used})"); ax.tick_params(axis="x", length=0, labelbottom=False)
+    for j, (_, lab) in enumerate(FOUR):
+        yy = len(FOUR) - 1 - j
+        on = t[lab].values
+        mx.scatter(x, [yy] * len(x), s=34, color=np.where(on, INK, "#dddddd"), zorder=3)
+        mx.text(-0.8, yy, lab, ha="right", va="center", fontsize=8)
+    for xi, row in zip(x, t[[lab for _, lab in FOUR]].values):
+        ys = [len(FOUR) - 1 - j for j, v in enumerate(row) if v]
+        if len(ys) > 1:
+            mx.plot([xi, xi], [min(ys), max(ys)], color=INK, lw=1.2)
+    mx.set_ylim(-0.6, len(FOUR) - 0.4); mx.axis("off")
+    ax.set_xlim(-0.6, len(t) - 0.4)
+    fig.suptitle(f"Which of the four top-{k} lists each gene is in (black bar: all four; light: one list only); "
+                 f"comparisons where every method ranks genes: {used}", x=0.01, ha="left", weight="bold")
+    save(fig, out, "four_way_overlap")
+    return t.drop(columns="lists"), used
 
 
 # ---- summary ------------------------------------------------------------------------------------------------
@@ -312,6 +357,7 @@ def main(argv=None):
     rho, quads = rank_agreement(u, out, n)
     comp = complementarity(u, out, n)
     per, ov = top_gene_overlap(u, c, out, n)
+    four, n4 = four_way(u, c, out)
     u.assign(delta_up=u.R - u.up, delta_down=u.R - u.down, delta_best=u.R - u.best)[
         ["label", "cluster", "primary", "causal_genes", "R", "up", "down", "best", "delta_up", "delta_down",
          "delta_best"]].rename(columns={"R": "rank_reafect", "up": "rank_walk_up", "down": "rank_walk_down",
@@ -320,7 +366,7 @@ def main(argv=None):
     comp.to_csv(out / "complementarity.tsv", sep="\t", index=False)
     per.to_csv(out / "top_gene_overlap_per_unit.tsv", sep="\t", index=False)
 
-    L = ["# Walk vs Reafect: agreement and complementarity (D30)", "",
+    L = ["# MetaboCatalyst: walk, current flow and Reafect, agreement and complementarity (D30)", "",
          f"{len(u)} comparisons ({int(u.primary.sum())} gene loss, {int((~u.primary).sum())} inhibitor / gain of "
          f"function; {u.cluster.nunique()} clusters). All ranks are on the shared list of {n} genes that both "
          "methods can rank (`results/reafect_bench/units/common_ranks.tsv.gz`); a gene a method leaves unscored, "
@@ -345,8 +391,12 @@ def main(argv=None):
          "that starts at or above rank k is kept whole (Reafect ties genes that share an EC number), so a set can "
          "be a little larger than k; the tied tail of unscored genes is never counted. Overlap = shared genes / the "
          "smaller set; chance = the overlap expected from two random sets of those sizes; p = hypergeometric. "
-         "Walk ↑src vs walk ↓src is a reference for how alike two of our own rankings are. Comparisons where a "
-         "walk ranks no gene (no sources: every gene tied) are skipped.", "", md_table(ov), ""]
+         "The pairs among our own three methods are the reference for how alike two of our rankings are. "
+         "Comparisons where a method ranks no gene (no sources: every gene tied) are skipped.", "", md_table(ov), "",
+         "## 6. All four top-50 lists together", "",
+         f"Figure: `four_way_overlap.png`. Over the {n4} comparisons where all four methods rank genes: the mean "
+         "number of genes per comparison in each combination of lists (True = in that method's top 50).", "",
+         md_table(four, "{:.1f}"), ""]
     (out / "summary.md").write_text("\n".join(L), encoding="utf-8")
     print(f"wrote {out}")
 
