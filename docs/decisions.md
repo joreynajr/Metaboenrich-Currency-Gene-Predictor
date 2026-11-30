@@ -523,6 +523,19 @@ repository code; nothing reranked). Choices:
 5. Recurrence: how often a method puts the same gene in its top 50 across comparisons; a gene
    in the top 50 of many unrelated comparisons reflects the method more than the data.
 
+### D32. Walk up vs Reafect only: which genes each picks, and whether connectedness decides it (2026-11-30, DM)
+Walk sources = increased is the walk that competes with Reafect (D30: 34-39 comparisons, p =
+0.95; walk down loses 26-49), so `tools/report/walk_up_vs_reafect.py` ->
+`results/walk_up_vs_reafect/` narrows D31 to that pair, with plain-language titles and the
+gene names (`genes.xlsx`). Groups per comparison: walk only, both, Reafect only, not picked
+(top 50, D30 tie rule). Distances are given in reactions (0 = the enzyme uses the metabolite).
+Evidence that connectedness drives a pick: genes split into fifths by connectedness (reactions
+the enzyme carries out; summed degree of its metabolites); the chance of being picked per fifth,
+with 95% CIs from 500 cluster bootstraps, overall and separately for genes that do and do not use
+a changed metabolite. Holding closeness to the data fixed this way stands in for a regression
+(statsmodels is not installed) and reads more directly. A per-comparison Spearman of rank vs
+connectedness, among the genes each method scored, backs it up.
+
 ## Open
 
 - Final score: mean of percentile ranks is a placeholder.
