@@ -535,6 +535,14 @@ with 95% CIs from 500 cluster bootstraps, overall and separately for genes that 
 a changed metabolite. Holding closeness to the data fixed this way stands in for a regression
 (statsmodels is not installed) and reads more directly. A per-comparison Spearman of rank vs
 connectedness, among the genes each method scored, backs it up.
+Amended 2026-11-30: figures 1-7 describe every top-50 pick; figures 8-9 describe only the causal
+gene, one row per comparison (all 75), by data source, sample, perturbation, number of changed
+metabolites (thirds), the causal gene's reactions and metabolite busyness (thirds), whether its
+enzyme uses a changed metabolite, whether Reafect can score it, and its pathway (Human-GEM
+subsystem folded into six keyword groups). Shown: share with the causal gene in the top 10 / 50
+and walk-higher vs Reafect-higher counts. Groups are small and overlap (inborn errors = body fluid
+= inherited defect; 9 of 10 lipid comparisons are FASN inhibitors), so they show where to look,
+not tests.
 
 ## Open
 

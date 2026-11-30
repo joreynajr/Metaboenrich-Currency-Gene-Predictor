@@ -40,7 +40,11 @@ plt.rcParams.update({"font.family": "Arial", "font.size": 8, "text.color": INK, 
 
 def save(fig, out, name):
     for ext in ("png", "svg"):
-        fig.savefig(out / f"{name}.{ext}", dpi=200, bbox_inches="tight", pad_inches=0.12)
+        try:
+            fig.savefig(out / f"{name}.{ext}", dpi=200, bbox_inches="tight", pad_inches=0.12)
+        except OSError:                                   # open in a viewer on Windows: write beside it
+            fig.savefig(out / f"{name}_new.{ext}", dpi=200, bbox_inches="tight", pad_inches=0.12)
+            print(f"{name}.{ext} is locked (open?); wrote {name}_new.{ext}")
     plt.close(fig)
 
 

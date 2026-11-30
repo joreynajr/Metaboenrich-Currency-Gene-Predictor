@@ -23,6 +23,7 @@ Reads results/reafect_bench/units/ and results/method_agreement/; rebuilds the n
 metabolite roles with the repository code (nothing reranked); writes results/walk_up_vs_reafect/.
 """
 import argparse
+import textwrap
 from pathlib import Path
 
 import matplotlib
@@ -301,6 +302,150 @@ def fig7(g, out, n=15):
     save(fig, out, "7_recurring_genes")
 
 
+# ---- where each method succeeds: one row per comparison, described by its causal gene and its data ----------
+PATHWAY_GROUPS = [
+    ("nucleotide", ("purine", "pyrimidine", "nucleotide")),
+    ("lipid / fatty acid", ("fatty", "lipid", "carnitine", "cholesterol", "sphingo", "glycerophospho", "bile",
+                            "steroid", "acylglyceride", "beta oxidation", "ketone", "eicosanoid")),
+    ("cofactor / vitamin", ("vitamin", "folate", "thiamine", "biotin", "riboflavin", "nicotinate", "pantothenate",
+                            "porphyrin", "heme", "coenzyme", "retinol", "one carbon", "ubiquinone")),
+    ("central carbon / TCA", ("glycolysis", "tricarboxylic", "pentose", "oxidative phosphorylation", "pyruvate",
+                              "propanoate", "butanoate", "fructose", "galactose", "starch", "glyoxylate", "c5-branched",
+                              "inositol")),
+    ("amino acid / urea", ("amino", "alanine", "arginine", "glycine", "serine", "cysteine", "methionine", "lysine",
+                           "tyrosine", "phenylalanine", "tryptophan", "valine", "leucine", "isoleucine", "histidine",
+                           "glutamate", "aspartate", "urea", "proline", "glutathione", "taurine")),
+]
+
+
+def pathway_group(s):
+    s = str(s).lower()
+    return next((g for g, keys in PATHWAY_GROUPS if any(k in s for k in keys)), "other")
+
+
+def thirds(v, labels):
+    return pd.qcut(v.rank(method="first"), 3, labels=labels).astype(str)
+
+
+def outcomes(pu, gt, g_rxn, graph, units, model, reg):
+    ens = {s: e for e, s in model.genes.items()}
+    rows = []
+    for r in pu.itertuples():
+        u = units[r.label]
+        changed = set(u["sources"]) | set(u["targets"])
+        cg = [ens[s] for s in r.causal_genes.split(";") if s in ens and s in set(gt.symbol)]
+        f = gt.loc[cg]
+        hop_c = distances(graph, g_rxn, cg, changed)
+        hop_m = distances(graph, g_rxn, cg, u["measured"])
+        rows.append({"comparison": r.label, "cluster": r.cluster, "causal gene": r.causal_genes.replace(";", ", "),
+                     "collection": r.collection, "perturbation": r.perturbation, "n_changed": len(changed),
+                     "pathway": f.subsystem.iloc[0], "pathway group": pathway_group(f.subsystem.iloc[0]),
+                     "reactions": f.n_reactions.mean(), "busyness": f.hub_sum.mean(),
+                     "uses a changed metabolite": bool((hop_c == 1).any()),
+                     "uses a measured metabolite": bool((hop_m == 1).any()),
+                     "Reafect can score it": bool(r.causal_scored_by_reafect),
+                     "walk rank": r.walk_up_common_rank, "Reafect rank": r.reafect_common_rank})
+    o = pd.DataFrame(rows).merge(reg[["label", "sample_matrix"]], left_on="comparison", right_on="label",
+                                 how="left").drop(columns="label")
+    o["sample_matrix"] = o.sample_matrix.fillna("not recorded").replace("", "not recorded")
+    o["data source"] = o.collection.map({"A_inborn_errors": "inborn-error patients", "C_workbench": "Workbench",
+                                         "D_metabolights": "MetaboLights"})
+    o["reactions (thirds)"] = thirds(o.reactions, ["few", "some", "many"])
+    o["busyness (thirds)"] = thirds(o.busyness, ["quiet", "medium", "busy"])
+    o["changed metabolites (thirds)"] = thirds(o.n_changed, ["few", "some", "many"])
+    return o
+
+
+SUCCESS_PANELS = [
+    ("Where the data come from", [("data source", "data source"), ("sample_matrix", "sample"),
+                                  ("perturbation", "perturbation"),
+                                  ("changed metabolites (thirds)", "how many metabolites changed")]),
+    ("The causal gene's network position", [("reactions (thirds)", "reactions its enzyme carries out"),
+                                            ("busyness (thirds)", "how busy its metabolites are"),
+                                            ("uses a changed metabolite", "its enzyme uses a changed metabolite"),
+                                            ("Reafect can score it", "Reafect can score it (EC in its modules)")]),
+    ("The causal gene's function", [("pathway group", "pathway")]),
+]
+
+
+def success_bars(ax, o, col, title):
+    cats = [c_ for c_ in (["few", "some", "many"] if "(thirds)" in col and "busy" not in col else
+                          ["quiet", "medium", "busy"] if "busy" in col else
+                          o[col].value_counts().index.tolist())]
+    x = np.arange(len(cats))
+    for j, (rank, c_) in enumerate([("walk rank", WCOL), ("Reafect rank", RCOL)]):
+        t50 = [(o[o[col] == k][rank] <= 50).mean() for k in cats]
+        t10 = [(o[o[col] == k][rank] <= 10).mean() for k in cats]
+        xx = x + (j - 0.5) * 0.36
+        ax.bar(xx, t50, 0.34, color=c_, alpha=0.35, edgecolor=c_)
+        ax.bar(xx, t10, 0.34, color=c_)
+    labels = []
+    for k in cats:
+        d = o[o[col] == k]
+        w, r = int((d["walk rank"] < d["Reafect rank"]).sum()), int((d["walk rank"] > d["Reafect rank"]).sum())
+        name = textwrap.fill(str(k).replace("_", " "), 13)
+        labels.append(f"{name}\nn = {len(d)}\n{w}–{r}")
+    ax.set_xticks(x, labels, fontsize=6.5)
+    ax.set_ylim(0, 1); ax.set_title(title, loc="left", fontsize=8)
+
+
+def fig8(o, out):
+    fig = plt.figure(figsize=(16, 11))
+    gs = fig.add_gridspec(3, 4, height_ratios=[1, 1, 1], hspace=0.75, wspace=0.28)
+    axes = []
+    for row, (block, panels) in enumerate(SUCCESS_PANELS):
+        for j, (col, title) in enumerate(panels):
+            ax = fig.add_subplot(gs[row, j] if col != "pathway group" else gs[row, :3])
+            success_bars(ax, o, col, title)
+            if j == 0:
+                ax.set_ylabel("share of comparisons with the\ncausal gene in the top 10 (solid)\nor top 50 (pale)",
+                              fontsize=7.5)
+                ax.text(0, 1.22, block, transform=ax.transAxes, fontsize=9.5, weight="bold")
+            axes.append(ax)
+    lg = fig.add_subplot(gs[2, 3]); lg.axis("off")
+    h = [matplotlib.patches.Patch(color=WCOL, label="walk ↑src, top 10"),
+         matplotlib.patches.Patch(color=WCOL, alpha=0.35, label="walk ↑src, top 50"),
+         matplotlib.patches.Patch(color=RCOL, label="Reafect, top 10"),
+         matplotlib.patches.Patch(color=RCOL, alpha=0.35, label="Reafect, top 50")]
+    lg.legend(handles=h, frameon=False, fontsize=8, loc="upper left")
+    lg.text(0, 0.05, "Under each pair of bars: number of comparisons, then\nwalk higher – Reafect higher (how many "
+                     "comparisons\neach method ranked the causal gene above the other).\n"
+                     "Groups are small and overlap (inborn errors are also\nthe body-fluid and inherited-defect groups), so "
+                     "read\nthese as where to look, not as tests.", fontsize=7, transform=lg.transAxes, va="bottom")
+    fig.suptitle(f"Under which conditions does each method find the causal gene? ({len(o)} comparisons, shared list "
+                 "of 1,060 genes)", x=0.01, ha="left", weight="bold", y=0.96, fontsize=11)
+    save(fig, out, "8_where_each_method_succeeds")
+
+
+def fig9(o, out):
+    order = [g for g, _ in PATHWAY_GROUPS][::-1] + ["other"]
+    o = o.assign(_g=o["pathway group"].map({g: i for i, g in enumerate(order)})).sort_values(
+        ["_g", "Reafect rank"], ascending=[True, False]).reset_index(drop=True)
+    fig, ax = plt.subplots(figsize=(10, 0.2 * len(o) + 1.8))
+    y = np.arange(len(o))
+    for i, r in o.iterrows():
+        ax.plot([r["walk rank"], r["Reafect rank"]], [i, i], color="#cfcfcf", lw=1, zorder=1)
+    ax.scatter(o["walk rank"], y, s=22, color=WCOL, zorder=3, label="walk ↑src")
+    ax.scatter(o["Reafect rank"], y, s=22, color=RCOL, zorder=3, label="Reafect")
+    unsc = o[~o["Reafect can score it"]]
+    ax.scatter(unsc["Reafect rank"], unsc.index, s=34, facecolor="none", edgecolor=INK, lw=0.8, zorder=4,
+               label="Reafect cannot score this gene")
+    ax.axvline(10, color=GREY, lw=0.6, ls=":"); ax.axvline(50, color=GREY, lw=0.6, ls="--")
+    ax.set_xscale("log"); ax.set_xlim(0.8, 1300)
+    ax.set_yticks(y, [f"{r['causal gene']}  ·  {r['data source']}  ·  {r.comparison[:28]}" for _, r in o.iterrows()],
+                  fontsize=6)
+    ax.set_ylim(-0.7, len(o) - 0.3)
+    for g, d in o.groupby("pathway group", sort=False):
+        ax.axhline(d.index.min() - 0.5, color=INK, lw=0.5)
+        ax.text(1150, d.index.max(), g, ha="right", va="top", fontsize=8, weight="bold")
+    ax.set_xlabel("rank of the causal gene (log scale; dotted: top 10, dashed: top 50; left is better)")
+    ax.legend(frameon=False, fontsize=7.5, loc="upper left", bbox_to_anchor=(0, -0.035), ncol=3)
+    ax.set_title("Every comparison: the causal gene, where its data come from, and both methods' ranks, grouped by "
+                 "pathway.\nA walk dot near 530 with no line to the left means the walk had no increased "
+                 "metabolites to start from.", loc="left", fontsize=9, weight="bold")
+    save(fig, out, "9_every_comparison")
+
+
 def main(argv=None):
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("--units", default=str(ROOT / "results/reafect_bench/units"))
@@ -328,8 +473,12 @@ def main(argv=None):
                                                                          on="label", how="right")
     o = fig6(pu, pd.read_csv(Path(args.agreement) / "top_gene_overlap_per_unit.tsv", sep="\t"), reg, out)
     fig7(g, out)
+    oc = outcomes(pu, gt, g_rxn, graph, units, model, reg)
+    fig8(oc, out)
+    fig9(oc, out)
 
     with pd.ExcelWriter(out / "genes.xlsx") as xw:
+        oc.drop(columns="cluster").to_excel(xw, "causal gene per comparison", index=False)
         g.reset_index().rename(columns={"gene": "ensembl"}).to_excel(xw, "per gene", index=False)
         t[t.group != "not picked"][["comparison", "symbol", "group", "walk rank", "Reafect rank", "subsystem",
                                     "n_reactions", "hub_sum", "uses a changed metabolite",
@@ -367,7 +516,17 @@ def main(argv=None):
         ["", "Overlap of the two top-50 lists by data source (`6_agreement_by_data_source.png`):", ""] + \
         [f"- {k.replace(chr(10), ' ')}: median {v.median():.2f} (n = {len(v)})"
          for k, v in o.groupby("data source").overlap] + \
-        ["", "## 4. Recurring genes", "", "`7_recurring_genes.png`; full counts in `genes.xlsx`, sheet \"per gene\".", ""]
+        ["", "## 4. Recurring genes", "", "`7_recurring_genes.png`; full counts in `genes.xlsx`, sheet \"per gene\".", "",
+         "## 5. Where each method finds the causal gene", "",
+         "One row per comparison, described by its causal gene and its data (`8_where_each_method_succeeds.png`, "
+         "`9_every_comparison.png`; sheet \"causal gene per comparison\"). Figures 1-7 use every top-50 pick; these "
+         "two use only the causal gene. Groups are small and overlap, so they show where to look, not tests.", "",
+         "| condition | group | n | walk top 10 | Reafect top 10 | walk top 50 | Reafect top 50 | walk higher | "
+         "Reafect higher |", "|---|---|---|---|---|---|---|---|---|"] + \
+        [f"| {col} | {k} | {len(d)} | {(d['walk rank'] <= 10).mean():.0%} | {(d['Reafect rank'] <= 10).mean():.0%} | "
+         f"{(d['walk rank'] <= 50).mean():.0%} | {(d['Reafect rank'] <= 50).mean():.0%} | "
+         f"{int((d['walk rank'] < d['Reafect rank']).sum())} | {int((d['walk rank'] > d['Reafect rank']).sum())} |"
+         for _, panels in SUCCESS_PANELS for col, _ in panels for k, d in oc.groupby(col)] + [""]
     (out / "summary.md").write_text("\n".join(L), encoding="utf-8")
     print(f"wrote {out}")
 
