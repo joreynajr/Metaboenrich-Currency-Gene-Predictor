@@ -71,6 +71,8 @@ def entry_level(d, common):
     """Genes on the shared list picked by the same key form one entry; entries ranked by score; unscored just
     below the last scored entry."""
     d = d[d.gene.isin(set(common))]
+    if d.empty:                                          # nothing scored: all tied, as C0 (not rank 1)
+        return pd.Series((len(common) + 1) / 2.0, index=common), 0
     first = d.drop_duplicates("key")                     # d is sorted best first, so this is entry order
     erank = {k: i + 1 for i, k in enumerate(first.key)}
     r = {g: erank[k] for g, k in zip(d.gene, d.key)}
