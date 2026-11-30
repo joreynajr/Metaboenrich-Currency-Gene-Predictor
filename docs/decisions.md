@@ -544,6 +544,27 @@ and walk-higher vs Reafect-higher counts. Groups are small and overlap (inborn e
 = inherited defect; 9 of 10 lipid comparisons are FASN inhibitors), so they show where to look,
 not tests.
 
+### D33. Walk with signed effect size: variants fixed before running (2026-11-30, DM)
+Reafect leads at the top 10 (D30: 22 vs 12 comparisons on the shared list) and is fed a signed
+z for every measured metabolite; the walk uses only significant metabolites (p < alpha, plus
+|log2FC| >= 1 on inborn errors), weighted by |log2FC|, with every target absorbing fully.
+`tools/signed_walk.py` -> `results/signed_walk/` tests whether giving the walk the same
+information helps. Walk sources = increased; network, gene step and shared-list scoring
+unchanged. z = sign(log2FC) * Phi^-1(1 - p/2), as Reafect's input (for inborn errors from the
+BH-adjusted group p the pipeline already has). Variants, fixed here before any result:
+- V0 current: sources = significant increases, weight |log2FC|; targets = significant
+  decreases, full absorption (recomputed through the same path as the others).
+- V1: as V0 but weight |z|.
+- V2: sources = every measured metabolite with z > 0, weight z; targets = significant
+  decreases, full absorption (no targets: measured non-sources absorb, as now).
+- V3: sources = every z > 0, weight z; targets = every z < 0, partial absorption
+  a = 1 - exp(-kappa |z|), kappa = ln 2 / 1.96 (a target at p = 0.05 absorbs half).
+Reported for every variant: top-1/10/50 counts, wins vs V0 and vs Reafect per comparison and
+per cluster. Rule: a variant counts as an improvement only if it beats V0 at the cluster level
+(two-sided sign test on clusters whose median rank changes, p < 0.05). Because the variants are
+judged on the test set, any improvement still needs confirming on comparisons not used here
+before it becomes the default.
+
 ## Open
 
 - Final score: mean of percentile ranks is a placeholder.
