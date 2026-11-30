@@ -569,6 +569,31 @@ is worse than V0 at the cluster level: V1 8-22 clusters (p = 0.016), V2 10-37 (p
 13-37 (p = 0.001). Top 10: V0 12, V1 8, V2 9, V3 6 (Reafect 22). Reafect's top-10 lead is not
 explained by the information it receives; the walk stays as it is (V0).
 
+### D34. Consolidating the walk's gene step after scoring: variants fixed before running (2026-11-30, DM)
+A gene takes its best reaction's score (scoring.gene_table), and Human-GEM writes one reaction per
+acyl chain and compartment (CPT1A 104 reactions in 3 gene combinations, ACSL1 147 in 7, FASN 69
+in 5), so many-reaction genes get many draws (D32). Separately, genes sharing reactions crowd the
+top (7 NT5 genes in the walk's top 50). Reafect ranks KEGG ECs, one generic reaction per step
+(median 1 per EC) and takes each EC's best (reaction, map) score. `tools/gene_consolidation.py`
+-> `results/gene_consolidation/` changes only the step from reaction scores to the ranking; the
+network and the walk (V0, D33) are unchanged. Variants:
+- C0 current: gene = its best reaction's final score (ties: total current). Must reproduce V0.
+- C1 reaction families: a gene's scored reactions are grouped by (the reaction's gene set, its
+  Human-GEM subsystem); a family scores the mean final score of its scored members; the gene
+  takes its best family.
+- C2 merged genes: genes (on the shared list) whose best reaction is the same reaction become one
+  ranked entry; the causal gene's rank is its entry's rank among entries.
+- C3 both: C1 scores, then genes whose best family is the same family become one entry.
+Unscored genes or entries rank just below the last scored one. C0 and C1 are compared with
+Reafect's shared-list gene ranks (D30); C2 and C3 with Reafect's own EC ranks (one entry per EC,
+1-based), the like-for-like level. Rule as D33: a variant improves on C0 only if it wins at the
+cluster level (two-sided sign test on clusters whose median rank changes, p < 0.05); reported:
+top 1/10/50, wins vs C0 and vs Reafect per comparison and per cluster, and the causal genes that
+move most (FASN, the causal gene in 9 comparisons, has 69 reactions). Judged on the test set, so
+an improvement needs confirming on new comparisons before it becomes the default.
+Correction: Reafect's stored EC rank (`reafect_causal_ec_rank`) is 0-based; on its own EC list
+the causal gene is at rank 1 in 6 comparisons, top 10 in 25, top 50 in 34.
+
 ## Open
 
 - Final score: mean of percentile ranks is a placeholder.
