@@ -564,6 +564,10 @@ per cluster. Rule: a variant counts as an improvement only if it beats V0 at the
 (two-sided sign test on clusters whose median rank changes, p < 0.05). Because the variants are
 judged on the test set, any improvement still needs confirming on comparisons not used here
 before it becomes the default.
+Result (2026-11-30): V0 recomputed matches the benchmark in 75 of 75 comparisons. Every variant
+is worse than V0 at the cluster level: V1 8-22 clusters (p = 0.016), V2 10-37 (p = 1e-4), V3
+13-37 (p = 0.001). Top 10: V0 12, V1 8, V2 9, V3 6 (Reafect 22). Reafect's top-10 lead is not
+explained by the information it receives; the walk stays as it is (V0).
 
 ## Open
 
