@@ -112,9 +112,12 @@ def main(argv=None):
             if x is None:
                 row[v] = r.walk_up_common_rank
                 continue
-            s = x["ranks"][v].reindex(common).astype(float)
+            full = x["ranks"][v]
+            s = full.reindex(common).astype(float)
             sr = pd.Series(rankdata(s.values, method="average"), index=common)
             row[v] = min(sr[e] for e in ce)
+            tail = (full == full.max()).sum() > 1                         # unscored genes share the tail rank
+            row[f"{v} causal scored"] = any(not (tail and full[e] == full.max()) for e in ce)
         rows.append(row)
     d = pd.DataFrame(rows)
     d.to_csv(out / "per_unit.tsv", sep="\t", index=False)
