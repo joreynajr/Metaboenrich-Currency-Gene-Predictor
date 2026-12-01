@@ -666,6 +666,31 @@ p = 1). Top 10 stays 12-13 for every L (Reafect 22), also where the causal enzym
 metabolite (10-12 of 36 vs Reafect 20). Route length is not what separates the walk from Reafect
 near the data; the leak is kept as an option (default 0) for the simulation-derived value.
 
+### D37. Local evidence and the walk side by side, neither above the other (2026-12-01, DM)
+Where the causal enzyme uses a changed metabolite, the one-hop neighbour baseline already beats the
+walk (median 19 vs 39; Reafect 6); where it does not, only the walk finds anything (D35/D36). A
+strict tier (genes touching a hit first) would push the walk's own top genes below every touching
+gene (median 121 per comparison), burying what the network adds, so it is not tested. Instead each
+gene keeps its better evidence. `tools/fusion_walk.py` -> `results/fusion_walk/`, from the stored
+shared-list ranks (results/reafect_bench/units/common_ranks.tsv.gz): walk = walk_up, local = the
+one-hop neighbour (genes touching no hit have no local rank). Rules fixed here:
+- F1 better rank: a gene is ordered by min(walk rank, local rank), ties by the other rank. A gene
+  at walk rank r moves down by at most min(r, number of touching genes) places.
+- F2 reciprocal rank fusion: 1/(60 + walk rank) + 1/(60 + local rank) (local term 0 without a
+  local rank); 60 is the published default (Cormack et al. 2009), not fitted.
+Rule as D33: a rule improves on the walk only if it wins at the cluster level (two-sided sign test,
+p < 0.05). Reported: top 1/10/50, against the walk, the neighbour and Reafect, by perturbation and
+by whether the causal enzyme uses a changed metabolite (the cost where it does not is the check that
+the network's contribution is kept). A signed local score (substrate up / product down) may replace
+the neighbour later as its own variant. Judged on the test set, so not a default until confirmed.
+Result (2026-12-01): neither rule passes; both are worse than the walk at the cluster level (F1 13-35,
+p = 0.002; F2 15-33, p = 0.013) although they place more causal genes in the top 10 (F1 16, F2 15,
+walk 12, Reafect 22) and halve the median rank (F1 74, F2 91, walk 140). The split is clean: where
+the causal enzyme uses a changed metabolite F1 is better in 18 and worse in 14 (median gain 157
+places, median loss 8); where it does not, F1 is worse in 38 of 39, by a median 26 places (e.g.
+OTC 25 -> 59), because touching genes now share the top. Big gains in few comparisons, small losses
+in most: the sign test counts the losses.
+
 ## Open
 
 - Final score: mean of percentile ranks is a placeholder.
