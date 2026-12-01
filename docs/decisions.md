@@ -691,6 +691,31 @@ places, median loss 8); where it does not, F1 is worse in 38 of 39, by a median 
 OTC 25 -> 59), because touching genes now share the top. Big gains in few comparisons, small losses
 in most: the sign test counts the losses.
 
+### D38. One-hop that rewards a block pattern (2026-12-01, DM)
+The D37 neighbour gives a local rank to every gene beside any hit (median 121 per comparison),
+whatever the direction, so many compete with the walk's own picks. Here a reaction scores the block
+pattern on its own metabolites, as Reafect's rule without its pathway spreading: substrate side
+sum of x minus product side sum of x, with sides read in the direction the network allows (a
+backward-only reaction swaps them); reversible reactions take the absolute value. A gene takes its
+best reaction; genes scoring <= 0 have no local rank. Network, metabolite mapping and gene list as
+the walk (three_rule network, shared list). `tools/signed_local.py` -> `results/signed_local/`.
+- N1 hits only: x = +|log2FC| for a significant increase, -|log2FC| for a significant decrease
+  (the walk's own inputs), 0 otherwise.
+- N2 every measured metabolite: x = z = sign(log2FC) * Phi^-1(1 - p/2), as Reafect's input (D33).
+Each is reported alone and fused with the walk by D37's F1 (better rank) and F2 (reciprocal rank
+fusion, k = 60). Rule as D37: a fused ranking improves on the walk only if it wins at the cluster
+level (two-sided sign test, p < 0.05); reported by perturbation and by whether the causal enzyme
+uses a changed metabolite, with the number of genes given a local rank. Not a default until
+confirmed on new comparisons.
+Result (2026-12-01): genes given a local rank, median N1 82, N2 296. Alone, N1 matches Reafect where
+the causal enzyme uses a changed metabolite (top 10 19 vs 20 of 36, top 50 27 vs 27, median 6.5 vs
+6): Reafect's lead there is reproduced by the local block-pattern rule without pathway spreading.
+Fused, N1 + walk by better rank: top 1 6, top 10 21, top 50 32 (walk 4/12/26, Reafect 3/22/34),
+level with Reafect at the cluster level (22-27, p = 0.57). No fused ranking passes the rule against
+the walk (clusters N1 F1 12-33, N1 F2 15-31, N2 F1 16-32, N2 F2 18-30): as in D37, where the causal
+enzyme uses no changed metabolite the fused rank is a little worse in most comparisons (median 371
+-> 391 for N1 F1), and the sign test counts those.
+
 ## Open
 
 - Final score: mean of percentile ranks is a placeholder.
