@@ -640,6 +640,31 @@ does not help. S3 passes (25-7 clusters, p = 0.002; 33-9 comparisons), but only 
 The veto removes a median of 1,174 scored one-way reactions per comparison. It does not close the
 top-10 gap where the causal enzyme uses a changed metabolite (10 of 36 vs Reafect 20). One one-way
 reaction carried traffic in opposite directions in the two runs (expected 0; not investigated).
+Follow-up: S2 and S3 leave the causal gene unscored in the same 9 comparisons where S0 scores it,
+including three propionate-pathway disorders S0 ranked well (cob 95, pa 162, mma 261). Set aside.
+
+### D36. Dissipation: a walk that leaks with distance (2026-12-01, DM)
+Reafect's z-scores decay per step (a, b, c, fitted on its 72 patients: Bongaerts 2022 section 3.1);
+the walk has no decay, so a long route to a target carries as much as a short one. Here every walk
+step survives with probability 1 - eps (walk.py `leak`: Q is scaled by 1 - eps; walkers that leak are
+lost, and scores are conditioned on reaching a target, as for dead ends). A reaction step is two walk
+steps, so eps is set by L, the number of reaction steps after which half the walkers remain:
+eps = 1 - 0.5^(1 / 2L). Grid fixed here, not fitted: L = 1, 2, 4, 8, 16, and no leak (current).
+A principled value (kinetic simulations, Joaquin) may replace the grid later; until then no single
+L is chosen by looking at results. `tools/leak_walk.py` -> `results/leak_walk/`; walk sources =
+increased, everything else as D33 V0.
+Rule: each L is reported against no leak (cluster sign test). The honest estimate is leave-one-
+cluster-out: for each cluster, the L (including no leak) with the lowest mean log2 cluster-median
+rank on the other clusters is used for that cluster. Leaking improves the walk only if that
+selected walk beats no leak at the cluster level (two-sided sign test, p < 0.05); a single L is
+also reported as passing only at p < 0.01 (five values tested). Reported as D35: top 1/10/50, by
+perturbation and by whether the causal enzyme uses a changed metabolite, and against Reafect.
+Judged on the test set, so not a default until confirmed on new comparisons.
+Result (2026-12-01): no leak reproduces the benchmark in 75 of 75. No L improves on no leak (clusters
+15-27, 18-22, 18-22, 18-22, 20-18 for L = 1..16); the leave-one-cluster-out walk ties it (20-19,
+p = 1). Top 10 stays 12-13 for every L (Reafect 22), also where the causal enzyme uses a changed
+metabolite (10-12 of 36 vs Reafect 20). Route length is not what separates the walk from Reafect
+near the data; the leak is kept as an option (default 0) for the simulation-derived value.
 
 ## Open
 

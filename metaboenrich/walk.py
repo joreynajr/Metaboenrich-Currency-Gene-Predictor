@@ -159,12 +159,14 @@ class WalkPrep:
     S_fwd: object
     G: object
     k_of: dict
+    leak: float = 0.0
 
 
-def prepare_walk(graph, targets, absorb_p, ws=None):
+def prepare_walk(graph, targets, absorb_p, ws=None, leak=0.0):
     """The target side of the walk: absorption, live states, the LU of I - Q
     and h. absorb_p: {target: absorption probability}. ws: walk_states(graph),
-    passed in to reuse it across target sets."""
+    passed in to reuse it across target sets. leak: probability a walker is
+    lost at each step (D36), so long routes carry less than short ones."""
     targets = list(targets)
     n, m_edges = graph.n, len(graph.edges)
     ws = ws if ws is not None else walk_states(graph)
@@ -178,7 +180,7 @@ def prepare_walk(graph, targets, absorb_p, ws=None):
     outdeg = np.bincount(ws.arc_u, minlength=ws.n_states)
     keep = live[ws.arc_u] & live[ws.arc_v]
     au, av, ae, asg = ws.arc_u[keep], ws.arc_v[keep], ws.arc_edge[keep], ws.arc_sign[keep]
-    q = (1.0 - absorb[au]) / outdeg[au]                       # Q_uv on live arcs
+    q = (1.0 - leak) * (1.0 - absorb[au]) / outdeg[au]        # Q_uv on live arcs
 
     live_idx = np.flatnonzero(live)
     pos = np.full(ws.n_states, -1)
@@ -198,10 +200,11 @@ def prepare_walk(graph, targets, absorb_p, ws=None):
     G = sp.csr_matrix((absorb[tgt_states], ([k_of[t] for t in ws.node[tgt_states]], tgt_states)),
                       shape=(len(targets), ws.n_states))      # absorption at each target
     return WalkPrep(ws, targets, absorb, tgt_states, live_idx, pos, au, av, ae, asg, q, h, lu,
-                    absB_T, M, S_fwd, G, k_of)
+                    absB_T, M, S_fwd, G, k_of, leak)
 
 
-def absorbing_walk(graph, sources, targets, phi, kappa=None, tau=0.5, ground=None, chunk=128, prep=None):
+def absorbing_walk(graph, sources, targets, phi, kappa=None, tau=0.5, ground=None, chunk=128, prep=None,
+                   leak=0.0):
     """Run the absorbing walk. Returns a FlowResult, so scoring is shared with
     current_flow.
 
@@ -210,6 +213,7 @@ def absorbing_walk(graph, sources, targets, phi, kappa=None, tau=0.5, ground=Non
     ground: optional node list for one-sided data. With no targets, the ground
             nodes absorb every walker; with no sources, walkers start evenly
             from the ground nodes.
+    leak:   probability a walker is lost at each step (D36); 0 = no decay.
     prep:   prepare_walk(...) for these targets and the same absorption, to
             reuse its LU across source sets (null permutations); rebuilt if
             the targets differ. The caller keeps the targets' phi unchanged.
@@ -237,8 +241,8 @@ def absorbing_walk(graph, sources, targets, phi, kappa=None, tau=0.5, ground=Non
     real_sources = sources if one_sided != "ground releases" else []
 
     n, m_edges = graph.n, len(graph.edges)
-    if prep is None or prep.targets != list(targets):
-        prep = prepare_walk(graph, targets, absorb_p)
+    if prep is None or prep.targets != list(targets) or prep.leak != leak:
+        prep = prepare_walk(graph, targets, absorb_p, leak=leak)
     ws, absorb, tgt_states, live_idx, pos = prep.ws, prep.absorb, prep.tgt_states, prep.live_idx, prep.pos
     au, av, ae, asg, q, h, lu, k_of = prep.au, prep.av, prep.ae, prep.asg, prep.q, prep.h, prep.lu, prep.k_of
 
