@@ -609,6 +609,38 @@ no shared-list gene at all (ST003488_AN005726 TDO2, ST003365_AN005515 FASN), bec
 the last entry" is rank 1 when there are none. Such comparisons now get the shared-list mid-rank,
 as C0 does; the figures above are after the fix (before: top 1 6, top 10 18, clusters 23-25).
 
+### D35. Negative evidence from the mirrored walk: variants fixed before running (2026-12-01, DM)
+Reafect scores a reaction by adding evidence that fits a block (substrate up, product down) and
+subtracting evidence against it (substrate down, product up); reversible reactions take |SR|
+(Reafect.py process_patient). The walk (sources = increased) follows reaction directions but only
+adds: contradicting data gives a reaction no current, never less than no data. The mirrored walk
+(sources = decreased, targets = increased) carries current through a one-way reaction only for
+the contradicting pattern, so subtracting it is a negative-evidence term built from runs we have.
+`tools/net_evidence_walk.py` -> `results/net_evidence_walk/`. Inputs, network, gene step and
+shared-list scoring as D33 V0. Per reaction, up = net forward traffic of the walk with sources =
+increased, down = the same for the mirrored walk (same metabolites and weights, roles swapped).
+- S0 current: the walk's final score (V0).
+- S1 net traffic, up only: score = |up|. Control for S2: same quantity, no subtraction.
+- S2 up minus down: one-way reaction |up| - |down|; reversible |up - down| (on a reversible
+  reaction the two runs cross in opposite directions for the same pattern, so the difference adds
+  them; the absolute value as Reafect, since its orientation is arbitrary).
+- S3 current score with a veto: S0, but a one-way reaction with |down| > |up| is unscored.
+Reactions scoring <= 0 are unscored (the tail, as for reactions without current). A comparison with
+no increased or no decreased metabolites has no mirrored run; there S2 = S1 and S3 = S0.
+Rule as D33: a variant improves on S0 only if it wins at the cluster level (two-sided sign test on
+clusters whose median rank changes, p < 0.05); S2 vs S1 isolates the subtraction. Reported: top
+1/10/50, wins vs S0 and Reafect per comparison and cluster, and both by perturbation and by whether
+the causal enzyme uses a changed metabolite; a variant that wins overall but loses the walk's lead
+on gene loss (D32) is reported as such. Judged on the test set, so not a default until confirmed
+on new comparisons.
+Result (2026-12-01): S0 reproduces the benchmark in 75 of 75; 69 comparisons have a mirrored run.
+S1 and S2 do not pass the rule (22-20, 24-20 clusters vs S0; S2 vs S1 19-22): the subtraction itself
+does not help. S3 passes (25-7 clusters, p = 0.002; 33-9 comparisons), but only below the top: top
+1/10/50 unchanged (4/12/26), median rank 140 -> 133, and against Reafect 20-29 clusters (S0 21-29).
+The veto removes a median of 1,174 scored one-way reactions per comparison. It does not close the
+top-10 gap where the causal enzyme uses a changed metabolite (10 of 36 vs Reafect 20). One one-way
+reaction carried traffic in opposite directions in the two runs (expected 0; not investigated).
+
 ## Open
 
 - Final score: mean of percentile ranks is a placeholder.
