@@ -136,6 +136,21 @@ def _can_reach(n_states, arc_u, arc_v, goals):
     return seen
 
 
+def _distance(n_states, arc_u, arc_v, goals):
+    """Fewest walk steps from each state to a state in `goals` (inf if none)."""
+    pred = sp.csr_matrix((np.ones(len(arc_u)), (arc_v, arc_u)), shape=(n_states, n_states))
+    dist = np.full(n_states, np.inf)
+    dist[goals] = 0
+    queue = deque(int(g) for g in goals)
+    while queue:
+        x = queue.popleft()
+        for p in pred.indices[pred.indptr[x]:pred.indptr[x + 1]]:
+            if dist[p] == np.inf:
+                dist[p] = dist[x] + 1
+                queue.append(p)
+    return dist
+
+
 @dataclass
 class WalkPrep:
     """Everything absorbing_walk computes from the graph and the targets alone
@@ -160,13 +175,16 @@ class WalkPrep:
     G: object
     k_of: dict
     leak: float = 0.0
+    shortest: bool = False
 
 
-def prepare_walk(graph, targets, absorb_p, ws=None, leak=0.0):
+def prepare_walk(graph, targets, absorb_p, ws=None, leak=0.0, shortest=False):
     """The target side of the walk: absorption, live states, the LU of I - Q
     and h. absorb_p: {target: absorption probability}. ws: walk_states(graph),
     passed in to reuse it across target sets. leak: probability a walker is
-    lost at each step (D36), so long routes carry less than short ones."""
+    lost at each step (D36), so long routes carry less than short ones.
+    shortest: walkers only take steps one closer to the nearest absorbing
+    target (D40); a walker passing a partially absorbing target is lost."""
     targets = list(targets)
     n, m_edges = graph.n, len(graph.edges)
     ws = ws if ws is not None else walk_states(graph)
@@ -175,10 +193,15 @@ def prepare_walk(graph, targets, absorb_p, ws=None, leak=0.0):
     tgt_states = np.flatnonzero(ws.arrival & np.isin(ws.node, targets))
     absorb[tgt_states] = [absorb_p[t] for t in ws.node[tgt_states]]
     goals = tgt_states[absorb[tgt_states] > 0]
-    live = _can_reach(ws.n_states, ws.arc_u, ws.arc_v, goals) if len(goals) else np.zeros(ws.n_states, bool)
-
-    outdeg = np.bincount(ws.arc_u, minlength=ws.n_states)
-    keep = live[ws.arc_u] & live[ws.arc_v]
+    if shortest:
+        dist = _distance(ws.n_states, ws.arc_u, ws.arc_v, goals) if len(goals) else np.full(ws.n_states, np.inf)
+        live = np.isfinite(dist)
+        keep = live[ws.arc_u] & (dist[ws.arc_v] == dist[ws.arc_u] - 1)
+        outdeg = np.bincount(ws.arc_u[keep], minlength=ws.n_states)
+    else:
+        live = _can_reach(ws.n_states, ws.arc_u, ws.arc_v, goals) if len(goals) else np.zeros(ws.n_states, bool)
+        outdeg = np.bincount(ws.arc_u, minlength=ws.n_states)
+        keep = live[ws.arc_u] & live[ws.arc_v]
     au, av, ae, asg = ws.arc_u[keep], ws.arc_v[keep], ws.arc_edge[keep], ws.arc_sign[keep]
     q = (1.0 - leak) * (1.0 - absorb[au]) / outdeg[au]        # Q_uv on live arcs
 
@@ -200,11 +223,11 @@ def prepare_walk(graph, targets, absorb_p, ws=None, leak=0.0):
     G = sp.csr_matrix((absorb[tgt_states], ([k_of[t] for t in ws.node[tgt_states]], tgt_states)),
                       shape=(len(targets), ws.n_states))      # absorption at each target
     return WalkPrep(ws, targets, absorb, tgt_states, live_idx, pos, au, av, ae, asg, q, h, lu,
-                    absB_T, M, S_fwd, G, k_of, leak)
+                    absB_T, M, S_fwd, G, k_of, leak, shortest)
 
 
 def absorbing_walk(graph, sources, targets, phi, kappa=None, tau=0.5, ground=None, chunk=128, prep=None,
-                   leak=0.0):
+                   leak=0.0, shortest=False):
     """Run the absorbing walk. Returns a FlowResult, so scoring is shared with
     current_flow.
 
@@ -214,7 +237,8 @@ def absorbing_walk(graph, sources, targets, phi, kappa=None, tau=0.5, ground=Non
             nodes absorb every walker; with no sources, walkers start evenly
             from the ground nodes.
     leak:   probability a walker is lost at each step (D36); 0 = no decay.
-    prep:   prepare_walk(...) for these targets and the same absorption, to
+    shortest: walkers keep to shortest routes to the targets (D40).
+    prep:  prepare_walk(...) for these targets and the same absorption, to
             reuse its LU across source sets (null permutations); rebuilt if
             the targets differ. The caller keeps the targets' phi unchanged.
 
@@ -241,8 +265,8 @@ def absorbing_walk(graph, sources, targets, phi, kappa=None, tau=0.5, ground=Non
     real_sources = sources if one_sided != "ground releases" else []
 
     n, m_edges = graph.n, len(graph.edges)
-    if prep is None or prep.targets != list(targets) or prep.leak != leak:
-        prep = prepare_walk(graph, targets, absorb_p, leak=leak)
+    if prep is None or prep.targets != list(targets) or prep.leak != leak or prep.shortest != shortest:
+        prep = prepare_walk(graph, targets, absorb_p, leak=leak, shortest=shortest)
     ws, absorb, tgt_states, live_idx, pos = prep.ws, prep.absorb, prep.tgt_states, prep.live_idx, prep.pos
     au, av, ae, asg, q, h, lu, k_of = prep.au, prep.av, prep.ae, prep.asg, prep.q, prep.h, prep.lu, prep.k_of
 

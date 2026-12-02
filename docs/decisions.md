@@ -743,6 +743,25 @@ either bin reach p <= 0.05, about what chance gives, and the causal gene's media
 bin 1 and 0.26 in bin 2. Ranking by p throws away what the raw scores knew: the block score puts
 the causal gene in bin 1's top 10 in 19 of 48 comparisons, the merged list keeps 9 of them.
 
+### D40. Walk on shortest routes only (2026-12-02, DM)
+The walk spreads traffic over every route from the increased to the decreased metabolites, so
+detours and hubs share the score with the direct corridor. Here a walker may only take a step that
+brings it one step closer to the nearest target (distance counted on the walk's own directed
+states, so reaction direction and the no-immediate-reversal rule still hold); at each state it
+splits evenly over those steps. Everything else as the benchmark walk (sources = increased, weight
+|log2FC|, full absorption, one-sided units absorb at the measured metabolites, three_rule network,
+shared list). One variant, no parameter, so nothing is selected on the test set.
+`metaboenrich/walk.py` (`shortest=True`), `tools/shortest_walk.py` -> `results/shortest_walk/`.
+Rule as D33: improves on the walk only if it wins at the cluster level (two-sided sign test,
+p < 0.05). Reported: top 1/10/20/50 and median, against the walk and Reafect, on all 75
+comparisons and without Reafect's own 15 inborn-error groups, and by D39 bin of the causal gene.
+Result (2026-12-02): does not pass; worse than the walk. Top 1/10/20/50 = 3/9/12/15, median 543
+(walk 4/12/14/26, 140); against the walk 14-34 clusters (p = 0.006), without Reafect's own groups
+12-21 (p = 0.16). Shortest routes put traffic on a median 43 genes per comparison (walk 882); the
+causal gene gets none in 57 of 75 comparisons (walk 11). The causal reaction is rarely on the
+most direct corridor between the increased and decreased metabolites, so the detours the walk
+keeps carry real signal. The ordinary walk recomputed alongside matches the stored ranks in 75/75.
+
 ## Open
 
 - Final score: mean of percentile ranks is a placeholder.
