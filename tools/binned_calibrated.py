@@ -160,6 +160,7 @@ def main(argv=None):
     pd.concat({l: df[["p", "merged"]] for l, df in per.items()}, axis=1).to_csv(out / "ranks.tsv.gz", sep="\t")
     d.to_csv(out / "per_unit.tsv", sep="\t", index=False)
     figures(d, out, args.perms)
+    bins_figure(per, d, pu, ens, out)
     (out / "summary.md").write_text(summary(d, args.perms), encoding="utf-8")
     print((out / "summary.md").read_text(encoding="utf-8"))
 
@@ -208,6 +209,64 @@ def figures(d, out, perms):
     ax.set_title("Where each causal gene lands", fontsize=9, loc="left")
     save(fig, out, "2_causal_p_by_bin")
     plt.close(fig)
+
+
+def bins_figure(per, d, pu, ens, out):
+    """Per bin: its size, the p-values of all its genes and of the causal genes, and the causal gene's rank
+    within the bin by p and by raw score. Writes 3_bins.png/.svg and bins.md."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from method_agreement import INK, GREY, save
+    allp, causal = {1: [], 2: []}, {1: [], 2: []}
+    for r in pu.itertuples():
+        df = per[r.label]
+        ce = [e for e in (ens.get(s) for s in r.causal_genes.split(";")) if e in df.index]
+        c = df.loc[ce].sort_values("merged").index[0]
+        for b in (1, 2):
+            g = df[df["bin"] == b]
+            allp[b].append(g.p.to_numpy())
+            if df.at[c, "bin"] == b:
+                by_p = int((g.merged < df.at[c, "merged"]).sum()) + 1           # merged order within the bin
+                causal[b].append((df.at[c, "p"], by_p, df.at[c, "rank in bin"], len(g)))
+    edges = np.linspace(0, 1, 21)
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.9), sharey=True)
+    L = ["# Bin 1 and bin 2 separately (D39)", "",
+         "Rank in bin by p: the gene's place among its own bin's genes sorted by permutation p (ties by raw score). "
+         "Rank in bin by raw score: block score (bin 1) or walk (bin 2) alone.", "",
+         "| | bin 1: touches a measured metabolite | bin 2: network only |", "|---|---|---|"]
+    stats = {}
+    for ax, b, colour in ((axes[0], 1, "#08519c"), (axes[1], 2, "#6baed6")):
+        p = np.concatenate(allp[b]); cp = np.array([x[0] for x in causal[b]])
+        sizes = np.array([len(x) for x in allp[b]])
+        ax.hist(p, edges, weights=np.full(len(p), 100 / len(p)), color="#d9d9d9", edgecolor="white",
+                label="all genes in the bin")
+        ax.hist(cp, edges, weights=np.full(len(cp), 100 / len(cp)), histtype="step", color=colour, lw=2,
+                label=f"causal genes ({len(cp)})")
+        ax.axhline(5, color=INK, lw=0.7, ls="--")
+        ax.text(1.0, 5.6, "no signal (5% per bar)", ha="right", fontsize=6.5)
+        ax.set_title(f"Bin {b}: {'touches a measured metabolite' if b == 1 else 'network only'}\n"
+                     f"{np.median(sizes):.0f} genes per comparison (range {sizes.min()}-{sizes.max()})",
+                     fontsize=8, loc="left")
+        ax.set_xlabel("permutation p")
+        for s in ("top", "right"):
+            ax.spines[s].set_visible(False)
+        ax.legend(frameon=False, fontsize=7, loc="upper center")
+        byp, raw = np.array([x[1] for x in causal[b]]), np.array([x[2] for x in causal[b]])
+        stats[b] = [f"{np.median(sizes):.0f} ({sizes.min()}-{sizes.max()})", str(len(cp)),
+                    f"{(p <= 0.05).mean():.1%}", f"{(cp <= 0.05).mean():.0%} ({int((cp <= 0.05).sum())})",
+                    f"{np.median(cp):.2g}", f"{int((byp <= 10).sum())} / {int((byp <= 50).sum())} / {np.median(byp):g}",
+                    f"{int((raw <= 10).sum())} / {int((raw <= 50).sum())} / {np.median(raw):g}"]
+    axes[0].set_ylabel("% of genes")
+    save(fig, out, "3_bins")
+    plt.close(fig)
+    for i, name in enumerate(["genes per comparison, median (range)", "comparisons whose causal gene is here",
+                              "all genes with p <= 0.05", "causal genes with p <= 0.05", "causal gene median p",
+                              "causal gene rank in bin by p: top 10 / top 50 / median",
+                              "causal gene rank in bin by raw score: top 10 / top 50 / median"]):
+        L.append(f"| {name} | {stats[1][i]} | {stats[2][i]} |")
+    (out / "bins.md").write_text("\n".join(L) + "\n", encoding="utf-8")
+    print("\n".join(L))
 
 
 def summary(d, perms):
