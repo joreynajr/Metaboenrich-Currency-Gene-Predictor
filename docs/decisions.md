@@ -785,6 +785,24 @@ Leave-one-cluster-out picks cap 12 for all 52 clusters, so it equals cap 12 and 
 p = 0.30). Cutting only very long routes (over 12 reactions) may help a little; the grid stops
 at 12, so a longer cap would be a new, separately fixed test.
 
+### D42. Where the step cap stops helping (2026-12-02, DM)
+D41's best cap was its largest, 12, and no cap is the plain walk, so performance must turn
+somewhere above 12 if there is a peak. Caps fixed here: L = 2, 4, 6, 8, 10, 12, 14, 16, 20, 24,
+32, 48 reactions, and no cap (2-12 rerun so one run holds the whole curve). Nothing else changes
+from D41. `tools/budget_walk.py --caps ...` -> `results/budget_curve/`. Reported as a curve of
+top 10, top 50, median rank and clusters better/worse than the uncapped walk against L, on all 75
+and without Reafect's own groups. The tipping point is read from the curve, not tested; the honest
+estimate is again leave-one-cluster-out over all twelve caps and no cap, passing only if it beats
+the uncapped walk at the cluster level (p < 0.05). Judged on the test set.
+Result (2026-12-02): there is a turn, but a broad plateau, not a sharp peak. Caps 2-6 lose badly
+(median ~530); performance climbs to cap 10-12, stays level to about 20 (top 50 = 30 for caps
+8-20; median 113-126; top 10 13-15), then drifts back to the uncapped walk by 48 (median 150, top
+10 11, top 50 26; walk 140, 12, 26). Best single cap 12 (median 113, top 10 15, clusters 28-17 vs
+the walk, p = 0.14); without Reafect's own groups also 12 (22-10, p = 0.050). Leave-one-cluster-out
+picks 14 for 48 of 52 clusters (16 for 3, 12 for 1) and does not pass: 24-20, p = 0.65 (against
+Reafect 21-30, p = 0.26). Routes longer than about 20 reactions add a little noise; trimming them
+helps a little, not significantly on 52 clusters.
+
 ## Open
 
 - Final score: mean of percentile ranks is a placeholder.

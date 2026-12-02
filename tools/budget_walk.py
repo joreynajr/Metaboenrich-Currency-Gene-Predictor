@@ -4,8 +4,10 @@ Settings fixed in D41; the unbudgeted walk is recomputed alongside as a check. L
 per held-out cluster from the others, as D36.
 
     python tools/budget_walk.py [--workers 4]
+    python tools/budget_walk.py --caps 2 4 6 8 10 12 14 16 20 24 32 48 --out results/budget_curve    (D42)
 
-Writes results/budget_walk/: ranks.tsv.gz, per_unit.tsv, summary.md, 1_by_setting.png/.svg.
+Writes results/budget_walk/: ranks.tsv.gz, per_unit.tsv, summary.md, 1_by_setting.png/.svg; with --caps, caps only
+and 2_curve.png/.svg as well.
 """
 import argparse
 import os
@@ -26,7 +28,10 @@ SETTINGS = {"walk": None, **{f"cap {L}": ("steps", L) for L in (2, 4, 6, 8, 12)}
 _W = {}
 
 
-def _init():
+def _init(caps=None):
+    if caps:
+        SETTINGS.clear()
+        SETTINGS.update({"walk": None, **{f"cap {L}": ("steps", L) for L in caps}})
     os.chdir(ROOT)
     from correction_eval import Evaluator
     from metaboenrich.daa import load_name_bridge
@@ -68,7 +73,11 @@ def main(argv=None):
     a.add_argument("--units", default=str(ROOT / "results/reafect_bench/units"))
     a.add_argument("--out", default=str(ROOT / "results/budget_walk"))
     a.add_argument("--workers", type=int, default=4)
+    a.add_argument("--caps", type=int, nargs="+", help="caps only, in reactions (D42)")
     args = a.parse_args(argv)
+    if args.caps:
+        SETTINGS.clear()
+        SETTINGS.update({"walk": None, **{f"cap {L}": ("steps", L) for L in args.caps}})
     out = Path(args.out); out.mkdir(parents=True, exist_ok=True)
     U = Path(args.units)
     pu = pd.read_csv(U / "per_unit.tsv", sep="\t")
@@ -77,7 +86,7 @@ def main(argv=None):
     ens = {}
     for e, s in sym.items():
         ens.setdefault(s, e)
-    with ProcessPoolExecutor(args.workers, initializer=_init) as ex:
+    with ProcessPoolExecutor(args.workers, initializer=_init, initargs=(args.caps,)) as ex:
         res = dict(ex.map(run_unit, list(pu.label)))
     shared, rows = {}, []
     for r in pu.itertuples():
@@ -96,6 +105,8 @@ def main(argv=None):
     pd.DataFrame(shared).rename_axis("ensembl_id").to_csv(out / "ranks.tsv.gz", sep="\t")
     d.to_csv(out / "per_unit.tsv", sep="\t", index=False)
     figure(d, out)
+    if args.caps:
+        curve(d, out, args.caps)
     (out / "summary.md").write_text(summary(d, picks), encoding="utf-8")
     print((out / "summary.md").read_text(encoding="utf-8"))
 
@@ -123,9 +134,45 @@ def figure(d, out):
     plt.close(fig)
 
 
+def curve(d, out, caps):
+    """D42: top 10, top 50, median and clusters better/worse than the uncapped walk, against the cap."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from method_agreement import INK, GREY, save
+    caps = sorted(caps)
+    x = list(range(len(caps))) + [len(caps) + 0.6]                # last point: no cap (the walk)
+    labels = [str(c) for c in caps] + ["none"]
+    fig, axes = plt.subplots(1, 3, figsize=(7.6, 2.6))
+    for name, g, colour in (("all 75", d, "#08519c"), ("without Reafect's own 15", d[~d.reafect_own], "#6baed6")):
+        cols = [f"cap {c}" for c in caps] + ["walk"]
+        axes[0].plot(x, [(g[c] <= 10).sum() for c in cols], "o-", color=colour, ms=3, label=name)
+        axes[0].plot(x, [(g[c] <= 50).sum() for c in cols], "s--", color=colour, ms=3)
+        axes[1].plot(x, [g[c].median() for c in cols], "o-", color=colour, ms=3)
+        net = []
+        for c in cols[:-1]:
+            _, _, _, cw, cl, _ = paired(g, c, "walk")
+            net.append(cw - cl)
+        axes[2].plot(x[:-1], net, "o-", color=colour, ms=3)
+    axes[0].set_ylabel("causal gene in top 10 (solid)\nor top 50 (dashed)")
+    axes[1].set_ylabel("median rank (lower is better)")
+    axes[2].set_ylabel("studies better minus worse\nthan the uncapped walk")
+    axes[2].axhline(0, color=GREY, lw=0.6)
+    axes[0].legend(frameon=False, fontsize=6.5)
+    for ax in axes:
+        ax.set_xticks(x, labels, fontsize=6.5)
+        ax.set_xlabel("cap (reactions)")
+        for s in ("top", "right"):
+            ax.spines[s].set_visible(False)
+    fig.tight_layout()
+    save(fig, out, "2_curve")
+    plt.close(fig)
+
+
 def summary(d, picks):
     cols = list(SETTINGS) + ["LOCO", "Reafect"]
-    L = ["# MetaboCatalyst: walk with a step budget (D41)", "",
+    caps_only = all(n == "walk" or n.startswith("cap") for n in SETTINGS)
+    L = ["# MetaboCatalyst: " + ("where the step cap stops helping (D42)" if caps_only else "walk with a step budget (D41)"), "",
          f"Shared list of 1,060 genes; lower rank is better. Unbudgeted walk recomputed vs stored ranks: identical in "
          f"{int((d.walk == d['stored walk']).sum())} of {len(d)}. Leave-one-cluster-out picks: "
          + ", ".join(f"{k} {v}" for k, v in picks.items()) + ".", ""]
