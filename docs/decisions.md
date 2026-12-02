@@ -762,6 +762,29 @@ causal gene gets none in 57 of 75 comparisons (walk 11). The causal reaction is 
 most direct corridor between the increased and decreased metabolites, so the detours the walk
 keeps carry real signal. The ordinary walk recomputed alongside matches the stored ranks in 75/75.
 
+### D41. Walk with a step budget: a cap, or slack over the shortest route (2026-12-02, DM)
+D40 relaxed. Only walkers absorbed at a target within a budget count; the walk is otherwise the
+benchmark walk (all routes, even split, conditioned on success), computed exactly step by step.
+A reaction is two walk steps. Grid fixed here:
+- cap: within L reactions, L = 2, 4, 6, 8, 12 (one budget for every source);
+- slack: within the source's shortest route plus s reactions, s = 1, 2, 4, 8 (D40 is roughly s = 0).
+With no budget limit the code reproduces the walk (max difference 3e-11 on two units).
+`metaboenrich/walk.py` (`horizon=("steps", L)` / `("slack", s)`), `tools/budget_walk.py` ->
+`results/budget_walk/`. Rule as D36: each setting against the walk (cluster sign test; a single
+setting passes only at p < 0.01, nine tested). The honest estimate is leave-one-cluster-out: per
+held-out cluster, the setting among the nine and the unbudgeted walk with the lowest mean log2
+cluster-median rank on the other clusters; that walk passes only if it beats the unbudgeted walk at
+the cluster level (p < 0.05). Reported on all 75 and without Reafect's own 15 groups, and against
+Reafect. Judged on the test set, so not a default until confirmed on new comparisons.
+Result (2026-12-02): does not pass. Unbudgeted walk reproduces the stored ranks in 75/75. Tight
+budgets lose (cap 2: clusters 13-34 vs the walk; slack 1: 15-32), as D40. The largest cap is best:
+cap 12 top 1/10/20/50 = 3/15/17/30, median 113 (walk 4/12/14/26, 140; Reafect 3/22/28/34, 107),
+clusters 28-17 vs the walk (p = 0.14; without Reafect's own groups 22-10, p = 0.050).
+Leave-one-cluster-out picks cap 12 for all 52 clusters, so it equals cap 12 and does not pass
+(p = 0.14); against Reafect 22-28 (p = 0.48). Slack is no better than a cap (slack 8: 27-19,
+p = 0.30). Cutting only very long routes (over 12 reactions) may help a little; the grid stops
+at 12, so a longer cap would be a new, separately fixed test.
+
 ## Open
 
 - Final score: mean of percentile ranks is a placeholder.

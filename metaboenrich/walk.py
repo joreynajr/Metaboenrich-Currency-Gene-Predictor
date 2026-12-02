@@ -226,8 +226,58 @@ def prepare_walk(graph, targets, absorb_p, ws=None, leak=0.0, shortest=False):
                     absB_T, M, S_fwd, G, k_of, leak, shortest)
 
 
+def _horizons(prep, sources, horizon):
+    """Per source, the most walk steps a counted walker may take (D41). horizon = ("steps", L): L reactions
+    (2 steps each: into the reaction, out to a metabolite); ("slack", s): the source's shortest route plus s
+    reactions. None for a source with no route."""
+    kind, x = horizon
+    if kind == "steps":
+        return {s: 2 * int(x) for s in sources}
+    if kind != "slack":
+        raise ValueError(horizon)
+    goals = prep.tgt_states[prep.absorb[prep.tgt_states] > 0]
+    dist = _distance(prep.ws.n_states, prep.ws.arc_u, prep.ws.arc_v, goals)
+    return {s: (None if not np.isfinite(dist[s]) else int(dist[s]) + 2 * int(x)) for s in sources}
+
+
+def _reach_within(prep, t_max):
+    """g[k] over live states: probability of absorption within k more steps, k = 0..t_max."""
+    nl = len(prep.live_idx)
+    Q = sp.csr_matrix((prep.q, (prep.pos[prep.au], prep.pos[prep.av])), shape=(nl, nl))
+    a = prep.absorb[prep.live_idx]
+    g = np.zeros((t_max + 1, nl))
+    g[0] = a
+    for k in range(1, t_max + 1):
+        g[k] = a + Q @ g[k - 1]
+    return g, Q
+
+
+def _horizon_block(prep, g, Q, block, T):
+    """Finite-horizon counterpart of the conditioned traffic: for walks from each source in `block` that are
+    absorbed within T[j] steps, arc traffic C (live arcs x block, unnormalised), visits N (states x block) and
+    the success probability g_T(s)."""
+    nl, nb = len(prep.live_idx), len(block)
+    pu, pv = prep.pos[prep.au], prep.pos[prep.av]
+    n = np.zeros((nl, nb))
+    n[prep.pos[block], np.arange(nb)] = 1.0
+    C, visits = np.zeros((len(prep.au), nb)), np.zeros((nl, nb))
+    T = np.asarray(T)
+    for t in range(int(T.max()) + 1):
+        visits[:, t <= T] += n[:, t <= T]
+        if t == T.max():
+            break
+        left = T - t - 1                                      # steps remaining after this one
+        on = left >= 0
+        gv = g[np.clip(left, 0, None)][:, pv].T                # arcs x block: reach v within the steps left
+        C[:, on] += (n[pu][:, on] * prep.q[:, None]) * gv[:, on]
+        n = Q.T @ n
+    N = np.zeros((prep.ws.n_states, nb))
+    N[prep.live_idx] = visits
+    return C, N, g[T, prep.pos[block]]
+
+
 def absorbing_walk(graph, sources, targets, phi, kappa=None, tau=0.5, ground=None, chunk=128, prep=None,
-                   leak=0.0, shortest=False):
+                   leak=0.0, shortest=False, horizon=None):
     """Run the absorbing walk. Returns a FlowResult, so scoring is shared with
     current_flow.
 
@@ -238,6 +288,9 @@ def absorbing_walk(graph, sources, targets, phi, kappa=None, tau=0.5, ground=Non
             from the ground nodes.
     leak:   probability a walker is lost at each step (D36); 0 = no decay.
     shortest: walkers keep to shortest routes to the targets (D40).
+    horizon: None, ("steps", L) or ("slack", s): only walks absorbed within L
+            reactions, or within the source's shortest route plus s reactions,
+            count (D41). Computed exactly, step by step, not by sampling.
     prep:  prepare_walk(...) for these targets and the same absorption, to
             reuse its LU across source sets (null permutations); rebuilt if
             the targets differ. The caller keeps the targets' phi unchanged.
@@ -269,6 +322,14 @@ def absorbing_walk(graph, sources, targets, phi, kappa=None, tau=0.5, ground=Non
         prep = prepare_walk(graph, targets, absorb_p, leak=leak, shortest=shortest)
     ws, absorb, tgt_states, live_idx, pos = prep.ws, prep.absorb, prep.tgt_states, prep.live_idx, prep.pos
     au, av, ae, asg, q, h, lu, k_of = prep.au, prep.av, prep.ae, prep.asg, prep.q, prep.h, prep.lu, prep.k_of
+    if horizon is not None:                                   # D41: only walks absorbed within the horizon count
+        hz = _horizons(prep, sources, horizon)
+        t_max = max([t for t in hz.values() if t is not None], default=0)
+        g, Qh = _reach_within(prep, t_max)
+        h = h.copy()
+        for s in sources:
+            h[s] = 0.0 if hz[s] is None or pos[s] < 0 else g[hz[s], pos[s]]
+        chunk = min(chunk, 16)
 
     reached = [s for s in sources if h[s] > _EPS]
     w_raw = np.array([weight[s] * h[s] for s in reached])
@@ -293,12 +354,16 @@ def absorbing_walk(graph, sources, targets, phi, kappa=None, tau=0.5, ground=Non
         block = reached[start:start + chunk]
         wb = w[start:start + chunk]
         cols = np.arange(len(block))
-        E = np.zeros((len(live_idx), len(block)))
-        E[pos[block], cols] = 1.0
-        N = np.zeros((ws.n_states, len(block)))
-        N[live_idx] = lu.solve(E, trans="T")                  # expected visits, walks from each source
-        hs = h[block]
-        C = N[au] * (q * h[av])[:, None] / hs[None, :]        # conditioned arc traffic
+        if horizon is not None:
+            C, N, hs = _horizon_block(prep, g, Qh, block, [hz[s] for s in block])
+            C = C / hs[None, :]
+        else:
+            E = np.zeros((len(live_idx), len(block)))
+            E[pos[block], cols] = 1.0
+            N = np.zeros((ws.n_states, len(block)))
+            N[live_idx] = lu.solve(E, trans="T")              # expected visits, walks from each source
+            hs = h[block]
+            C = N[au] * (q * h[av])[:, None] / hs[None, :]    # conditioned arc traffic
         net = np.asarray(M @ C)                               # net flow per graph edge (met -> rxn positive)
         T = 0.5 * np.asarray(absB_T @ np.abs(net))
         absorbed = np.asarray(G @ N) / hs[None, :]            # share of s's successful walks ending at t
