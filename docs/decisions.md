@@ -716,6 +716,33 @@ the walk (clusters N1 F1 12-33, N1 F2 15-31, N2 F1 16-32, N2 F2 18-30): as in D3
 enzyme uses no changed metabolite the fused rank is a little worse in most comparisons (median 371
 -> 391 for N1 F1), and the sign test counts those.
 
+### D39. Two bins, each scored against its own null, merged by p (2026-12-02, DM)
+D37/D38 merge local evidence and the walk by rank, which either buries one or gives two lists two
+chances to be right. Here genes are split before any ranking, each bin is scored by its own method
+and turned into a permutation p-value against that bin's own chance, and one list is ranked by p.
+- Bins (shared list of 1,060 genes): bin 1 = genes with any reaction touching a measured
+  metabolite (any reported value, significant or not); bin 2 = every other gene.
+- Bin 1 statistic: D38 N2 block score on every measured metabolite (z), a gene's best reaction
+  among those touching a measured metabolite. Bin 2 statistic: the gene's walk rank (sources =
+  increased), the walk run on the whole network as the benchmark.
+- Null: B = 500 permutations of the measured metabolites' labels (one permutation moves z, hit
+  status, direction and |log2FC| together, so both bins see the same shuffle; the measured set
+  and the bins stay fixed). p = (1 + permutations scoring at least as well) / (B + 1)
+  (Phipson-Smyth). Seed fixed per comparison.
+- Merged list: by p ascending; ties by rank within the bin divided by the bin's size.
+Benchmark: top 10, 20, 50 of the merged list (one list, so the same number of guesses as every
+other method), against the walk and Reafect with the D33 rule (two-sided cluster sign test,
+p < 0.05). Also reported: where the causal genes fall by bin, and the share of merged top-10 slots
+from each bin. Exploratory: judged on the test set, not a default until confirmed on new comparisons.
+`tools/binned_calibrated.py` -> `results/binned_calibrated/`.
+Result (2026-12-02): does not pass. Merged list top 1/10/20/50 = 3/11/14/21, median 208 (walk
+4/12/14/26, 140; Reafect 3/22/28/34, 107); against the walk 22-29 clusters (p = 0.40), against
+Reafect 17-34 (p = 0.024). The bins do share the top slots fairly (bin 2 gives a mean 63% of the
+top 10, near its 61% share of genes), but the per-gene p-values are weak: about 4% of genes in
+either bin reach p <= 0.05, about what chance gives, and the causal gene's median p is 0.13 in
+bin 1 and 0.26 in bin 2. Ranking by p throws away what the raw scores knew: the block score puts
+the causal gene in bin 1's top 10 in 19 of 48 comparisons, the merged list keeps 9 of them.
+
 ## Open
 
 - Final score: mean of percentile ranks is a placeholder.
