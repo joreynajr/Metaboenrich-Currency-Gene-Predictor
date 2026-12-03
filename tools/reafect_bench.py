@@ -101,11 +101,16 @@ def _reafect_setup(reafect):
     ET.Element.getchildren = lambda self: list(self)
     sys.path.insert(0, str(Path(reafect).resolve()))
     from Reafect import Reafect
+    return Reafect, notebook_tables(reafect)
+
+
+def notebook_tables(reafect):
+    """The notebook cells holding the module list, pathway list and custom reactions, executed verbatim."""
     nb = json.load(open(Path(reafect) / "Reafect_reproduce_results_publication.ipynb", encoding="utf-8"))
     ns = {"pd": pd, "np": np}
-    for i in (4, 5, 7):                                # module list, pathway list, custom reactions
+    for i in (4, 5, 7):
         exec("".join(nb["cells"][i]["source"]), ns)
-    return Reafect, ns
+    return ns
 
 
 def _reafect(Reafect, reafect, work, results="Results"):
@@ -722,6 +727,22 @@ def run_ours_units(args):
     print("wrote", out / "ours_ranks.tsv.gz", df.shape)
 
 
+def reafect_unit_ranks(work, label, ec_genes, ens_of):
+    """One unit's Reafect result: EC ranks, number ranked, and each gene's best EC rank (None if no table)."""
+    f = Path(work) / "Results_units" / safe_name(label) / f"SR_scores_{A_PARAM}_{B_PARAM}_{C_PARAM}_Z_scores.csv"
+    if not f.exists():
+        return None
+    t = pd.read_csv(f).dropna(subset=["enzyme"])
+    ec_rank = t.groupby("enzyme")["rank"].min()
+    g_rank = {}
+    for ec, v in ec_rank.items():
+        for g in ec_genes.get(ec, []):
+            e = ens_of.get(g)
+            if e is not None:
+                g_rank[e] = min(g_rank.get(e, np.inf), v)
+    return {"ec_rank": ec_rank, "max_rank": t["max_rank"].max() if len(t) else np.nan, "gene_rank": g_rank}
+
+
 def run_units_compare(args):
     from scipy.stats import binomtest, rankdata
     out, work = Path(args.out) / "units", Path(args.work)
@@ -748,19 +769,10 @@ def run_units_compare(args):
 
     rf, scored = {}, set()
     for r in units.itertuples():
-        f = work / "Results_units" / safe_name(r.label) / f"SR_scores_{A_PARAM}_{B_PARAM}_{C_PARAM}_Z_scores.csv"
-        if not f.exists():
-            continue
-        t = pd.read_csv(f).dropna(subset=["enzyme"])
-        ec_rank = t.groupby("enzyme")["rank"].min()
-        g_rank = {}
-        for ec, v in ec_rank.items():
-            for g in ec_genes.get(ec, []):
-                e = ens_of.get(g)
-                if e is not None:
-                    g_rank[e] = min(g_rank.get(e, np.inf), v)
-        scored |= set(g_rank)
-        rf[r.label] = {"ec_rank": ec_rank, "max_rank": t["max_rank"].max() if len(t) else np.nan, "gene_rank": g_rank}
+        x = reafect_unit_ranks(work, r.label, ec_genes, ens_of)
+        if x is not None:
+            scored |= set(x["gene_rank"])
+            rf[r.label] = x
     causal_ens = {r.label: [ens_of[s] for s in str(r.genes_in_net).split(";") if s in ens_of] for r in units.itertuples()}
     common = sorted((scored | {e for v in causal_ens.values() for e in v}) & set(ours.index))
     N = len(common)

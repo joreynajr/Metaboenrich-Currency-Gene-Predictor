@@ -803,6 +803,50 @@ picks 14 for 48 of 52 clusters (16 for 3, 12 for 1) and does not pass: 24-20, p 
 Reafect 21-30, p = 0.26). Routes longer than about 20 reactions add a little noise; trimming them
 helps a little, not significantly on 52 clusters.
 
+### D43. The walk on Reafect's own network (2026-12-03, DM)
+Our level-1 score already ties Reafect where the causal gene touches a measured metabolite (top
+10: 19 vs 20 of 48), so the open question is how much of the walk's performance is due to the
+network. The walk is run on Reafect's network, built and divided as Reafect does; everything else
+is as the benchmark walk. Only Reafect's exact network is tested (no joined or other variants).
+1. Network: rebuilt with Reafect's own code from its clone (`reafect_bench.py reafect-download`,
+   `reafect-update`: the notebook's module and pathway lists and custom reactions, the module-text
+   clean-up, Reafect's duplicate-edge removal), KEGG downloaded 2026-12-03. Maps as
+   `reafect-prepare` takes them (extended maps replace their originals; hsa01100 left out). The
+   original run's map files are gone; closeness is checked against what survives of it
+   (`units_input/reafect_network.json`: 1,716 compounds, 819 ECs; per comparison, the reactions
+   and maps Reafect scored). Reafect is rerun on the rebuilt maps, so both methods in the
+   head-to-head use the same network; the rerun's ranks are also compared with the stored ones.
+2. Walk per map: each map is its own network, compound and reaction nodes, arcs as Reafect's
+   edges (irreversible: substrate -> reaction -> product; reversible: both ways). Sources,
+   targets, weights and ground are the benchmark walk's (sources = increased), translated to KEGG
+   compounds through Human-GEM's metKEGGID; each map uses those it contains. A map with no source
+   that reaches a target scores nothing.
+3. Reaction score: per map, the walk's traffic times the summed weight of that map's sources whose
+   walkers reach a target (so maps are comparable, as Reafect's SR is), and the bottleneck as now;
+   final score = mean percentile of the two over all (map, reaction) rows pooled. Reaction -> EC
+   -> gene as Reafect (its enzyme-reaction and enzyme-gene tables plus the notebook's additions);
+   a gene takes its best reaction over all maps, as Reafect does.
+4. Scored as D37-D42: shared list of 1,060 genes, 75 comparisons, best causal gene; genes not
+   scored share the tail mid-rank. Walk on KEGG vs walk on Human-GEM vs Reafect (rerun): top
+   1/10/20/50, median, cluster sign test (two-sided, p < 0.05); all 75, without Reafect's own 15,
+   and by D39 bin. Reading: walk on KEGG near Reafect = the network explains the gap; near the
+   walk on Human-GEM = the method does.
+Result (2026-12-03): rebuilt maps match what survives of the original network (same 268 maps and
+1,716 compounds; all 3,267 reaction-map pairs it scored are present). Reafect rerun on them:
+rank correlation with its stored ranks >= 0.997 in every comparison, causal rank identical in 46
+of 75 (at most 29 apart), top 10 22 both, median 107 -> 108 (the original work folder was since
+deleted from Temp, so table-level comparison was not possible). Walk on the maps: top 1/10/20/50 =
+0/10/13/21, median 530.5 (tail); walk on Human-GEM 4/12/14/26, 140; Reafect 3/22/28/33, 108.
+Clusters vs walk on Human-GEM 21-28 (p = 0.39), vs Reafect 22-28 (p = 0.48). The divided maps
+starve the walk: it needs a source and a target (or ground) inside one small map, so it runs in a
+median of 5 maps and scores a median of 46 genes per comparison (Reafect 766, since one measured
+compound near a reaction is enough). The causal gene is scored by the map walk in 25 comparisons,
+by Reafect in 61. In those 25, the map walk is close to Reafect (top 10 10 vs 12, median 18 vs 12,
+9-14) and ahead of the walk on Human-GEM there (6, median 39), but these are the comparisons where
+source and target share a map, so not a fair sample. Reading: on Reafect's network, divided as
+Reafect divides it, the walk does not reach Reafect; the network's division limits coverage, and
+where the walk can run it comes close.
+
 ## Open
 
 - Final score: mean of percentile ranks is a placeholder.
