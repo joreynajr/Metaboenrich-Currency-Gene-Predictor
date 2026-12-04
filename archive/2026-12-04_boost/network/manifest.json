@@ -1,0 +1,53 @@
+{
+ "method": "3-rule pruning of Human-GEM",
+ "steps": [
+  "Merge compartments; drop transport and exchange reactions (one metabolite after merging)",
+  "Step 1: drop biomass reactions, reactions with a pool pseudo-metabolite, and transporters carrying a carbon-containing metabolite across a membrane",
+  "Rule 1: split each reaction into substrate->product links that share carbon atoms (KEGG RCLASS pairs plus cleaned RXNMapper atom maps, union); molecules without carbon link nothing",
+  "Rule 2: remove cofactor couples, pairs found in 10 or more reactions",
+  "Rule 3: remove carrier links; a carrier is found whole inside at least 10 partners, always attached at the same atom through a heteroatom",
+  "Safeguard: a reaction the rules would leave with no link keeps its rarest link, unless it carries any metabolite across a membrane",
+  "Drop reactions still listing more than 20 metabolites"
+ ],
+ "parameters": {
+  "couple_min_reactions": 10,
+  "carrier_min_loaded": 10,
+  "max_reaction_size": 20,
+  "pair_source": "union"
+ },
+ "inputs_sha256": {
+  "Human-GEM.xml": "1a728b1ed4522aabc1deea54997a8d085f8d24d466ca00a65db8f700497c8739",
+  "Human-GEM.yml": "8e8f807b78a290367ecaeaf80e5041077c024f7003e0d8532502767f39273121",
+  "Human-GEM_metabolites.tsv": "b806b48697c1ee8cad64fda954d0ae3f1429a6485bed2c02decf6219a410d38f",
+  "atom_pairs_raw.json": "eabc961eafd0509e02cb8370da0f6b7d4e0cc9d4c817cb6cd9cef791ce86bf36",
+  "kegg_rclass_pairs.json": "19b4a6ae54926fca26e197be415ca9bdaaadf14e4b82436457ed415a781c9e40",
+  "atom_pairs_union.json": "239a0126754729e119fefd2928ef9c1ac7281bc4c39f8ef278d4110b039d15aa"
+ },
+ "software": {
+  "python": "3.9.10",
+  "numpy": "2.0.2",
+  "scipy": "1.13.1",
+  "pandas": "2.3.3",
+  "rdkit": "2024.09.6",
+  "rxnmapper": "0.4.3",
+  "torch": "2.8.0+cpu",
+  "openpyxl": "3.1.5"
+ },
+ "code_commit": "1c683156b82fdf2f8c29398fca29486a452c8639",
+ "date": "2026-12-04",
+ "counts": {
+  "metabolites": 3808,
+  "reaction_nodes": 6066,
+  "human_gem_reactions": 6219,
+  "edges": 12688,
+  "genes": 2191
+ },
+ "carriers": [
+  "CoA",
+  "GSH",
+  "L-carnitine",
+  "cholesterol",
+  "fatty acid pool"
+ ],
+ "edges_sha256": "4d138f87c5dab75575172323260e1e8f9ff930d3c1ca4c40904d7d9411eb6561"
+}

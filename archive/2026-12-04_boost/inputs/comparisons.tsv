@@ -1,0 +1,76 @@
+label	cluster	perturbation	causal_genes	reafect_common_rank
+pku	pku	inherited defect	PAH	2.0
+msud	msud	inherited defect	BCKDHA;BCKDHB;DBT	1.5
+aadc	aadc	inherited defect	DDC	515.0
+gamt	gamt	inherited defect	GAMT	901.0
+otc	otc	inherited defect	OTC	107.0
+cit	cit	inherited defect	ASS1	1.0
+asld	asld	inherited defect	ASL	2.0
+arg	arg	inherited defect	ARG1	1.5
+mma	mma	inherited defect	MMUT;MMAA;MMAB	16.0
+pa	pa	inherited defect	PCCA;PCCB	1.5
+ga	ga	inherited defect	GCDH	877.0
+adsl	adsl	inherited defect	ADSL	266.0
+mcc	mcc	inherited defect	MCCC1;MCCC2	65.5
+tmlhe	tmlhe	inherited defect	TMLHE	1.0
+cob	cob	inherited defect	MMAA;MMAB;MTR;MTRR	165.0
+ST000276_AN000441	ST000276	gene removed or lost	IDH1	60.5
+ST000698_AN001083	ST000698	gene removed or lost	SIRT5	409.5
+ST000698_AN001084	ST000698	gene removed or lost	SIRT5	383.5
+ST001375_AN002295	ST001375	gene removed or lost	FN3K	783.5
+ST002115_AN003513	ST002115	chemically blocked	GPX4	199.0
+ST002115_AN003514	ST002115	chemically blocked	GPX4	332.0
+ST003262_AN005346	ST003262	chemically blocked	CKB	34.0
+ST003267_AN005352	ST003267	gene removed or lost	FDX2	859.5
+ST003267_AN005353	ST003267	gene removed or lost	FDX2	909.5
+ST003417_AN005616	FASN TVB-2640 (ST003412/ST003417)	chemically blocked	FASN	15.0
+ST003486_AN005724	ST003486	chemically blocked	TDO2	3.0
+ST003487_AN005725	ST003487	chemically blocked	TDO2	3.0
+ST003488_AN005726	ST003488	gene removed or lost	TDO2	7.0
+ST003490_AN005730	ST003490	chemically blocked	TDO2	3.0
+ST003499_AN005743	ADSL (ST003347/ST003499)	gene removed or lost	ADSL	19.0
+ST003544_AN005821	ST003544	gene removed or lost	NDUFS4	677.5
+ST003551_AN005837	ALDH7A1 (ST003551/ST003556)	gene removed or lost	ALDH7A1	1.0
+ST004125_AN006838	ST004125	gene added or altered	GK	851.0
+ST004410_AN007374	ST004410	gene added or altered	DHODH	40.0
+ST004441_AN007437	ST004441	chemically blocked	NAMPT	544.0
+ST004441_AN007438	ST004441	chemically blocked	NAMPT	834.5
+ST004490_AN007532	TIGAR (ST004490/ST004493)	gene removed or lost	TIGAR	950.5
+ST004493_AN007535	TIGAR (ST004490/ST004493)	gene removed or lost	TIGAR	967.5
+ST004825_AN008164	ST004825	chemically blocked	MPST	452.5
+ST005017_AN008524	ST005017	chemically blocked	LOX	909.5
+ST005225_AN008930	ST005225	gene removed or lost	ALDH1B1	461.0
+ST002234_AN003644	ST002234	gene removed or lost	PRDX1	907.5
+ST004104_AN006805	ST004104	gene removed or lost	PTEN	744.0
+ST004104_AN006806	ST004104	gene removed or lost	PTEN	863.5
+ST002876_AN004713_highNSD2	ST002876	gene removed or lost	NSD2	922.0
+ST002876_AN004713_lowNSD2	ST002876	gene removed or lost	NSD2	921.5
+ST003787_AN006223	ST003787	gene removed or lost	G6PD	165.0
+ST003347_AN005482	ADSL (ST003347/ST003499)	inherited defect	ADSL	20.0
+ST003691_AN006057	ST003691	gene removed or lost	PMM1	402.5
+ST001441_AN002407	ST001441	inherited defect	SUCLA2	508.0
+ST001441_AN002408	ST001441	inherited defect	SUCLA2	23.0
+ST002323_AN003791_24h	ST002323	gene removed or lost	SETD1A	851.0
+ST002323_AN003791_48h	ST002323	gene removed or lost	SETD1A	828.5
+ST003365_AN005514	ST003365	chemically blocked	FASN	12.0
+ST003365_AN005515	ST003365	chemically blocked	FASN	6.0
+ST003411_AN005602	ST003411	chemically blocked	FASN	15.0
+ST003411_AN005603	ST003411	chemically blocked	FASN	23.0
+ST003412_AN005604	FASN TVB-2640 (ST003412/ST003417)	chemically blocked	FASN	8.0
+ST003412_AN005605	FASN TVB-2640 (ST003412/ST003417)	chemically blocked	FASN	6.0
+ST003430_AN005633	ST003430	chemically blocked	FASN	6.0
+ST003430_AN005634	ST003430	chemically blocked	FASN	6.0
+ST002231_AN003640_R132H	ST002231	gene added or altered	IDH1	85.5
+ST002231_AN003641_R132H	ST002231	gene added or altered	IDH1	2.5
+ST002231_AN003640_BAY	ST002231	chemically blocked	DHODH	354.0
+ST002231_AN003641_BAY	ST002231	chemically blocked	DHODH	4.0
+MTBLS3628_HILIC	MTBLS3628	gene removed or lost	FH	3.0
+MTBLS3628_PHILIC	MTBLS3628	gene removed or lost	FH	4.0
+MTBLS4722_LCMS	MTBLS4722	gene removed or lost	IDH1	223.5
+MTBLS4223_HILIC_neg	MTBLS4223	gene removed or lost	OGDH	41.5
+MTBLS7840_naive_RP_pos	MTBLS7840	gene removed or lost	PRODH	247.0
+MTBLS7840_naive_RP_neg	MTBLS7840	gene removed or lost	PRODH	735.0
+MTBLS7840_primed_RP_pos	MTBLS7840	gene removed or lost	PRODH	296.0
+MTBLS7840_primed_RP_neg	MTBLS7840	gene removed or lost	PRODH	742.0
+MTBLS10469_HILIC	MTBLS10469	chemically blocked	AHCY	32.5
+MTBLS10469_RP	MTBLS10469	chemically blocked	AHCY	4.5

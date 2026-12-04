@@ -1,6 +1,11 @@
-"""Metaboenrich prototype: current-flow analysis of a DAA on Human-GEM.
+"""MetaboCatalyst prototype: current-flow analysis of a DAA on Human-GEM.
 
     python -m metaboenrich --daa examples/example_daa.csv --out results/example
+    python -m metaboenrich --mode boost --daa examples/example_daa.csv --out results/example_boost
+
+--mode boost (D44) is the best version on the test set: the absorbing walk capped at 12 reactions on the
+3-rule network, sources = increased, its gene ranking lifted by each gene's local block score
+(metaboenrich/blend.py). Judged on the test set; not the default until confirmed on new comparisons.
 """
 import argparse
 import hashlib
@@ -39,16 +44,23 @@ def parse_args(argv=None):
     p.add_argument("--fc-linear", action="store_true", help="--fc-col holds linear fold change, not log2")
     p.add_argument("--p-col", default="padj", help="p-value column (default: %(default)s)")
     p.add_argument("--alpha", type=float, default=0.05, help="significance cutoff (default: %(default)s)")
-    p.add_argument("--sources", choices=ORIENTATIONS, default="decreased",
+    p.add_argument("--sources", choices=ORIENTATIONS, default=None,
                    help="which significant metabolites act as sources: decreased (default since D20; the "
                         "increased ones are then the targets) or increased (protocol §1.3, the original "
-                        "enzyme-block reading)")
+                        "enzyme-block reading; the default for --mode boost)")
     p.add_argument("--min-log2fc", type=float, default=0.0,
                    help="sources/targets also need |log2FC| >= this, e.g. 0.585 for 1.5-fold (default: %(default)s)")
-    p.add_argument("--mode", choices=["undirected", "directed", "walk"], default="undirected",
+    p.add_argument("--mode", choices=["undirected", "directed", "walk", "boost"], default="undirected",
                    help="directed keeps only pairs joined by a directed s->t path (protocol §2.2); "
                         "walk (experimental) replaces current flow with an absorbing random walk that follows "
-                        "reaction directions from sources (weighted by |log2FC|) to targets (see metaboenrich/walk.py)")
+                        "reaction directions from sources (weighted by |log2FC|) to targets (see metaboenrich/walk.py); "
+                        "boost (D44): the walk capped at 12 reactions on the 3-rule network, sources = increased, "
+                        "gene ranks lifted by the local block score (see metaboenrich/blend.py); the network "
+                        "options (currency, reaction edits, atom pairs) do not apply to it")
+    p.add_argument("--walk-cap", type=int, default=None, metavar="L",
+                   help="walk/boost: only walkers absorbed within L reactions count (D41; boost default 12)")
+    p.add_argument("--boost-lambda", type=float, default=None, metavar="LAM",
+                   help="boost: gene score = walk position * (1 + LAM * block score) (default 0.3)")
     p.add_argument("--walk-kappa", type=float, default=None, metavar="K",
                    help="walk mode: a target absorbs a walker with probability 1 - exp(-K * |log2FC|) and lets "
                         "the rest walk on (default: absorb every walker)")
@@ -155,9 +167,41 @@ def write_cytoscape(out, graph, model, flow, rxn, inter, ep, on, sources, target
     return write_graphml(cyto / "current_subnetwork.graphml", graph, attrs, edge_attrs, n_mask, e_mask)
 
 
+def boost_genes(genes, graph, model, sources, targets, phi, sources_are, lam):
+    """genes.tsv for --mode boost: every gene with walk traffic or a block score, ranked by boost (D44).
+    Universe = every gene on the network; genes with no walk traffic share the bottom walk rank."""
+    from .blend import block_x, boost, gene_block, reaction_sides
+    universe = sorted({g for v in graph.reaction_genes.values() for g in v})
+    scored = list(genes.ensembl_id) if len(genes) else []
+    walk_rank = {g: i + 1 for i, g in enumerate(scored)}
+    tail = (len(scored) + 1 + len(universe)) / 2.0
+    wr = pd.Series({g: float(walk_rank.get(g, tail)) for g in universe})
+    x = block_x(sources, targets, phi or {}, sources_are)
+    b = boost(wr, gene_block(x, reaction_sides(graph), graph, universe), lam)
+    keep = b[(b.walk_rank < tail) | (b.block_score > 0)].copy()
+    keep["walk_traffic"] = keep.walk_rank < tail
+    keep.loc[~keep.walk_traffic, "walk_rank"] = np.nan
+    out = keep.rename_axis("ensembl_id").reset_index()
+    out.insert(1, "symbol", out.ensembl_id.map(lambda g: model.genes.get(g, "")))
+    if len(genes):
+        out = out.merge(genes.drop(columns="symbol"), on="ensembl_id", how="left")
+    return out.sort_values(["boost_rank", "walk_rank"]).reset_index(drop=True)
+
+
 def main(argv=None):
     args = parse_args(argv)
-    walk = args.mode == "walk"
+    boosted = args.mode == "boost"
+    if args.sources is None:
+        args.sources = "increased" if boosted else "decreased"
+    if boosted:
+        from .blend import LAMBDA
+        args.walk_cap = 12 if args.walk_cap is None else args.walk_cap
+        args.boost_lambda = LAMBDA if args.boost_lambda is None else args.boost_lambda
+    elif args.boost_lambda is not None:
+        raise SystemExit("--boost-lambda needs --mode boost")
+    walk = args.mode in ("walk", "boost")
+    if args.walk_cap is not None and not walk:
+        raise SystemExit("--walk-cap needs --mode walk or boost")
     if walk and args.scoring == "loo":
         raise SystemExit("--scoring loo is not defined for --mode walk")
     if args.walk_kappa is not None and not walk:
@@ -207,18 +251,29 @@ def main(argv=None):
     if args.atom_pairs:
         from .atoms import load_atom_pairs
         atom_pairs = load_atom_pairs(args.atom_pairs)
-    graph = build_graph(model, rules, args.max_reaction_size, atom_pairs=atom_pairs)
+    if boosted:
+        from . import structure
+        stage = {s[0]: s for s in structure.stages(model, "three_rule", atom_dir=str(Path(args.model).parent))}
+        stage = stage["three_rule"]
+        graph = build_graph(model, stage[3], stage[4], stage[5], **stage[6])
+        print("Network: 3-rule pruning (final stage), as in the benchmark")
+    else:
+        graph = build_graph(model, rules, args.max_reaction_size, atom_pairs=atom_pairs)
     if atom_pairs is not None:
         print(f"Carbon channels: {len(atom_pairs)} reactions split by carbon pairs; "
               f"{len(graph.unmapped_reactions)} kept whole (no mapping); "
               f"{len(graph.no_pair_reactions)} dropped (no carbon pair after currency rules)")
     n_rxn = int(graph.is_reaction.sum())
     audit = pd.DataFrame(graph.currency_audit, columns=["met_id", "reaction_id", "decision", "partner"])
-    print(f"Graph: {graph.n - n_rxn} metabolite nodes, {n_rxn} reaction nodes, {len(graph.edges)} edges "
-          f"({len(rules.removed)} currency metabolites removed everywhere"
-          + (f"; {len(rules.family_of)} cofactors kept in {(audit.decision == 'kept').sum()} "
-             f"synthesis/catabolism reactions, removed from {(audit.decision == 'exchange').sum()} "
-             f"exchange reactions" if rules.family_of else "") + ")")
+    if boosted:
+        print(f"Graph: {graph.n - n_rxn} metabolite nodes, {n_rxn} reaction nodes, {len(graph.edges)} edges "
+              "(3-rule pruning; currency_metabolites.tsv describes the --currency-mode rules, not this network)")
+    else:
+        print(f"Graph: {graph.n - n_rxn} metabolite nodes, {n_rxn} reaction nodes, {len(graph.edges)} edges "
+              f"({len(rules.removed)} currency metabolites removed everywhere"
+              + (f"; {len(rules.family_of)} cofactors kept in {(audit.decision == 'kept').sum()} "
+                 f"synthesis/catabolism reactions, removed from {(audit.decision == 'exchange').sum()} "
+                 f"exchange reactions" if rules.family_of else "") + ")")
 
     deg, met_names = metabolite_degrees(model, args.max_reaction_size)
     rxn_names = {r.id: r.name for r in model.reactions.values()}
@@ -267,12 +322,14 @@ def main(argv=None):
                   f"exchanged with {len(ground)} measured, unchanged metabolites (the ground)")
     if walk:
         flow = absorbing_walk(graph, sources, targets, phi, kappa=args.walk_kappa,
-                              tau=args.bottleneck_tau, ground=ground)
+                              tau=args.bottleneck_tau, ground=ground,
+                              horizon=None if args.walk_cap is None else ("steps", args.walk_cap))
         wi = flow.walk_info
         print(f"Absorbing walk: {len(flow.pairs)} source-target pairs reached, {len(flow.excluded)} not; "
               f"{wi['walk_success_fraction']:.1%} of released walkers reach a target; "
               f"{wi['walk_sources_unreached']} sources reach no target "
               f"({'full absorption' if args.walk_kappa is None else f'kappa={args.walk_kappa}'}"
+              f"{f', capped at {args.walk_cap} reactions' if args.walk_cap else ''}"
               f"{', one-sided' if ground else ''})")
     else:
         flow = current_flow(graph, sources, targets, weights=phi,
@@ -316,6 +373,9 @@ def main(argv=None):
     ep.to_csv(out / "source_target_metabolites.tsv", sep="\t", index=False)
 
     genes = gene_table(rxn, graph, model)
+    if boosted:
+        genes = boost_genes(genes, graph, model, sources, targets, phi, args.sources, args.boost_lambda)
+        print(f"Boost: {int((genes.block_score > 0).sum())} genes have a block score (lambda {args.boost_lambda})")
     genes.to_csv(out / "genes.tsv", sep="\t", index=False)
 
     # Pathways (Human-GEM subsystems) over-represented among the top reactions.
@@ -358,6 +418,8 @@ def main(argv=None):
         "id_translation": str(args.id_translation or ""),
         "atom_pairs": str(args.atom_pairs or ""),
         "model": f"{model.id} {model.version}", "daa": str(args.daa), "mode": args.mode,
+        "walk_cap_reactions": args.walk_cap, "boost_lambda": args.boost_lambda,
+        "network": "three_rule" if boosted else "currency rules",
         "pair_weight": "|log2FC| start weights (walk)" if walk else args.pair_weight, "alpha": args.alpha, "bottleneck_tau": args.bottleneck_tau,
         "currency_mode": args.currency_mode,
         "currency_removed_everywhere": len(rules.removed),

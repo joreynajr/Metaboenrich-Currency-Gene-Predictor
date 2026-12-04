@@ -4,6 +4,20 @@ Network counts are for the analysis network (stage 5): metabolite nodes /
 reaction nodes / edges. The reasons behind each change are in
 [docs/decisions.md](docs/decisions.md).
 
+## null-calibration branch (2026-12-04)
+
+- **Boost** (`metaboenrich/blend.py`, D44): the walk capped at 12 reactions
+  on the 3-rule network, its gene ranking lifted by each gene's local block
+  score: walk position × (1 + 0.3 × block score). Opt-in:
+  `python -m metaboenrich --mode boost` (sources = increased, cap 12 and
+  lambda 0.3 by default; `--walk-cap`, `--boost-lambda`). `genes.tsv` gains
+  walk_rank, position, block_score, boost_score, boost_rank. Other modes
+  unchanged. Test set: top 10 21 of 75, median 72 (Reafect 22, 107).
+- **Archive** `archive/2026-12-04_boost/` (`tools/archive_boost.py`): the
+  exact network with walk directions, per-comparison inputs, scripts,
+  results, environment and a self-check (boost recomputed from the archived
+  inputs matches in 75 of 75).
+
 ## three-rule-revision branch (2026-10-28)
 
 Revision of 3-rule pruning after the audit of 27 October (`handoff/`).

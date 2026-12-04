@@ -847,6 +847,30 @@ source and target share a map, so not a fair sample. Reading: on Reafect's netwo
 Reafect divides it, the walk does not reach Reafect; the network's division limits coverage, and
 where the walk can run it comes close.
 
+### D44. Block score and capped walk in one list: guided walk, boost, switch (2026-12-04, DM)
+D37/D38 merge the block score and the walk by better rank, which gives each gene two chances, and the
+D39 bins lose the raw scores. Three single-list rules, fixed before running, each with a 3-value grid;
+block score = D38 N1, walk = D41 cap 12 (stored ranks), shared list of 1,060 genes:
+- guided walk: a walker on a metabolite picks the next reaction direction with weight
+  exp(beta * block score of that direction), clipped at +-10; beta = 0.5, 1, 2 (beta = 0 reproduces cap 12).
+- boost: gene score = (1 - (cap-12 rank - 1) / n) * (1 + lambda * block score); lambda = 0.1, 0.3, 1.
+- switch: block-scored genes first, then cap 12, when the comparison's largest block score has permutation
+  p <= alpha (B = 500 shuffles over the measured metabolites); otherwise cap 12; alpha = 0.01, 0.05, 0.2.
+Honest estimate per rule: leave-one-cluster-out choice of the grid value (as D41). Cluster sign test against
+cap 12, the D38 better-rank merge, Reafect and each other. `tools/blend_walk.py` -> `results/blend_walk/`.
+Judged on the test set, so not the default until confirmed on new comparisons.
+Result (2026-12-04): boost is the best single list. Leave-one-cluster-out picks lambda = 0.3 for all 52
+clusters (0.1 and 1 nearly the same): top 1/10/20/50 = 7/21/26/35, median 72 (cap 12 3/15/17/30, 113; better
+rank 6/20/26/34, 69; Reafect 3/22/28/34, 107). Against the better-rank merge 31-8 clusters (p = 0.0003),
+against Reafect 27-22 (p = 0.57), against cap 12 17-32 (p = 0.044). Where the causal gene has a block score
+(32 comparisons) boost leads every method (top 10 21, median 6.5; Reafect 20, 6): a gene with walk traffic
+and a block pattern rises above genes with only one (OGDH 101 -> 38). Where it has none (43), boost is worse
+than cap 12 in 39, by a median 7 places (PRODH 19 -> 102, DHODH 3 -> 44): block genes overtake it. The guided
+walk is a little worse than cap 12 at every beta (17-23 clusters at beta = 1, p = 0.43); the switch fires in
+only 4 of 75 comparisons at alpha = 0.05 and is cap 12 elsewhere. Boost is in the package
+(`metaboenrich/blend.py`, `python -m metaboenrich --mode boost`, opt-in) and archived with its network,
+inputs, scripts and a self-check in `archive/2026-12-04_boost/` (`tools/archive_boost.py`).
+
 ## Open
 
 - Final score: mean of percentile ranks is a placeholder.
