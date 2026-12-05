@@ -3,9 +3,11 @@
     python -m metaboenrich --daa examples/example_daa.csv --out results/example
     python -m metaboenrich --mode boost --daa examples/example_daa.csv --out results/example_boost
 
---mode boost (D44) is the best version on the test set: the absorbing walk capped at 12 reactions on the
-3-rule network, sources = increased, its gene ranking lifted by each gene's local block score
-(metaboenrich/blend.py). Judged on the test set; not the default until confirmed on new comparisons.
+--mode boost (D44, D45) is the best version on the test set: the absorbing walk capped at 12 reactions on the
+3-rule network, sources = increased, walkers steered away from blocked reactions (--avoid-beta, default 2; 0 = the
+D44 walk), its gene ranking lifted by each gene's local block score (metaboenrich/blend.py). Every boost run also
+writes the gain-of-function mirror (gof_genes.tsv: sources = decreased, block read as product up / substrate down),
+not yet evaluated. Judged on the test set; not the default until confirmed on new comparisons.
 """
 import argparse
 import hashlib
@@ -61,6 +63,9 @@ def parse_args(argv=None):
                    help="walk/boost: only walkers absorbed within L reactions count (D41; boost default 12)")
     p.add_argument("--boost-lambda", type=float, default=None, metavar="LAM",
                    help="boost: gene score = walk position * (1 + LAM * block score) (default 0.3)")
+    p.add_argument("--avoid-beta", type=float, default=None, metavar="B",
+                   help="boost: walkers pick reaction directions with weight exp(-B * block score), so blocked "
+                        "reactions pass fewer walkers (default 2, under test; 0 = the D44 walk)")
     p.add_argument("--walk-kappa", type=float, default=None, metavar="K",
                    help="walk mode: a target absorbs a walker with probability 1 - exp(-K * |log2FC|) and lets "
                         "the rest walk on (default: absorb every walker)")
@@ -167,16 +172,16 @@ def write_cytoscape(out, graph, model, flow, rxn, inter, ep, on, sources, target
     return write_graphml(cyto / "current_subnetwork.graphml", graph, attrs, edge_attrs, n_mask, e_mask)
 
 
-def boost_genes(genes, graph, model, sources, targets, phi, sources_are, lam):
+def boost_genes(genes, graph, model, x, lam):
     """genes.tsv for --mode boost: every gene with walk traffic or a block score, ranked by boost (D44).
+    x: block values per metabolite node (gof_x(x) for the gain-of-function list).
     Universe = every gene on the network; genes with no walk traffic share the bottom walk rank."""
-    from .blend import block_x, boost, gene_block, reaction_sides
+    from .blend import boost, gene_block, reaction_sides
     universe = sorted({g for v in graph.reaction_genes.values() for g in v})
     scored = list(genes.ensembl_id) if len(genes) else []
     walk_rank = {g: i + 1 for i, g in enumerate(scored)}
     tail = (len(scored) + 1 + len(universe)) / 2.0
     wr = pd.Series({g: float(walk_rank.get(g, tail)) for g in universe})
-    x = block_x(sources, targets, phi or {}, sources_are)
     b = boost(wr, gene_block(x, reaction_sides(graph), graph, universe), lam)
     keep = b[(b.walk_rank < tail) | (b.block_score > 0)].copy()
     keep["walk_traffic"] = keep.walk_rank < tail
@@ -194,11 +199,14 @@ def main(argv=None):
     if args.sources is None:
         args.sources = "increased" if boosted else "decreased"
     if boosted:
-        from .blend import LAMBDA
+        from .blend import AVOID_BETA, LAMBDA
         args.walk_cap = 12 if args.walk_cap is None else args.walk_cap
         args.boost_lambda = LAMBDA if args.boost_lambda is None else args.boost_lambda
-    elif args.boost_lambda is not None:
-        raise SystemExit("--boost-lambda needs --mode boost")
+        args.avoid_beta = AVOID_BETA if args.avoid_beta is None else args.avoid_beta
+        if args.walk_kappa is not None:
+            raise SystemExit("--walk-kappa is not defined for --mode boost")
+    elif args.boost_lambda is not None or args.avoid_beta is not None:
+        raise SystemExit("--boost-lambda and --avoid-beta need --mode boost")
     walk = args.mode in ("walk", "boost")
     if args.walk_cap is not None and not walk:
         raise SystemExit("--walk-cap needs --mode walk or boost")
@@ -320,10 +328,26 @@ def main(argv=None):
             side = f"sources ({args.sources})" if sources else f"targets ({other})"
             print(f"One-sided: only {side} are significant; {'walkers are' if walk else 'current is'} "
                   f"exchanged with {len(ground)} measured, unchanged metabolites (the ground)")
-    if walk:
+    if boosted:
+        from .blend import block_x, gof_x, steered_prep
+        from .walk import walk_states
+        x = block_x(sources, targets, phi or {}, args.sources)
+        ws = walk_states(graph) if args.avoid_beta else None
+
+        def boost_walk(src, tgt, xx):
+            absorbers = list(tgt) if tgt else (list(ground) if ground and src else [])
+            prep = steered_prep(graph, absorbers, xx, args.avoid_beta, ws) if absorbers and args.avoid_beta else None
+            return absorbing_walk(graph, src, tgt, phi, kappa=None, tau=args.bottleneck_tau, ground=ground,
+                                  horizon=("steps", args.walk_cap), prep=prep)
+
+        flow = boost_walk(sources, targets, x)
+        # Gain-of-function mirror: walkers from the other side, block read as product up / substrate down.
+        flow_gof = boost_walk(targets, sources, gof_x(x))
+    elif walk:
         flow = absorbing_walk(graph, sources, targets, phi, kappa=args.walk_kappa,
                               tau=args.bottleneck_tau, ground=ground,
                               horizon=None if args.walk_cap is None else ("steps", args.walk_cap))
+    if walk:
         wi = flow.walk_info
         print(f"Absorbing walk: {len(flow.pairs)} source-target pairs reached, {len(flow.excluded)} not; "
               f"{wi['walk_success_fraction']:.1%} of released walkers reach a target; "
@@ -374,8 +398,15 @@ def main(argv=None):
 
     genes = gene_table(rxn, graph, model)
     if boosted:
-        genes = boost_genes(genes, graph, model, sources, targets, phi, args.sources, args.boost_lambda)
-        print(f"Boost: {int((genes.block_score > 0).sum())} genes have a block score (lambda {args.boost_lambda})")
+        genes = boost_genes(genes, graph, model, x, args.boost_lambda)
+        print(f"Boost: {int((genes.block_score > 0).sum())} genes have a block score (lambda {args.boost_lambda}, "
+              f"avoid beta {args.avoid_beta})")
+        rxn_gof = reaction_table(node_table(graph, flow_gof), graph, model, endpoints, score_cols)
+        rxn_gof.drop(columns="is_reaction").rename(columns={"node_id": "reaction_id"}).to_csv(
+            out / "gof_reactions.tsv", sep="\t", index=False)
+        genes_gof = boost_genes(gene_table(rxn_gof, graph, model), graph, model, gof_x(x), args.boost_lambda)
+        genes_gof.to_csv(out / "gof_genes.tsv", sep="\t", index=False)
+        print(f"Gain-of-function list (not yet evaluated): {len(genes_gof)} genes -> gof_genes.tsv")
     genes.to_csv(out / "genes.tsv", sep="\t", index=False)
 
     # Pathways (Human-GEM subsystems) over-represented among the top reactions.
@@ -418,7 +449,8 @@ def main(argv=None):
         "id_translation": str(args.id_translation or ""),
         "atom_pairs": str(args.atom_pairs or ""),
         "model": f"{model.id} {model.version}", "daa": str(args.daa), "mode": args.mode,
-        "walk_cap_reactions": args.walk_cap, "boost_lambda": args.boost_lambda,
+        "walk_cap_reactions": args.walk_cap, "boost_lambda": args.boost_lambda, "avoid_beta": args.avoid_beta,
+        "gain_of_function_list": "gof_genes.tsv (not yet evaluated)" if boosted else None,
         "network": "three_rule" if boosted else "currency rules",
         "pair_weight": "|log2FC| start weights (walk)" if walk else args.pair_weight, "alpha": args.alpha, "bottleneck_tau": args.bottleneck_tau,
         "currency_mode": args.currency_mode,

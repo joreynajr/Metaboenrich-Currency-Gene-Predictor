@@ -4,8 +4,9 @@ import unittest
 import numpy as np
 import pandas as pd
 
-from metaboenrich.blend import block_x, boost, gene_block, reaction_block, reaction_sides
+from metaboenrich.blend import block_x, boost, gene_block, gof_x, reaction_block, reaction_sides, steered_prep
 from metaboenrich.network import Graph
+from metaboenrich.walk import absorbing_walk
 
 
 def toy():
@@ -39,6 +40,37 @@ class TestBlend(unittest.TestCase):
         self.assertEqual(x, x_dec)                          # orientation only says which list is which
         gb = gene_block(x, reaction_sides(g), g, ["G1", "G2", "G3", "G4"])
         self.assertEqual(gb["G4"], 0.0)
+
+    def test_gof_polarity(self):
+        g, ix = toy()
+        x = block_x([ix["A"]], [ix["B"]], {ix["A"]: 2, ix["B"]: 1})
+        lof = reaction_block(x, reaction_sides(g))
+        gof = reaction_block(gof_x(x), reaction_sides(g))
+        self.assertAlmostEqual(lof[ix["r1"]], 3.0)
+        self.assertNotIn(ix["r1"], gof)                     # forward-only: substrate up / product down is not GoF
+        self.assertAlmostEqual(gof[ix["r2"]], lof[ix["r2"]])  # reversible: either reading
+        xg = block_x([ix["B"]], [ix["A"]], {ix["A"]: 1, ix["B"]: 2})   # A down, B up: r1 overactive
+        self.assertAlmostEqual(reaction_block(gof_x(xg), reaction_sides(g))[ix["r1"]], 3.0)
+
+    def test_steered_walk(self):
+        # Fork: S -> r1 -> T1 and S -> r2 -> T2, both forward only. S up, T1 down: r1 shows the block pattern.
+        ids = ["S", "T1", "T2", "r1", "r2"]
+        ix = {k: i for i, k in enumerate(ids)}
+        edges = [(ix["S"], ix["r1"]), (ix["T1"], ix["r1"]), (ix["S"], ix["r2"]), (ix["T2"], ix["r2"])]
+        arcs = [(ix["S"], ix["r1"]), (ix["r1"], ix["T1"]), (ix["S"], ix["r2"]), (ix["r2"], ix["T2"])]
+        g = Graph(node_ids=ids, node_names=ids, is_reaction=np.array([k.startswith("r") for k in ids]),
+                  edges=np.array(edges), arcs=np.array(arcs), reaction_genes={ix["r1"]: ["G1"], ix["r2"]: ["G2"]},
+                  index=ix, edge_side=["substrate", "product", "substrate", "product"])
+        src, tgt = [ix["S"]], [ix["T1"], ix["T2"]]
+        phi = {ix["S"]: 1.0, ix["T1"]: 1.0, ix["T2"]: 0.5}
+        x = block_x(src, tgt, phi)
+        share = {}
+        for beta in (0.0, 2.0):
+            res = absorbing_walk(g, src, tgt, phi, prep=steered_prep(g, tgt, x, beta))
+            share[beta] = res.conductivity[ix["r1"]] / (res.conductivity[ix["r1"]] + res.conductivity[ix["r2"]])
+        self.assertAlmostEqual(share[0.0], 0.5)
+        # r1 scores 2, r2 scores 1.5: weights exp(-4) vs exp(-3)
+        self.assertAlmostEqual(share[2.0], np.exp(-4) / (np.exp(-4) + np.exp(-3)))
 
     def test_boost(self):
         wr = pd.Series({"a": 1.0, "b": 2.0, "c": 3.5, "d": 3.5})       # c, d unscored (tied at the bottom)

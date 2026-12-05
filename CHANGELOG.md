@@ -6,6 +6,14 @@ reaction nodes / edges. The reasons behind each change are in
 
 ## null-calibration branch (2026-12-04)
 
+- **Block-avoiding walk** (D45): in `--mode boost` the block score also
+  steers walkers away from blocked reactions, weight exp(-beta × block
+  score); `--avoid-beta` (default 2; 0 = the D44 walk). Test set: top 10 21
+  of 75, median 65 (D44 boost 21, 72).
+- **Gain-of-function list** (D45): every `--mode boost` run also writes
+  `gof_genes.tsv` and `gof_reactions.tsv`, the mirror analysis (sources =
+  decreased, block read as product up / substrate down). Not yet evaluated.
+- New benchmark scripts `tools/avoid_walk.py` and `tools/combo_walk.py`.
 - **Boost** (`metaboenrich/blend.py`, D44): the walk capped at 12 reactions
   on the 3-rule network, its gene ranking lifted by each gene's local block
   score: walk position × (1 + 0.3 × block score). Opt-in:

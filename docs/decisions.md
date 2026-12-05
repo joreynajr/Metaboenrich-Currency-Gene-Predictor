@@ -871,6 +871,31 @@ only 4 of 75 comparisons at alpha = 0.05 and is cap 12 elsewhere. Boost is in th
 (`metaboenrich/blend.py`, `python -m metaboenrich --mode boost`, opt-in) and archived with its network,
 inputs, scripts and a self-check in `archive/2026-12-04_boost/` (`tools/archive_boost.py`).
 
+### D45. Block-avoiding walk under boost; gain-of-function mirror built in (2026-12-05, DM)
+A blocked enzyme should pass less flux, so the block score also steers the walk: at a metabolite a walker picks
+the next reaction direction with weight exp(-beta * block score of that direction) (the D44 guided walk with the
+sign reversed). Rules fixed before running, beta = 0.5, 1, 2, leave-one-cluster-out choice, walk cap 12,
+sources = increased:
+- avoid: genes ranked on the steered walk's traffic (`tools/avoid_walk.py` -> `results/avoid_walk/`). Picks
+  beta = 0.5 in 52 of 52 clusters: top 10 14, median 110 (cap 12: 15, 113); better than cap 12 in 27 clusters,
+  worse in 11 (p = 0.014).
+- loss: reactions scored on the traffic they lose under steering. Fails (top 10 5, median 530): the walk counts
+  only walkers that are absorbed, and those still pass the blocked reaction (PAH traffic rises 0.149 -> 0.209
+  under steering in pku), so little traffic is lost.
+- avoid + boost (lambda 0.3) (`tools/combo_walk.py` -> `results/combo_walk/`). Picks beta = 2 in 52 of 52:
+  top 1/10/20/50 = 9/21/27/36, median 65 (boost 7/21/26/35, 72); against boost 19-15 clusters (p = 0.61),
+  against Reafect 29-20 (p = 0.25).
+Also tested (same file): sources = decreased, plain or steered with either block polarity, alone or with
+either boost. All worse than sources = increased (best: top 10 12, median 244).
+Decision: avoid + boost (beta 2, lambda 0.3) is the version under test, the `--mode boost` default
+(`--avoid-beta 0` reproduces D44). Small gains; easier to motivate (a block passes less flux) than boost alone.
+Gain of function: an overactive enzyme leaves the reverse footprint (product up, substrate down), which the
+block score ignores on irreversible reactions and the sources = increased walk cannot cross. Every boost run
+now also writes the mirror list, `gof_genes.tsv`: sources = decreased, block score with x negated, steering and
+boost the same. Not evaluated: the test set has 3 gain-of-function studies (GK, DHODH, IDH1 R132H, a neomorph
+whose 2-hydroxyglutarate reaction is not linked to IDH1 in Human-GEM). To be evaluated later, possibly on
+Mouse-GEM data. Judged on the test set; not the default until confirmed on new comparisons.
+
 ## Open
 
 - Final score: mean of percentile ranks is a placeholder.
