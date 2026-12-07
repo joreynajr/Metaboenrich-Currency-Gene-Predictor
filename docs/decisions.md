@@ -896,6 +896,22 @@ boost the same. Not evaluated: the test set has 3 gain-of-function studies (GK, 
 whose 2-hydroxyglutarate reaction is not linked to IDH1 in Human-GEM). To be evaluated later, possibly on
 Mouse-GEM data. Judged on the test set; not the default until confirmed on new comparisons.
 
+## D46 — Block score: mean per side, not sum (2026-12-07)
+
+The block score summed x over each side of a reaction, so a reaction with several products scored higher for
+the count, not the change: 1 substrate 2-fold up, 2 products 2-fold down scored 3 where the same activity change
+with one product scores 2. Apolipoprotein breakdown (17 amino-acid products) outscored arginase in the arginase
+unit. Now each side is the mean x over its measured metabolites; an unmeasured metabolite is left out (not
+counted as unchanged); a side with nothing measured counts 0. Same in the boost and in the steering
+(`reaction_block`, `gene_block`, `steered_prep` take `measured`; the CLI passes every DAA metabolite on the network).
+One-substrate, one-product reactions (95% after pruning) are unchanged. Test set (tools/side_mean.py, plus the
+2 comparisons whose steering changed rerun): top 1/10/20/50 9/21/27/36, median 65, as before; no causal gene's
+block score changes. Adopted on stoichiometry, not on performance.
+
+Also tested, not adopted (tools/alpha_halfcredit.py, boost step only): splitting a metabolite's x over its
+reactions (x / d^alpha) and half credit for reversible reactions (0.5 x |block|). Both lose top-10 hits (17-19
+vs 21). A finer lambda grid (0.05-2) is flat (top 10 20-22); the gain is turning the boost on, not its size.
+
 ## Open
 
 - Final score: mean of percentile ranks is a placeholder.

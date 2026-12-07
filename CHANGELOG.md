@@ -6,6 +6,12 @@ reaction nodes / edges. The reasons behind each change are in
 
 ## null-calibration branch (2026-12-04)
 
+- **Block score per side is a mean** (D46): mean x over the measured
+  substrates minus mean x over the measured products (was a sum), in the
+  boost and the steering. Unchanged for one-to-one reactions; test set
+  unchanged (top 10 21 of 75, median 65).
+- New scripts `tools/side_mean.py`, `tools/alpha_halfcredit.py`,
+  `tools/block_score_figures.py` (figures 6 and 7 in `results/figures`).
 - **Block-avoiding walk** (D45): in `--mode boost` the block score also
   steers walkers away from blocked reactions, weight exp(-beta × block
   score); `--avoid-beta` (default 2; 0 = the D44 walk). Test set: top 10 21

@@ -3,9 +3,10 @@
 Block score (D38 N1). Each significant metabolite gets x = +|log2FC| if it increased and -|log2FC| if it
 decreased; every other metabolite 0. A reaction node scores
 
-    block(r) = sum of x over its substrates - sum of x over its products
+    block(r) = mean x over its measured substrates - mean x over its measured products
 
-with substrates and products read in the direction the network allows (a backward-only reaction swaps them);
+(D46: a mean, not a sum, so a reaction with several products is not scored up for the count; an unmeasured
+metabolite is left out rather than counted as unchanged; a side with nothing measured counts 0), with substrates and products read in the direction the network allows (a backward-only reaction swaps them);
 a reversible reaction takes |block(r)|. A positive score is the footprint of a block at r: substrate up and/or
 product down. A gene takes its best reaction; genes with no positive reaction score 0.
 
@@ -70,9 +71,21 @@ def gof_x(x):
     return {m: -v for m, v in x.items()}
 
 
-def steered_prep(graph, targets, x, beta, ws=None):
+def _measured(x, measured):
+    """Measured metabolite nodes; without a list, the metabolites with a block value."""
+    return set(x) if measured is None else set(measured) | set(x)
+
+
+def side_mean(x, mets, measured):
+    """Mean block value over the measured metabolites in `mets` (0 if none is measured)."""
+    vals = [x.get(m, 0.0) for m in mets if m in measured]
+    return sum(vals) / len(vals) if vals else 0.0
+
+
+def steered_prep(graph, targets, x, beta, ws=None, measured=None):
     """prepare_walk for full absorption at `targets`, with a walker's choice of reaction direction at a metabolite
-    weighted by exp(-beta * block score of that direction) (x entering minus x leaving; clipped at +-10).
+    weighted by exp(-beta * block score of that direction) (mean x of the side entered minus mean x of the side left,
+    over measured metabolites; clipped at +-10). measured: measured metabolite nodes (default: those with a value).
     Pass the result to absorbing_walk(..., prep=...) with the same targets (or ground, when the ground absorbs)."""
     from .walk import prepare_walk, walk_states
     ws = walk_states(graph) if ws is None else ws
@@ -82,9 +95,14 @@ def steered_prep(graph, targets, x, beta, ws=None):
         return prep
     side = np.array([s != "product" for s in graph.edge_side])                 # edge on the substrate side
     em, er = graph.edges[:, 0], graph.edges[:, 1]
+    meas = _measured(x, measured)
     xm = np.array([x.get(int(m), 0.0) for m in em])
-    vf = np.zeros(graph.n)                                                      # forward block score per reaction
-    np.add.at(vf, er, np.where(side, xm, -xm))
+    mm = np.array([int(m) in meas for m in em], float)
+    sx, px_, sn, pn = (np.zeros(graph.n) for _ in range(4))
+    np.add.at(sx, er, np.where(side, xm, 0.0)); np.add.at(sn, er, np.where(side, mm, 0.0))
+    np.add.at(px_, er, np.where(side, 0.0, xm)); np.add.at(pn, er, np.where(side, 0.0, mm))
+    vf = (np.divide(sx, sn, out=np.zeros_like(sx), where=sn > 0)               # forward block score per reaction
+          - np.divide(px_, pn, out=np.zeros_like(px_), where=pn > 0))
     entry = ws.arc_sign > 0                                                     # metabolite -> reaction direction
     score = np.where(side[ws.arc_edge], vf[er[ws.arc_edge]], -vf[er[ws.arc_edge]])
     w = np.where(entry, np.exp(np.clip(-beta * score, -10, 10)), 1.0)
@@ -101,21 +119,23 @@ def steered_prep(graph, targets, x, beta, ws=None):
     return dataclasses.replace(prep, q=q, h=h, lu=lu)
 
 
-def reaction_block(x, sides):
-    """{reaction node: block score} for every reaction node with a positive score."""
+def reaction_block(x, sides, measured=None):
+    """{reaction node: block score} for every reaction node with a positive score.
+    measured: measured metabolite nodes (default: those with a block value)."""
+    meas = _measured(x, measured)
     out = {}
     for r, (s, p, rev) in sides.items():
-        v = sum(x.get(m, 0.0) for m in s) - sum(x.get(m, 0.0) for m in p)
+        v = side_mean(x, s, meas) - side_mean(x, p, meas)
         v = abs(v) if rev else v
         if v > 1e-12:
             out[r] = v
     return out
 
 
-def gene_block(x, sides, graph, universe):
+def gene_block(x, sides, graph, universe, measured=None):
     """pd.Series over `universe`: each gene's best reaction block score (0 if none)."""
     best = {}
-    for r, v in reaction_block(x, sides).items():
+    for r, v in reaction_block(x, sides, measured).items():
         for g in graph.reaction_genes[r]:
             best[g] = max(best.get(g, 0.0), v)
     return pd.Series({g: best.get(g, 0.0) for g in universe}, dtype=float)

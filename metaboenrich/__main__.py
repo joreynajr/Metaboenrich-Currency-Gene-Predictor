@@ -172,7 +172,7 @@ def write_cytoscape(out, graph, model, flow, rxn, inter, ep, on, sources, target
     return write_graphml(cyto / "current_subnetwork.graphml", graph, attrs, edge_attrs, n_mask, e_mask)
 
 
-def boost_genes(genes, graph, model, x, lam):
+def boost_genes(genes, graph, model, x, lam, measured=None):
     """genes.tsv for --mode boost: every gene with walk traffic or a block score, ranked by boost (D44).
     x: block values per metabolite node (gof_x(x) for the gain-of-function list).
     Universe = every gene on the network; genes with no walk traffic share the bottom walk rank."""
@@ -182,7 +182,7 @@ def boost_genes(genes, graph, model, x, lam):
     walk_rank = {g: i + 1 for i, g in enumerate(scored)}
     tail = (len(scored) + 1 + len(universe)) / 2.0
     wr = pd.Series({g: float(walk_rank.get(g, tail)) for g in universe})
-    b = boost(wr, gene_block(x, reaction_sides(graph), graph, universe), lam)
+    b = boost(wr, gene_block(x, reaction_sides(graph), graph, universe, measured), lam)
     keep = b[(b.walk_rank < tail) | (b.block_score > 0)].copy()
     keep["walk_traffic"] = keep.walk_rank < tail
     keep.loc[~keep.walk_traffic, "walk_rank"] = np.nan
@@ -332,11 +332,13 @@ def main(argv=None):
         from .blend import block_x, gof_x, steered_prep
         from .walk import walk_states
         x = block_x(sources, targets, phi or {}, args.sources)
+        measured = set(on.node)                  # every DAA metabolite on the network (D46 side means)
         ws = walk_states(graph) if args.avoid_beta else None
 
         def boost_walk(src, tgt, xx):
             absorbers = list(tgt) if tgt else (list(ground) if ground and src else [])
-            prep = steered_prep(graph, absorbers, xx, args.avoid_beta, ws) if absorbers and args.avoid_beta else None
+            prep = (steered_prep(graph, absorbers, xx, args.avoid_beta, ws, measured)
+                    if absorbers and args.avoid_beta else None)
             return absorbing_walk(graph, src, tgt, phi, kappa=None, tau=args.bottleneck_tau, ground=ground,
                                   horizon=("steps", args.walk_cap), prep=prep)
 
@@ -398,13 +400,14 @@ def main(argv=None):
 
     genes = gene_table(rxn, graph, model)
     if boosted:
-        genes = boost_genes(genes, graph, model, x, args.boost_lambda)
+        genes = boost_genes(genes, graph, model, x, args.boost_lambda, measured)
         print(f"Boost: {int((genes.block_score > 0).sum())} genes have a block score (lambda {args.boost_lambda}, "
               f"avoid beta {args.avoid_beta})")
         rxn_gof = reaction_table(node_table(graph, flow_gof), graph, model, endpoints, score_cols)
         rxn_gof.drop(columns="is_reaction").rename(columns={"node_id": "reaction_id"}).to_csv(
             out / "gof_reactions.tsv", sep="\t", index=False)
-        genes_gof = boost_genes(gene_table(rxn_gof, graph, model), graph, model, gof_x(x), args.boost_lambda)
+        genes_gof = boost_genes(gene_table(rxn_gof, graph, model), graph, model, gof_x(x), args.boost_lambda,
+                                measured)
         genes_gof.to_csv(out / "gof_genes.tsv", sep="\t", index=False)
         print(f"Gain-of-function list (not yet evaluated): {len(genes_gof)} genes -> gof_genes.tsv")
     genes.to_csv(out / "genes.tsv", sep="\t", index=False)

@@ -52,6 +52,25 @@ class TestBlend(unittest.TestCase):
         xg = block_x([ix["B"]], [ix["A"]], {ix["A"]: 1, ix["B"]: 2})   # A down, B up: r1 overactive
         self.assertAlmostEqual(reaction_block(gof_x(xg), reaction_sides(g))[ix["r1"]], 3.0)
 
+    def test_side_mean(self):
+        # S -> r1 -> P1 + P2 (forward only). Each side is a mean over its measured metabolites (D46).
+        ids = ["S", "P1", "P2", "r1"]
+        ix = {k: i for i, k in enumerate(ids)}
+        g = Graph(node_ids=ids, node_names=ids, is_reaction=np.array([k.startswith("r") for k in ids]),
+                  edges=np.array([(0, 3), (1, 3), (2, 3)]), arcs=np.array([(0, 3), (3, 1), (3, 2)]),
+                  reaction_genes={3: ["G1"]}, index=ix, edge_side=["substrate", "product", "product"])
+        sd = reaction_sides(g)
+        x = block_x([0], [1, 2], {0: 2, 1: 2, 2: 2})
+        self.assertAlmostEqual(reaction_block(x, sd)[3], 4.0)                  # 2 - mean(-2, -2), not 2 + 4
+        x1 = block_x([0], [1], {0: 2, 1: 2})
+        self.assertAlmostEqual(reaction_block(x1, sd, measured=[0, 1])[3], 4.0)     # P2 not measured: left out
+        self.assertAlmostEqual(reaction_block(x1, sd, measured=[0, 1, 2])[3], 3.0)  # P2 measured, unchanged
+        # steering reads the same side means: forward score 4 -> weight exp(-2 * 4) on the only choice
+        tgt = [1, 2]
+        for meas in (None, [0, 1, 2]):
+            res = absorbing_walk(g, [0], tgt, {0: 2, 1: 2, 2: 2}, prep=steered_prep(g, tgt, x, 2.0, measured=meas))
+            self.assertGreater(res.conductivity[3], 0)
+
     def test_steered_walk(self):
         # Fork: S -> r1 -> T1 and S -> r2 -> T2, both forward only. S up, T1 down: r1 shows the block pattern.
         ids = ["S", "T1", "T2", "r1", "r2"]
