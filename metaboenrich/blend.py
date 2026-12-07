@@ -20,7 +20,9 @@ the walk and its own reaction rises above genes with only one.
 
 Avoid steering (under test, after D44). Before the walk, the block score also steers walkers: at a metabolite a
 walker picks the next reaction direction with weight exp(-beta * block score of that direction), so a blocked
-reaction passes fewer walkers. beta = 0 is the plain walk. Default AVOID_BETA = 2 (leave-one-study-out pick).
+reaction passes fewer walkers. beta = 0 is the plain walk. Default AVOID_BETA = 2: with the boost, top-1 hits
+rise from 7 to 9-10 for any beta from 2 to 10 and the top 10 is flat (19-21); 2 is the smallest value giving the
+full effect (tools/beta_high.py). Not a sharply determined parameter.
 
 Polarity. Loss of function (LoF), the main list: sources = increased, block = substrate up / product down.
 Gain of function (GoF), the mirror list: sources = decreased, x negated (block = product up / substrate down),

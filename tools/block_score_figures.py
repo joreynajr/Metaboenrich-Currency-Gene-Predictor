@@ -224,10 +224,63 @@ def fig_arginase(out):
     plt.close(fig)
 
 
+def fig_steer(out, beta=2.0):
+    import math
+    W, H = 16, 9
+    fig, ax = canvas(W, H)
+    ax.text(0.5, 8.45, "Steering: walkers avoid steps that look blocked", color=INK, fontsize=26, weight="bold",
+            va="center")
+    ax.text(0.5, 7.85, "step score = x(where the walker is) − x(where the step leads)      "
+            "weight = e^(−β × step score),  β = 2      share = weight / sum of weights",
+            color=MUTED, fontsize=15, va="center")
+    mx, my = 2.3, 4.6
+    met(ax, mx, my, "up", r=0.42)
+    ax.text(mx, my + 0.72, "M", color=INK, fontsize=18, ha="center", weight="bold")
+    ax.text(mx, my - 0.72, "x = +1", color=MUTED, fontsize=14, ha="center")
+    ax.text(mx, my - 1.1, "walker is here", color=MUTED, fontsize=13, ha="center", style="italic")
+    steps = [(6.3, "down", -1.0, "decreased"), (4.6, "same", 0.0, "unchanged"), (2.9, "up", 1.0, "also increased")]
+    wts = [math.exp(-beta * (1.0 - v)) for _, _, v, _ in steps]
+    tot = sum(wts)
+    RX, DX = 4.9, 6.9
+    SC, WX, BX, BW = 9.0, 10.55, 12.1, 2.6
+    ax.text(SC, 7.05, "step\nscore", color=INK, fontsize=14, ha="center", va="center", weight="bold")
+    ax.text(WX, 7.05, "weight", color=INK, fontsize=14, ha="center", va="center", weight="bold")
+    ax.text(BX + BW / 2, 7.05, "share of walkers", color=INK, fontsize=14, ha="center", va="center", weight="bold")
+    for (y, st_, v, lab), w in zip(steps, wts):
+        s = 1.0 - v
+        arrow(ax, (mx + 0.45, my + (y - my) * 0.15), (RX - 0.22, y))
+        rxn(ax, RX, y)
+        arrow(ax, (RX + 0.22, y), (DX - 0.36, y))
+        met(ax, DX, y, st_)
+        ax.text(DX, y + 0.5, f"x = {sg(v).replace('.00', '')}" if v else "x = 0", color=MUTED, fontsize=13, ha="center")
+        ax.text(DX, y - 0.55, lab, color=MUTED, fontsize=13, ha="center")
+        ax.text(SC, y, f"1 − ({sg(v).replace('.00', '')}) = {s:g}" if v else "1 − 0 = 1", color=INK, fontsize=15,
+                ha="center", va="center")
+        ax.text(WX, y, f"e^−{beta * s:g} = {w:.3f}" if s else "e^0 = 1", color=INK, fontsize=15, ha="center",
+                va="center")
+        for dy, share, col, tag in ((0.2, 1 / 3, "#55555C", "no steering"), (-0.2, w / tot, CAUSAL, "steered")):
+            ax.add_patch(Rectangle((BX, y + dy - 0.13), BW * share, 0.26, color=col, zorder=3))
+            ax.text(BX + BW * share + 0.1, y + dy, f"{100 * share:.0f}%" if share >= 0.01 else f"{100 * share:.1f}%",
+                    color=INK if col == CAUSAL else MUTED, fontsize=12.5, va="center")
+    ax.add_patch(Rectangle((BX, 2.0), 0.3, 0.2, color="#55555C")); ax.text(BX + 0.4, 2.1, "no steering (β = 0)",
+                                                                            color=MUTED, fontsize=12.5, va="center")
+    ax.add_patch(Rectangle((BX, 1.65), 0.3, 0.2, color=CAUSAL)); ax.text(BX + 0.4, 1.75, "steered (β = 2)",
+                                                                        color=MUTED, fontsize=12.5, va="center")
+    ax.text(0.5, 1.25, "Walkers start at increased metabolites and stop at decreased ones; only walks that arrive are "
+            "counted.\nA gene's walk rank comes from the walker traffic through its reactions. Irreversible "
+            "reactions are only walked forward.\nGain-of-function list: every x flips sign, so walkers avoid steps "
+            "that look overactive.", color=MUTED, fontsize=13.5, va="center", linespacing=1.5)
+    legend(ax, 0.3, x0=0.6, items_n=3)
+    for ext in ("png", "svg"):
+        fig.savefig(out / f"8_steering.{ext}", dpi=200, facecolor=BG)
+    plt.close(fig)
+
+
 def main():
     out = ROOT / "results/figures"; out.mkdir(parents=True, exist_ok=True)
     fig_rule(out)
     fig_arginase(out)
+    fig_steer(out)
 
 
 if __name__ == "__main__":

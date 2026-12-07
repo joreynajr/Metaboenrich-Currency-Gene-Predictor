@@ -911,6 +911,10 @@ block score changes. Adopted on stoichiometry, not on performance.
 Also tested, not adopted (tools/alpha_halfcredit.py, boost step only): splitting a metabolite's x over its
 reactions (x / d^alpha) and half credit for reversible reactions (0.5 x |block|). Both lose top-10 hits (17-19
 vs 21). A finer lambda grid (0.05-2) is flat (top 10 20-22); the gain is turning the boost on, not its size.
+Steering strength (tools/beta_high.py, D46 score, walks rerun): beta 0/2/3/5/10 with boost 0.3 give top 1
+7/9/10/10/9, top 10 21/21/19/19/20, median 72/65/60/66/84. Steering lifts top-1 hits for any beta >= 2; above 2
+nothing improves; leave-one-study-out is unstable (picks 10 at lambda 0.3, 2 at lambda 0.1). beta = 2 kept as the
+smallest value with the full effect; D45's "leave-one-study-out pick" overstated how well it is determined.
 
 ## Open
 
