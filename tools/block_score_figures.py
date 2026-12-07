@@ -379,12 +379,92 @@ def fig_walk(out):
     plt.close(fig)
 
 
+def combine_data(lam=0.3):
+    """Arginase deficiency: walk ranks (avoid walk beta 2, D46; results/beta_high), gene block scores, final ranks."""
+    import pandas as pd
+    from scipy.stats import rankdata
+    import blend_walk as bw
+    from metaboenrich.blend import gene_block, reaction_sides
+    os.chdir(ROOT)
+    U = ROOT / "results/reafect_bench/units"
+    common = list(pd.read_csv(U / "common_ranks.tsv.gz", sep="\t", index_col=0).index)
+    n = len(common)
+    sym = pd.read_csv(U / "ours_ranks.tsv.gz", sep="\t", index_col=0, usecols=[0, 1]).symbol
+    wr = pd.read_csv(ROOT / "results/beta_high/ranks.tsv.gz", sep="\t", index_col=0,
+                     usecols=["ensembl_id", "arg|walk 2"])["arg|walk 2"].reindex(common)
+    bw._init()
+    g, u = bw._W["graph"], bw._W["units"]["arg"]
+    b = gene_block(bw.block_x(u), reaction_sides(g), g, common, measured=u["measured"])
+    pos = 1 - (wr - 1) / n
+    fs = pos * (1 + lam * b)
+    fr = pd.Series(rankdata(-fs.values, method="average"), index=common)
+    t = pd.DataFrame({"sym": [sym.get(e, e) for e in common], "walk": wr, "pos": pos, "b": b, "score": fs,
+                      "final": fr})
+    return t, n
+
+
+def fig_combine(out, lam=0.3):
+    t, n = combine_data(lam)
+    keep = t[(t.walk <= 10) | (t.final <= 10)].copy()
+    W, H = 16, 9
+    fig, ax = canvas(W, H)
+    ax.text(0.5, 8.45, "Combining walk and block evidence into one gene ranking", color=INK, fontsize=26,
+            weight="bold", va="center")
+    ax.text(0.5, 7.85, f"final score = walk position × (1 + λ × b)      walk position = 1 − (walk rank − 1) / "
+            f"{n:,} genes      λ = {lam:g}      b = gene's block evidence score", color=MUTED, fontsize=15,
+            va="center")
+    ax.text(0.5, 7.4, "Arginase deficiency (real data): the walk's top 10 and the final top 10.",
+            color=MUTED, fontsize=15, va="center")
+    LX, RX, top, step = 3.7, 7.5, 6.55, 0.3
+    ax.text(LX, 6.95, "walk rank", color=INK, fontsize=15, ha="right", weight="bold")
+    ax.text(RX, 6.95, "final rank", color=INK, fontsize=15, weight="bold")
+    ly = {e: top - i * step for i, e in enumerate(keep.sort_values("walk").index)}
+    ry = {e: top - i * step for i, e in enumerate(keep.sort_values("final").index)}
+    for e, r in keep.iterrows():
+        ev = r.b > 0
+        hi = r.sym in ("ARG1", "ARG2")
+        col = CAUSAL if ev else "#6B6B72"
+        ax.plot([LX + 0.15, RX - 0.15], [ly[e], ry[e]], color=col, lw=1.2 + 0.5 * r.b if ev else 1.4,
+                alpha=1.0 if hi or not ev else 0.75, zorder=2 if ev else 1)
+        for xx, yy in ((LX + 0.15, ly[e]), (RX - 0.15, ry[e])):
+            ax.add_patch(Circle((xx, yy), 0.055, color=col, zorder=3))
+        fw = "bold" if hi else "normal"
+        ax.text(LX, ly[e], f"#{r.walk:g}  {r.sym}", color=CAUSAL if hi else INK, fontsize=12.5, ha="right",
+                va="center", weight=fw)
+        ax.text(RX, ry[e], f"{r.sym}  #{r.final:g}", color=CAUSAL if hi else INK, fontsize=12.5, va="center",
+                weight=fw)
+        ax.text(RX + 1.55, ry[e], f"b {r.b:.2f}" if ev else "b 0", color=CAUSAL if ev else MUTED, fontsize=12,
+                va="center")
+    # worked examples
+    ex = 10.3
+    ax.text(ex, 6.95, "Two genes, worked", color=INK, fontsize=16, weight="bold")
+    yy = 6.35
+    for s_ in ("ARG1", "OTC"):
+        r = t[t.sym == s_].iloc[0]
+        col = CAUSAL if r.b > 0 else INK
+        ax.text(ex, yy, f"{s_}   walk #{r.walk:g}, block b = {r.b:.2f}", color=col, fontsize=14, weight="bold")
+        ax.text(ex, yy - 0.42, f"{r.pos:.3f} × (1 + {lam:g} × {r.b:.2f}) = {r.pos:.3f} × {1 + lam * r.b:.2f} "
+                f"= {r.score:.3f}", color=INK, fontsize=14)
+        ax.text(ex, yy - 0.8, f"final rank #{r.final:g}", color=col, fontsize=14)
+        yy -= 1.5
+    ax.text(ex, yy + 0.05, "Walk positions in the top 100 all lie between\n0.9 and 1, so among the genes the walk "
+            "puts\nnear the top, block evidence decides the order.\nWithout block evidence a gene keeps its walk "
+            "score;\nwith b = 6 its score is multiplied by 2.8.", color=MUTED, fontsize=13.5, va="top",
+            linespacing=1.45)
+    ax.text(0.5, 0.75, "Purple: genes with block evidence (line width grows with b). Grey: no block evidence. "
+            "Walk: steered (β = 2), capped at 12 reactions.", color=MUTED, fontsize=13, va="center")
+    for ext in ("png", "svg"):
+        fig.savefig(out / f"10_combining.{ext}", dpi=200, facecolor=BG)
+    plt.close(fig)
+
+
 def main():
     out = ROOT / "results/figures"; out.mkdir(parents=True, exist_ok=True)
     fig_rule(out)
     fig_arginase(out)
     fig_steer(out)
     fig_walk(out)
+    fig_combine(out)
 
 
 if __name__ == "__main__":
