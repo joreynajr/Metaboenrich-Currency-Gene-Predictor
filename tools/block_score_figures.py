@@ -70,32 +70,35 @@ def legend(ax, y, x0=0.5, gap=2.6, extra=(), items_n=4):
 def fig_rule(out):
     W, H = 16, 9
     fig, ax = canvas(W, H)
-    ax.text(0.5, 8.45, "Block score of a reaction", color=INK, fontsize=26, weight="bold", va="center")
-    ax.text(0.5, 7.85, "x = log2 fold change if significant (+2 = 4-fold up, −2 = 4-fold down), 0 if measured but "
-            "unchanged.", color=MUTED, fontsize=15, va="center")
-    ax.text(0.5, 7.4, "score = mean x of measured substrates − mean x of measured products.   "
-            "A gene's block score b = its highest-scoring reaction.", color=MUTED, fontsize=15, va="center")
-    LX, GX = 9.25, 10.55
-    ax.text((LX + GX) / 2, 6.95, "evidence for", color=MUTED, fontsize=14, ha="center")
+    ax.text(0.5, 8.45, "Block evidence score = magnitude × support", color=INK, fontsize=26, weight="bold",
+            va="center")
+    ax.text(0.5, 7.85, "magnitude = average |log2FC| of the sides that fit the pattern: how big the disturbance is.",
+            color=MUTED, fontsize=15, va="center")
+    ax.text(0.5, 7.4, "support = number of sides that fit (substrate up, product down): how many measurements agree.",
+            color=MUTED, fontsize=15, va="center")
+    MX, SPX, LX, GX = 7.35, 8.45, 9.75, 10.95
+    ax.text(MX, 6.55, "magnitude", color=INK, fontsize=14, ha="center", va="center", weight="bold")
+    ax.text(SPX, 6.55, "support", color=INK, fontsize=14, ha="center", va="center", weight="bold")
+    ax.text((LX + GX) / 2, 6.95, "evidence score for", color=MUTED, fontsize=14, ha="center")
     ax.text(LX, 6.55, "loss of\nfunction", color=INK, fontsize=14, ha="center", va="center", weight="bold")
     ax.text(GX, 6.55, "gain of\nfunction", color=INK, fontsize=14, ha="center", va="center", weight="bold")
-    # (label, substrate (state, value), products [(state, value)], reversible, calc, LoF, GoF, note)
-    rows = [("Both sides fit", ("up", "+2"), [("down", "−2")], False, "2 − (−2) = 4", "4", "0",
-             "strong: two-sided"),
-            ("Substrate up only", ("up", "+2"), [("same", "0")], False, "2 − 0 = 2", "2", "0", "weak: one-sided"),
-            ("Product down only", ("same", "0"), [("down", "−2")], False, "0 − (−2) = 2", "2", "0",
-             "weak: one-sided"),
-            ("Reverse pattern", ("down", "−2"), [("up", "+2")], False, "−2 − 2 = −4", "0", "4",
-             "points to an overactive enzyme"),
-            ("Reversible reaction", ("up", "+2"), [("down", "−2")], True, "|2 − (−2)| = 4", "4", "4",
-             "direction unknown: counts in both"),
-            ("Two products", ("up", "+2"), [("down", "−2"), ("down", "−2")], False, "2 − mean(−2, −2) = 4", "4", "0",
-             "mean, not sum: same as one product"),
-            ("Two products, one\nnot measured", ("up", "+2"), [("down", "−2"), ("nm", "n/m")], False,
-             "2 − mean(−2) = 4", "4", "0", "unmeasured is left out, not counted as 0")]
+    # (label, substrate (state, value), products [(state, value)], reversible, magnitude, support, LoF, GoF, note)
+    rows = [("Both sides fit", ("up", "+2"), [("down", "−2")], False, "2", "2", "4", "0", "most support"),
+            ("Substrate up only", ("up", "+2"), [("same", "0")], False, "2", "1", "2", "0",
+             "same magnitude, less support"),
+            ("Product down only", ("same", "0"), [("down", "−2")], False, "2", "1", "2", "0",
+             "same magnitude, less support"),
+            ("Reverse pattern", ("down", "−2"), [("up", "+2")], False, "2", "2", "0", "4",
+             "overactive enzyme: other list"),
+            ("Reversible reaction", ("up", "+2"), [("down", "−2")], True, "2", "2", "4", "4",
+             "direction unknown: both lists"),
+            ("Two products", ("up", "+2"), [("down", "−2"), ("down", "−2")], False, "2", "2", "4", "0",
+             "side = mean of its products"),
+            ("Two products, one\nnot measured", ("up", "+2"), [("down", "−2"), ("nm", "n/m")], False, "2", "2",
+             "4", "0", "unmeasured product left out")]
     y, r = 5.9, 0.26
     SX, RX, PX = 3.55, 4.75, 5.95
-    for lab, (s_st, s_v), prods, rv, calc, lof, gof, note in rows:
+    for lab, (s_st, s_v), prods, rv, mag, sup, lof, gof, note in rows:
         ax.text(0.5, y, lab, color=INK, fontsize=16, va="center", linespacing=0.95)
         met(ax, SX, y, s_st, r=r)
         ax.text(SX - r - 0.12, y, s_v, color=MUTED, fontsize=13, ha="right", va="center")
@@ -110,12 +113,15 @@ def fig_rule(out):
                 arrow(ax, (RX + 0.2, y), (PX - 0.2, y + dy * 0.9))
                 met(ax, PX, y + dy, st_, r=0.16)
                 ax.text(PX + 0.28, y + dy, v_, color=MUTED, fontsize=11.5, va="center")
-        ax.text(7.0, y, calc, color=MUTED, fontsize=14, va="center")
+        ax.text(MX, y, mag, color=INK, fontsize=20, ha="center", va="center")
+        ax.text((MX + SPX) / 2, y, "×", color=MUTED, fontsize=18, ha="center", va="center")
+        ax.text(SPX, y, sup, color=INK, fontsize=20, ha="center", va="center")
+        ax.text((SPX + LX) / 2 + 0.05, y, "=", color=MUTED, fontsize=18, ha="center", va="center")
         for xc, val, col in ((LX, lof, CAUSAL), (GX, gof, GOF)):
             on = val != "0"
             ax.text(xc, y, val, color=col if on else "#55555C", fontsize=22 if on else 18,
                     weight="bold" if on else "normal", ha="center", va="center")
-        ax.text(11.35, y, note, color=MUTED, fontsize=14, va="center", style="italic")
+        ax.text(11.75, y, note, color=MUTED, fontsize=14, va="center", style="italic")
         y -= 0.8
     legend(ax, 0.3, x0=0.6)
     for ext in ("png", "svg"):
