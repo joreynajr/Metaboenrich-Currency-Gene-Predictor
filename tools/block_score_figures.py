@@ -280,11 +280,111 @@ def fig_steer(out, beta=2.0):
     plt.close(fig)
 
 
+def toy_walk():
+    """The toy network for figure 9 and its absorbing-walk traffic, computed by metaboenrich.walk."""
+    import numpy as np
+    from metaboenrich.network import Graph
+    from metaboenrich.walk import absorbing_walk
+    mets = ["S1", "S2", "A", "B", "C", "E", "D", "T1", "T2"]
+    rx = {"r1": ("S1", "A"), "r2": ("S2", "B"), "r3": ("A", "C"), "r4": ("B", "C"), "r5": ("C", "T1"),
+          "r6": ("C", "T2"), "r7": ("A", "E"), "r8": ("B", "D"), "r9": ("A", "T1")}
+    ids = mets + list(rx)
+    ix = {k: i for i, k in enumerate(ids)}
+    edges, sides, arcs = [], [], []
+    for r, (s, p) in rx.items():
+        edges += [(ix[s], ix[r]), (ix[p], ix[r])]; sides += ["substrate", "product"]
+        arcs += [(ix[s], ix[r]), (ix[r], ix[p])]
+    g = Graph(node_ids=ids, node_names=ids, is_reaction=np.array([k.startswith("r") for k in ids]),
+              edges=np.array(edges), arcs=np.array(arcs), reaction_genes={ix[r]: ["G" + r[1:]] for r in rx},
+              index=ix, edge_side=sides)
+    res = absorbing_walk(g, [ix["S1"], ix["S2"]], [ix["T1"], ix["T2"]],
+                         {ix["S1"]: 2.0, ix["S2"]: 1.0, ix["T1"]: 1.0, ix["T2"]: 1.0})
+    return rx, {r: float(res.conductivity[ix[r]]) for r in rx}, res.walk_info["walk_success_fraction"]
+
+
+def fig_walk(out):
+    import math
+    from matplotlib.colors import LinearSegmentedColormap
+    rx, traffic, success = toy_walk()
+    cmap = LinearSegmentedColormap.from_list("traffic", ["#4A4B52", "#F2B33D"])
+    tmax = max(traffic.values())
+    W, H = 16, 9
+    fig, ax = canvas(W, H)
+    ax.text(0.5, 8.45, "Absorbing walk: where do walkers pass on their way from increased to decreased?",
+            color=INK, fontsize=24, weight="bold", va="center")
+    ax.text(0.5, 7.85, "1  Walkers are released at increased metabolites, in proportion to |log2FC|.    "
+            "2  At each metabolite a walker picks its next reaction (steered by β).", color=MUTED, fontsize=14,
+            va="center")
+    ax.text(0.5, 7.45, "3  It is absorbed at a decreased metabolite; walks that hit a dead end or run past 12 reactions "
+            "are discarded.    4  Traffic of the counted walks ranks the reactions and their genes.",
+            color=MUTED, fontsize=14, va="center")
+    P = {"S1": (1.0, 5.5), "S2": (1.0, 2.6), "A": (3.9, 5.5), "B": (3.9, 2.6), "C": (6.7, 4.05),
+         "E": (6.4, 6.75), "D": (6.4, 1.7), "T1": (9.5, 5.5), "T2": (9.5, 2.6)}
+    R = {"r1": (2.45, 5.5), "r2": (2.45, 2.6), "r3": (5.3, 4.8), "r4": (5.3, 3.3), "r5": (8.1, 4.8),
+         "r6": (8.1, 3.3), "r7": (5.15, 6.75), "r8": (5.15, 1.7), "r9": (6.7, 5.95)}
+    for r, (s, p) in rx.items():
+        t = traffic[r]
+        pts = [P[s], R[r], P[p]]
+        if t > 1e-9:
+            ax.plot(*zip(*pts), color="#3A3B42", lw=2 + 16 * t / tmax, solid_capstyle="round", zorder=1)
+            seg = list(zip(pts[:-1], pts[1:]))
+            L = [math.dist(a, b) for a, b in seg]
+            k = max(1, int(round(14 * t / tmax)))
+            for j in range(k):
+                d = (j + 0.5) / k * sum(L)
+                (a, b), l0 = (seg[0], 0.0) if d <= L[0] else (seg[1], L[0])
+                f = (d - l0) / math.dist(a, b)
+                ax.add_patch(Circle((a[0] + f * (b[0] - a[0]), a[1] + f * (b[1] - a[1])), 0.06, color=INK,
+                                    zorder=2))
+        else:
+            ax.plot(*zip(*pts), color="#55555C", lw=1.5, ls=(0, (3, 3)), zorder=1)
+        rxn(ax, *R[r], cmap(t / tmax) if t > 1e-9 else "#4A4B52", s=0.38)
+        ax.text(R[r][0], R[r][1] + 0.36, "G" + r[1:], color=INK, fontsize=12.5, ha="center")
+    for m, st_ in (("S1", "up"), ("S2", "up"), ("T1", "down"), ("T2", "down")):
+        met(ax, *P[m], st_, r=0.34)
+    for m in ("A", "B", "C"):
+        ax.add_patch(Circle(P[m], 0.24, fc=BG, ec=MUTED, lw=1.8, zorder=3))
+    for m in ("E", "D"):
+        ax.add_patch(Circle(P[m], 0.24, fill=False, ec=MUTED, lw=1.8, zorder=3))
+        ax.text(P[m][0], P[m][1], "×", color=UP, fontsize=20, ha="center", va="center", zorder=5)
+        ax.text(P[m][0] + 0.4, P[m][1], "dead end:\nwalks discarded", color=MUTED, fontsize=12, va="center")
+    ax.text(P["S1"][0], P["S1"][1] + 0.55, "|log2FC| 2", color=MUTED, fontsize=12.5, ha="center")
+    ax.text(P["S2"][0], P["S2"][1] - 0.42, "|log2FC| 1", color=MUTED, fontsize=12.5, ha="center", va="top")
+    for m in ("T1", "T2"):
+        ax.text(P[m][0], P[m][1] + (0.55 if m == "T1" else -0.62), "absorbs", color=MUTED, fontsize=12.5,
+                ha="center")
+    # ranked traffic
+    tx = 11.3
+    ax.text(tx, 6.75, "Traffic → gene rank", color=INK, fontsize=17, weight="bold")
+    ax.text(tx, 6.35, "share of counted walks passing each reaction", color=MUTED, fontsize=12.5)
+    order = sorted(rx, key=lambda r: -traffic[r])
+    vals = [traffic[r] for r in order]
+    from scipy.stats import rankdata
+    ranks = rankdata([-v for v in vals], method="min")
+    for i, (r, v, rk) in enumerate(zip(order, vals, ranks)):
+        yy = 5.8 - i * 0.5
+        ax.text(tx, yy, f"#{int(rk)}", color=MUTED, fontsize=13, va="center")
+        ax.text(tx + 0.55, yy, "G" + r[1:], color=INK, fontsize=13.5, va="center")
+        bw_ = 2.6 * v / tmax
+        if v > 1e-9:
+            ax.add_patch(Rectangle((tx + 1.15, yy - 0.15), bw_, 0.3, color=cmap(v / tmax), zorder=3))
+        ax.text(tx + 1.25 + bw_, yy, f"{v:.2f}", color=MUTED, fontsize=12.5, va="center")
+    ax.text(0.5, 0.85, f"Computed with the package's walk on this toy network: {100 * success:.0f}% of released walkers "
+            "are absorbed; G7 and G8 lead only to dead ends, so they carry no counted traffic.\n"
+            "G1 ranks first because twice as many walkers start at S1. Steering is off here (every choice equal).",
+            color=MUTED, fontsize=13, va="center", linespacing=1.5)
+    legend(ax, 0.3, x0=0.6, items_n=2)
+    for ext in ("png", "svg"):
+        fig.savefig(out / f"9_absorbing_walk.{ext}", dpi=200, facecolor=BG)
+    plt.close(fig)
+
+
 def main():
     out = ROOT / "results/figures"; out.mkdir(parents=True, exist_ok=True)
     fig_rule(out)
     fig_arginase(out)
     fig_steer(out)
+    fig_walk(out)
 
 
 if __name__ == "__main__":
