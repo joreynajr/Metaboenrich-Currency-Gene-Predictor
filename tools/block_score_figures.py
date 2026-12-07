@@ -226,51 +226,55 @@ def fig_arginase(out):
 
 def fig_steer(out, beta=2.0):
     import math
+    POS, NEG, ZERO = "#9B87F5", "#2AB3A6", RXN
     W, H = 16, 9
     fig, ax = canvas(W, H)
-    ax.text(0.5, 8.45, "Steering: walkers avoid steps that look blocked", color=INK, fontsize=26, weight="bold",
-            va="center")
-    ax.text(0.5, 7.85, "step score = x(where the walker is) − x(where the step leads)      "
-            "weight = e^(−β × step score),  β = 2      share = weight / sum of weights",
-            color=MUTED, fontsize=15, va="center")
-    mx, my = 2.3, 4.6
-    met(ax, mx, my, "up", r=0.42)
-    ax.text(mx, my + 0.72, "M", color=INK, fontsize=18, ha="center", weight="bold")
-    ax.text(mx, my - 0.72, "x = +1", color=MUTED, fontsize=14, ha="center")
-    ax.text(mx, my - 1.1, "walker is here", color=MUTED, fontsize=13, ha="center", style="italic")
-    steps = [(6.3, "down", -1.0, "decreased"), (4.6, "same", 0.0, "unchanged"), (2.9, "up", 1.0, "also increased")]
-    wts = [math.exp(-beta * (1.0 - v)) for _, _, v, _ in steps]
-    tot = sum(wts)
-    RX, DX = 4.9, 6.9
-    SC, WX, BX, BW = 9.0, 10.55, 12.1, 2.6
-    ax.text(SC, 7.05, "step\nscore", color=INK, fontsize=14, ha="center", va="center", weight="bold")
-    ax.text(WX, 7.05, "weight", color=INK, fontsize=14, ha="center", va="center", weight="bold")
-    ax.text(BX + BW / 2, 7.05, "share of walkers", color=INK, fontsize=14, ha="center", va="center", weight="bold")
-    for (y, st_, v, lab), w in zip(steps, wts):
-        s = 1.0 - v
-        arrow(ax, (mx + 0.45, my + (y - my) * 0.15), (RX - 0.22, y))
-        rxn(ax, RX, y)
-        arrow(ax, (RX + 0.22, y), (DX - 0.36, y))
-        met(ax, DX, y, st_)
-        ax.text(DX, y + 0.5, f"x = {sg(v).replace('.00', '')}" if v else "x = 0", color=MUTED, fontsize=13, ha="center")
-        ax.text(DX, y - 0.55, lab, color=MUTED, fontsize=13, ha="center")
-        ax.text(SC, y, f"1 − ({sg(v).replace('.00', '')}) = {s:g}" if v else "1 − 0 = 1", color=INK, fontsize=15,
-                ha="center", va="center")
-        ax.text(WX, y, f"e^−{beta * s:g} = {w:.3f}" if s else "e^0 = 1", color=INK, fontsize=15, ha="center",
-                va="center")
-        for dy, share, col, tag in ((0.2, 1 / 3, "#55555C", "no steering"), (-0.2, w / tot, CAUSAL, "steered")):
-            ax.add_patch(Rectangle((BX, y + dy - 0.13), BW * share, 0.26, color=col, zorder=3))
-            ax.text(BX + BW * share + 0.1, y + dy, f"{100 * share:.0f}%" if share >= 0.01 else f"{100 * share:.1f}%",
-                    color=INK if col == CAUSAL else MUTED, fontsize=12.5, va="center")
-    ax.add_patch(Rectangle((BX, 2.0), 0.3, 0.2, color="#55555C")); ax.text(BX + 0.4, 2.1, "no steering (β = 0)",
-                                                                            color=MUTED, fontsize=12.5, va="center")
-    ax.add_patch(Rectangle((BX, 1.65), 0.3, 0.2, color=CAUSAL)); ax.text(BX + 0.4, 1.75, "steered (β = 2)",
-                                                                        color=MUTED, fontsize=12.5, va="center")
-    ax.text(0.5, 1.25, "Walkers start at increased metabolites and stop at decreased ones; only walks that arrive are "
-            "counted.\nA gene's walk rank comes from the walker traffic through its reactions. Irreversible "
-            "reactions are only walked forward.\nGain-of-function list: every x flips sign, so walkers avoid steps "
-            "that look overactive.", color=MUTED, fontsize=13.5, va="center", linespacing=1.5)
-    legend(ax, 0.3, x0=0.6, items_n=3)
+    ax.text(0.5, 8.45, "Steering: walkers turn away from reactions that look blocked", color=INK, fontsize=26,
+            weight="bold", va="center")
+    ax.text(0.5, 7.85, "At each fork a walker picks a step with weight e^(−β × block score), β = 2.  "
+            "Dots: where 20 walkers go.", color=MUTED, fontsize=15, va="center")
+    panels = [(1.0, "Looks blocked", "avoided", POS), (0.0, "No evidence", "no change", ZERO),
+              (-1.0, "Looks open (reverse pattern)", "preferred", NEG)]
+    nwalk = 20
+    for i, (score, title, verdict, col) in enumerate(panels):
+        x0 = 0.45 + i * 5.2
+        w_top = math.exp(-beta * score)
+        share = w_top / (w_top + 1.0)
+        ax.text(x0 + 2.35, 6.95, title, color=INK, fontsize=17, ha="center", weight="bold")
+        mx, my = x0 + 0.95, 4.6
+        top, bot = (x0 + 2.55, 5.85), (x0 + 2.55, 3.35)
+        ends = (x0 + 4.25, 5.85), (x0 + 4.25, 3.35)
+        arrow(ax, (x0 - 0.05, my), (mx - 0.33, my))
+        ax.add_patch(Circle((mx, my), 0.28, fill=False, ec=MUTED, lw=2, zorder=3))
+        for (rx, ry), (ex, ey), sh, c in ((top, ends[0], share, col), (bot, ends[1], 1 - share, ZERO)):
+            ax.plot([mx, rx, ex], [my, ry, ey], color="#3A3B42", lw=2 + 14 * sh, solid_capstyle="round", zorder=1)
+            rxn(ax, rx, ry, c, s=0.46)
+            ax.add_patch(Circle((ex, ey), 0.22, fill=False, ec=MUTED, lw=1.8, zorder=3))
+            k = int(round(sh * nwalk))
+            seg = [((mx, my), (rx, ry)), ((rx, ry), (ex, ey))]
+            L = [math.dist(a, b) for a, b in seg]
+            for j in range(k):
+                t = (j + 0.5) / max(k, 1) * sum(L)
+                (a, b), l0 = (seg[0], 0.0) if t <= L[0] else (seg[1], L[0])
+                f = (t - l0) / math.dist(a, b)
+                px, py = a[0] + f * (b[0] - a[0]), a[1] + f * (b[1] - a[1])
+                ax.add_patch(Circle((px, py), 0.075, color=INK, zorder=4))
+            ax.text(ex + 0.38, ey, f"{100 * sh:.0f}%", color=INK, fontsize=16, va="center", weight="bold")
+        ax.text(top[0], top[1] + 0.48, f"block {score:+g}".replace("+0", "0").replace("-", "−"),
+                color=col if score else MUTED, fontsize=14, ha="center", weight="bold")
+        ax.text(bot[0], bot[1] - 0.6, "block 0", color=MUTED, fontsize=14, ha="center")
+        wt = f"e^(−2 × {score:g}) = {w_top:.2f}".replace("−2 × -1", "−2 × −1")
+        ax.text(x0 + 2.35, 2.25, f"weight {wt}  vs  1", color=MUTED, fontsize=13.5, ha="center")
+        ax.text(x0 + 2.35, 1.8, verdict, color=col if score else MUTED, fontsize=16, ha="center", style="italic",
+                weight="bold")
+    # colour key for reaction block score
+    kx, ky = 0.6, 0.4
+    ax.text(kx, ky, "reaction block score:", color=MUTED, fontsize=13, va="center")
+    for j, (c, lab) in enumerate(((NEG, "negative (looks open)"), (ZERO, "0"), (POS, "positive (looks blocked)"))):
+        xx = kx + 2.6 + j * 3.0
+        rxn(ax, xx, ky, c, s=0.3); ax.text(xx + 0.3, ky, lab, color=MUTED, fontsize=13, va="center")
+    ax.text(0.6, 1.0, "Walkers start at increased metabolites; only walks that reach a decreased metabolite are counted. "
+            "Gain-of-function list: signs flipped.", color=MUTED, fontsize=13, va="center")
     for ext in ("png", "svg"):
         fig.savefig(out / f"8_steering.{ext}", dpi=200, facecolor=BG)
     plt.close(fig)
