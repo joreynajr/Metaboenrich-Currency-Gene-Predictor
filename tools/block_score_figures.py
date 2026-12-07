@@ -456,6 +456,59 @@ def fig_combine(out, lam=0.3):
     plt.close(fig)
 
 
+def fig_flow(out):
+    from matplotlib.patches import FancyBboxPatch
+    TRAF = "#F2B33D"
+    W, H = 16, 9
+    fig, ax = canvas(W, H)
+    ax.text(0.5, 8.45, "MetaboCatalyst: from metabolite changes to a ranked gene list", color=INK, fontsize=26,
+            weight="bold", va="center")
+
+    def box(x0, y0, x1, y1, title, body, ec, tc=INK):
+        ax.add_patch(FancyBboxPatch((x0, y0), x1 - x0, y1 - y0, boxstyle="round,pad=0.02,rounding_size=0.15",
+                                    fc="#26272D", ec=ec, lw=2.2, zorder=2))
+        cx = (x0 + x1) / 2
+        ax.text(cx, y1 - 0.32, title, color=tc, fontsize=15, ha="center", va="center", weight="bold", zorder=3)
+        ax.text(cx, y1 - 0.68, body, color=MUTED, fontsize=12.5, ha="center", va="top", zorder=3,
+                linespacing=1.35)
+        return (x0, y0, x1, y1)
+
+    def link(p, q, label=None, col=MUTED, off=(0, 0.22), ha="center"):
+        ax.add_patch(FancyArrowPatch(p, q, arrowstyle="-|>", mutation_scale=16, color=col, lw=2, zorder=1,
+                                     shrinkA=2, shrinkB=2))
+        if label:
+            ax.text((p[0] + q[0]) / 2 + off[0], (p[1] + q[1]) / 2 + off[1], label, color=col, fontsize=12.5,
+                    ha=ha, va="center", style="italic")
+
+    box(0.4, 5.35, 3.0, 6.85, "Metabolomics", "log2FC and p\nper metabolite", MUTED)
+    box(0.4, 2.45, 3.0, 3.95, "Network", "Human-GEM, pruned:\nreactions, sides, genes", MUTED)
+    box(3.8, 3.75, 6.9, 5.55, "1  Map changes", "x = log2FC if significant, else 0\nincreased = walk sources\n"
+        "decreased = walk targets", INK)
+    box(7.8, 5.35, 11.1, 7.15, "2  Block evidence", "per reaction: mean x substrates\n− mean x products\n"
+        "per gene: best reaction → b", CAUSAL)
+    box(7.8, 2.15, 11.1, 4.15, "3  Steered absorbing walk", "increased → decreased, ≤ 12 reactions\n"
+        "step weight e^(−β × score), β = 2\ntraffic of arriving walks → rank", TRAF)
+    box(12.0, 3.75, 14.4, 5.55, "4  Combine", "walk position\n× (1 + λ × b)\nλ = 0.3", INK)
+    ax.text(15.3, 4.65, "Final\ngene\nranking", color=INK, fontsize=16, ha="center", va="center", weight="bold",
+            linespacing=1.2)
+    link((3.0, 6.1), (3.8, 5.1))
+    link((3.0, 3.2), (3.8, 4.2))
+    link((6.9, 5.1), (7.8, 6.1))
+    link((6.9, 4.2), (7.8, 3.2))
+    link((9.45, 5.35), (9.45, 4.15), "steers", col=CAUSAL, off=(0.45, 0))
+    link((11.1, 6.1), (12.0, 5.1), "b", col=CAUSAL, off=(0.2, 0.25))
+    link((11.1, 3.2), (12.0, 4.2), "walk rank", col=TRAF, off=(0.35, -0.32))
+    link((14.4, 4.65), (14.8, 4.65))
+    ax.add_patch(FancyBboxPatch((0.4, 0.55), 15.2, 0.85, boxstyle="round,pad=0.02,rounding_size=0.12", fc="none",
+                                ec=GOF, lw=1.6, ls=(0, (4, 3))))
+    ax.text(8.0, 0.97, "Gain-of-function list: the same four steps with every x flipped (walk runs decreased → "
+            "increased; scores the overactive pattern). Built in, not yet evaluated.", color=MUTED, fontsize=13,
+            ha="center", va="center")
+    for ext in ("png", "svg"):
+        fig.savefig(out / f"11_pipeline.{ext}", dpi=200, facecolor=BG)
+    plt.close(fig)
+
+
 def main():
     out = ROOT / "results/figures"; out.mkdir(parents=True, exist_ok=True)
     fig_rule(out)
@@ -463,6 +516,7 @@ def main():
     fig_steer(out)
     fig_walk(out)
     fig_combine(out)
+    fig_flow(out)
 
 
 if __name__ == "__main__":
