@@ -282,10 +282,13 @@ def mix(col, f):
     return "".join(f"{round(x + f * (y - x)):02X}" for x, y in zip(a, b))
 
 
-def efs_f(sc, smax):
-    """Shade strength for an EFS: steep (power 2.5), so the top score stands well clear of the rest; a small floor
-    keeps any positive score visible. 3.96 of 6.13 -> 0.39; 0.5 of 6.13 -> 0.08."""
-    return 0.08 + 0.92 * (sc / smax) ** 2.5
+def shade_f(v, vmax):
+    """Shade strength for a score or |log2FC|: power 1.5 with a floor of 0.25, so every non-zero value keeps its
+    hue and the largest stands out. 3.96 of 6.13 -> 0.64; 0.5 of 6.13 -> 0.27."""
+    return 0.25 + 0.75 * (v / vmax) ** 1.5
+
+
+efs_f = shade_f
 
 
 def split_square(shapes, c, side, c_lof, c_gof, name):
@@ -382,13 +385,16 @@ def slide_context(prs, D, unit, focus_mets, focus_rxn_ids, causal_gene, mode, ti
     for p, lab, causal in labels:
         label(gl_.shapes, p[0], p[1] - 0.22, 1.8, lab, 10.5, LOF if causal else INK, bold=causal, align="c", h=0.22)
     gm = sh.add_group_shape(); gm.name = "Metabolites"
+    xmax = max(abs(x.get(m, 0.0)) for m in mets)
     for m in mets:
         p = to(pos[("m", m)])
         state = "up" if x.get(m, 0) > 0 else "down" if x.get(m, 0) < 0 else "same" if m in meas else "nm"
         foc = m in fm
         r_ = 0.13 if foc else 0.065
-        if state in ("up", "down"):
-            circle(gm.shapes, p, r_, fill=UP if state == "up" else DOWN, name=g.node_names[m])
+        if state in ("up", "down"):                     # shade follows |log2FC|, as reactions follow their score
+            fx = shade_f(abs(x[m]), xmax)
+            circle(gm.shapes, p, r_ * (0.7 + 0.6 * abs(x[m]) / xmax), fill=mix(UP if state == "up" else DOWN, fx),
+                   name=g.node_names[m])
         else:
             c_ = circle(gm.shapes, p, r_, fill=BG, edge=INK if state == "same" else DIM, lw=1.25 if foc else 0.75,
                         name=g.node_names[m])
@@ -418,7 +424,8 @@ def build(out):
                   "Every reaction that touches the metabolites of the close-up, coloured by EFS",
                   "{n_r} reactions and {n_m} metabolites: every reaction using arginine, urea, ornithine, citrulline, "
                   "argininosuccinate, agmatine or allantoate.\n\nBold labels: the metabolites of the close-up. "
-                  "Large squares: reactions joining two of those metabolites. Darker purple = higher EFS.\n\n"
+                  "Large squares: reactions joining two of those metabolites.\n\nShading and size follow the numbers: brighter, "
+                  "larger purple = higher EFS; brighter, larger red or blue = larger change (|log2FC|).\n\n"
                   "Arginine feeds dozens of reactions, "
                   "and each one picks up its +3.96. Only arginase also has its product (urea) fall.")
     focus_asl = [r for r, gl in ASL_MAIN + ASL_SIDE if gl]
@@ -429,7 +436,8 @@ def build(out):
                   "Every reaction that touches the metabolites of the close-up, coloured by walk traffic",
                   "{n_r} reactions and {n_m} metabolites: every reaction using citrulline, argininosuccinate, "
                   "fumarate, AMP, carbamoyl phosphate, homocitrulline or lysine.\n\nBold labels and large squares: "
-                  "the two routes of the close-up.\n\nMost reactions here carry little or no counted traffic; the "
+                  "the two routes of the close-up.\n\nShading follows the numbers: brighter teal = more traffic; "
+                  "brighter, larger red or blue = larger change (|log2FC|).\n\nMost reactions here carry little or no counted traffic; the "
                   "walk concentrates on the few that connect the increases to the decreases.")
     prs.save(out)
     print("wrote", out)
