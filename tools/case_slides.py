@@ -304,7 +304,8 @@ def split_square(shapes, c, side, c_lof, c_gof, name):
     return g
 
 
-def slide_context(prs, D, unit, focus_mets, focus_rxn_ids, causal_gene, mode, title, subtitle, note):
+def slide_context(prs, D, unit, focus_mets, focus_rxn_ids, causal_gene, mode, title, subtitle, note, callout=None):
+    """callout: (reaction base ids, text): a note placed above the metabolites of those reactions."""
     A, g = D[unit], D["g"]
     nid = names(g)
     x, meas = A["x"], set(A["u"]["measured"])
@@ -403,6 +404,17 @@ def slide_context(prs, D, unit, focus_mets, focus_rxn_ids, causal_gene, mode, ti
         if foc:
             label(gm.shapes, p[0], p[1] + r_ + 0.11, 1.8, g.node_names[m], 11 if foc else 9.5,
                   INK if foc else MUTED, bold=foc, align="c", h=0.2)
+    if callout:
+        cb, ctxt = callout
+        pts = [to(pos[("m", m)]) for b_ in cb if b_ in rb for r in rb[b_] for m in r2m[r] if m not in fm]
+        if pts:
+            w, ty = 2.6, 1.75
+            mx = sum(p[0] for p in pts) / len(pts)
+            cx = min(max(mx, X0 + w / 2), 9.5 - w / 2)
+            top = min(p[1] for p in pts)
+            gco = sh.add_group_shape(); gco.name = "Callout"
+            line(gco.shapes, (mx, ty + 0.33), (mx, top - 0.12), LOF, 1.0, round_cap=False)
+            label(gco.shapes, cx, ty, w, ctxt, 10.5, LOF, italic=True, align="c", h=0.6)
     label(sh, 9.6, 2.6, 3.4, note.format(n_r=len(rb), n_m=len(mets)), 13, MUTED, h=3.2)
     g_ = sh.add_group_shape(); g_.name = "Legend"
     items = [("met", "up", "increased"), ("met", "down", "decreased"), ("met", "same", "unchanged"),
@@ -427,7 +439,10 @@ def build(out):
                   "Large squares: reactions joining two of those metabolites.\n\nShading and size follow the numbers: brighter, "
                   "larger purple = higher EFS; brighter, larger red or blue = larger change (|log2FC|).\n\n"
                   "Arginine feeds dozens of reactions, "
-                  "and each one picks up its +3.96. Only arginase also has its product (urea) fall.")
+                  "and each one picks up its +3.96. Only arginase also has its product (urea) fall.",
+                  callout=({"R_MAR05268", "R_MAR05269", "R_MAR05270", "R_MAR05283"},
+                           "Protein breakdown → 17 amino acids\n8 fall, 8 unchanged, arginine rises\n"
+                           "averaged: EFS only 0.4–0.6"))
     focus_asl = [r for r, gl in ASL_MAIN + ASL_SIDE if gl]
     slide_asl_close(prs, D)
     slide_context(prs, D, "asld", ["citrulline", "argininosuccinate", "fumarate", "AMP", "carbamoyl-phosphate",
