@@ -1,0 +1,604 @@
+% MetaboCatalyst workflow: Enzyme Function Score, steered capped walk, and their combination (D44-D46)
+% Compiles with pdfLaTeX or Tectonic (standard packages only).
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
+
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Sset}{\mathcal{S}}
+\newcommand{\Tset}{\mathcal{T}}
+\newcommand{\Mset}{\mathcal{M}}
+\newcommand{\X}{\mathcal{X}}
+\newcommand{\fwd}{{\rightarrow}}
+\newcommand{\bwd}{{\leftarrow}}
+\newcommand{\EFS}{\mathrm{EFS}}
+\newtheorem*{remark}{Remark}
+
+\definecolor{efs}{HTML}{7B68D9}
+\definecolor{walk}{HTML}{1F9488}
+
+\title{MetaboCatalyst workflow:\\
+Enzyme Function Score, steered capped walk, and their combination}
+\author{MetaboCatalyst methods note}
+\date{Code: \code{metaboenrich/blend.py}, \code{metaboenrich/walk.py},
+\code{python -m metaboenrich -{}-mode boost}; branch \code{null-calibration}, commit \code{26290f1};\\
+decisions D44 (2026-12-04), D45 (2026-12-05), D46 (2026-12-07); this note 2026-12-08}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+MetaboCatalyst ranks the genes of a genome-scale metabolic network by how likely each is
+to be the cause of an observed metabolite profile. It reads the data in two ways and
+combines them into one ranked list. The \emph{Enzyme Function Score} (EFS) is local
+evidence: a reaction scores the footprint of a failing enzyme, what it consumes up and/or
+what it makes down, averaged over the measured metabolites on each side. The
+\emph{absorbing walk} is network-wide evidence: walkers start at the significantly
+increased metabolites, follow reaction directions, and are counted only if they reach a
+significantly decreased metabolite within 12 reactions. The EFS also \emph{steers} the
+walk: at each metabolite a walker picks its next reaction with weight
+$e^{-\beta\cdot\EFS}$ ($\beta=2$), so reactions that look blocked pass fewer walkers.
+Finally each gene's place on the walk's ranking is multiplied by $1+\lambda\cdot\EFS$
+($\lambda=0.3$). On the test set (75 comparisons from 52 studies; causal genes ranked
+among a shared list of 1,060 genes), the final ranking puts the causal gene first in 9
+comparisons and in the top 10 in 21 (median rank 65). Reafect puts it in the top 10 in
+22 (median 107), the steered walk alone 13 (median 75), and the EFS alone 19 (median
+540). The gain is confined to causal enzymes next to the measured data. Where the causal
+enzyme touches no measured metabolite, no method we have tested ranks it usefully. Every
+setting was chosen on this test set, so these figures are optimistic until confirmed on
+new comparisons. A mirror list for gain-of-function causes is built in but not yet
+evaluated.
+\end{abstract}
+
+\tableofcontents
+
+%======================================================================
+\section{Overview}
+%======================================================================
+
+For one comparison (cases vs controls, or perturbed vs unperturbed), MetaboCatalyst takes
+a differential-abundance (DAA) table and returns a ranking of genes. It runs in three
+phases (Figure~\ref{fig:overview}).
+\begin{enumerate}[nosep]
+  \item \textbf{Inputs and mapping} (\S\ref{sec:inputs}, \S\ref{sec:network}). Map the
+        measured metabolites onto the network and classify each as significantly
+        increased, significantly decreased, or unchanged.
+  \item \textbf{Two readings of the data.}
+        \begin{itemize}[nosep]
+          \item \emph{EFS} (\S\ref{sec:efs}): for every reaction, how well its own
+                substrates and products fit a failing enzyme. A gene takes its best
+                reaction's score $b_g\ge0$; ranking genes by $b_g$ alone gives the EFS
+                ranking.
+          \item \emph{Steered absorbing walk} (\S\ref{sec:walk}): walkers run from the
+                increased to the decreased metabolites within 12 reactions, avoiding
+                reactions with a high EFS. Reactions are scored by the traffic they
+                carry, genes by their best reaction. This gives the walk rank $r_g$.
+        \end{itemize}
+  \item \textbf{Combine and rank} (\S\ref{sec:combine}):
+        $s_g=\bigl(1-\tfrac{r_g-1}{n}\bigr)(1+\lambda b_g)$; genes are ranked by $s_g$.
+\end{enumerate}
+
+\paragraph{Changes since the D44 note (\code{docs/metabocatalyst.boost.tex}).}
+\begin{itemize}[nosep]
+  \item The block score is renamed the Enzyme Function Score and is now a \emph{mean} per
+        side over measured metabolites, not a sum (D46).
+  \item The walk is steered away from reactions with a high EFS, $\beta=2$ (D45, D46).
+  \item A gain-of-function mirror list is written on every run (D45).
+  \item Results: top 1 7$\to$9, top 10 21 (same), median 72$\to$65.
+\end{itemize}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth, every node/.style={font=\small},
+  box/.style={draw,rounded corners=2pt,align=center,minimum height=9mm,inner sep=4pt,fill=white},
+  inp/.style={box,fill=black!4}, ef/.style={box,draw=efs,very thick}, wk/.style={box,draw=walk,very thick},
+  res/.style={box,very thick}]
+  \node[inp] (daa) at (0,1.0) {DAA table\\(log$_2$FC, $p$)};
+  \node[inp] (net) at (0,-1.0) {Network\\(pruned\\Human-GEM)};
+  \node[box] (map) at (3.3,0) {Map changes\\up / down /\\unchanged};
+  \node[ef] (efs) at (7.3,1.3) {EFS per reaction\\$\Rightarrow b_g$};
+  \node[wk] (wlk) at (7.3,-1.3) {Steered walk\\$\Rightarrow r_g$};
+  \node[box] (cmb) at (11.6,0) {Combine\\$p_g\,(1+\lambda b_g)$\\$\Rightarrow$ final ranking};
+  \draw[->] (daa) -- (map); \draw[->] (net) -- (map);
+  \draw[->] (map) -- (efs); \draw[->] (map) -- (wlk);
+  \draw[->,efs,thick] (efs) -- node[right,font=\footnotesize\itshape]{steers} (wlk);
+  \draw[->,efs,thick] (efs) -- (cmb); \draw[->,walk,thick] (wlk) -- (cmb);
+  \begin{scope}[on background layer]
+    \node[draw=black!25,rounded corners,fit=(daa)(net)(map),inner sep=5pt,label={[font=\footnotesize]above:Phase 1}] {};
+    \node[draw=black!25,rounded corners,fit=(efs)(wlk),inner sep=5pt,label={[font=\footnotesize]above:Phase 2}] {};
+    \node[draw=black!25,rounded corners,fit=(cmb),inner sep=5pt,label={[font=\footnotesize]above:Phase 3}] {};
+  \end{scope}
+\end{tikzpicture}
+\caption{The workflow. The EFS is used twice: it steers the walk, and it lifts genes in the
+final combination.}
+\label{fig:overview}
+\end{figure}
+
+The two readings fail in different places, which is why they are combined. The EFS is
+strong when the causal enzyme sits next to changed metabolites, but it gives no
+information about any other gene. The walk ranks every gene the data's routes pass
+through, but spreads its score along those routes and ranks local causal genes less
+sharply. Two worked examples (\S\ref{sec:examples}) show each one finding a causal gene
+the other misses.
+
+%======================================================================
+\section{Inputs and notation}\label{sec:inputs}
+%======================================================================
+
+\begin{itemize}[nosep]
+  \item $G=(V,E)$ is the bipartite metabolite--reaction graph of the pruned network
+        (\S\ref{sec:network}), with $V=M\cup R$. Each edge joins a metabolite to a
+        reaction node and is labelled \emph{substrate} or \emph{product}. Each reaction
+        node can run forward, backward or both.
+  \item $\Mset\subseteq M$ is the set of metabolites measured in the comparison that map
+        onto the network.
+  \item For $\mu\in\Mset$: an effect size $\ell_\mu$ and a $p$-value. For cell and tissue
+        studies $\ell_\mu=\log_2\mathrm{FC}$. For inborn-error patient groups, $\ell_\mu$
+        is the group-mean $z$-score. Significance follows the comparison's registered
+        rule (D22--D29): Welch $t$-test with raw $p<0.05$ for Metabolomics Workbench and
+        MetaboLights tables; for patient groups, BH $q<0.05$ on the group $z$-test and
+        $|\text{mean } z|\ge1$.
+  \item $\Sset$ is the set of significantly \emph{increased} metabolites (the sources).
+        $\Tset$ is the set of significantly \emph{decreased} metabolites (the targets).
+        This is the ``sources = increased'' orientation (D20/D21).
+  \item $\varphi_\mu=|\ell_\mu|$ for $\mu\in\Sset\cup\Tset$.
+  \item $\mathcal{U}$ is the gene universe ranked: on the benchmark, the shared list of
+        $n=1{,}060$ genes every method can rank; in the command-line tool, every gene on
+        the network ($n=2{,}191$).
+\end{itemize}
+
+%======================================================================
+\section{The network}\label{sec:network}
+%======================================================================
+
+Both readings run on the same network: Human-GEM 2.0.1 after 3-rule pruning,
+described in \path{docs/3_rule_pruning_methods.md}. In short:
+\begin{itemize}[nosep]
+  \item compartments merged; transport, exchange, biomass and pool pseudo-reactions
+        removed; reactions with more than 20 metabolites dropped;
+  \item \textbf{Rule 1}: each reaction is split into substrate$\to$product links that
+        share carbon atoms (KEGG RCLASS and cleaned RXNMapper atom maps). A link is one
+        reaction node carrying the reaction's genes and direction;
+  \item \textbf{Rule 2}: cofactor couples (pairs found in many reactions, such as
+        NAD$^+$/NADH) are removed;
+  \item \textbf{Rule 3}: carrier links (CoA, cholesterol and others attached through a
+        heteroatom) are removed;
+  \item a safeguard keeps the rarest link of a reaction that would otherwise lose all of
+        them; \textbf{Rule 4} removes links that break the carbon budget.
+\end{itemize}
+The result has 3,808 metabolites, 6,066 reaction nodes, 12,688 edges and 2,191 genes
+(edge-list fingerprint \code{4d138f87\dots6561}). Most reaction nodes (95\%) have one
+substrate and one product; 322 have several metabolites on a side, for example the
+lumped apolipoprotein reactions (apoC1 $\to$ 17 amino acids).
+
+%======================================================================
+\section{Enzyme Function Score (EFS)}\label{sec:efs}
+%======================================================================
+
+\subsection{Definition}
+Each metabolite gets a signed value from the significant changes only:
+\begin{equation}
+  x_\mu=\begin{cases}
+    +\varphi_\mu & \mu\in\Sset\ (\text{increased}),\\
+    -\varphi_\mu & \mu\in\Tset\ (\text{decreased}),\\
+    0 & \text{measured, unchanged.}
+  \end{cases}
+\end{equation}
+Metabolites that were not measured get no value. For a reaction node $\rho$, let
+$\mathrm{sub}(\rho)$ and $\mathrm{prod}(\rho)$ be its substrates and products \emph{in
+the direction the network allows} (a backward-only reaction has them swapped), and let
+$\bar x(A)$ be the mean of $x$ over the measured metabolites of side $A$, or 0 if none
+is measured. Then
+\begin{equation}
+  E(\rho)=\bar x\bigl(\mathrm{sub}(\rho)\bigr)-\bar x\bigl(\mathrm{prod}(\rho)\bigr),
+  \qquad
+  \EFS(\rho)=\begin{cases}|E(\rho)| & \rho \text{ reversible},\\ E(\rho) & \text{otherwise,}\end{cases}
+\end{equation}
+and a gene takes its best reaction:
+\begin{equation}
+  b_g=\max\Bigl(0,\ \max_{\rho\ni g}\EFS(\rho)\Bigr).
+\end{equation}
+
+\subsection{Reading: magnitude $\times$ support}
+$E(\rho)>0$ means what the reaction consumes went up and/or what it makes went down: the
+footprint of reduced flux through $\rho$. For a one-substrate, one-product reaction,
+$\EFS$ = magnitude $\times$ support, where \emph{magnitude} is the mean $|\log_2\mathrm{FC}|$
+of the sides that fit the pattern and \emph{support} is how many sides fit (0, 1 or 2):
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Pattern & Substrate & Product & EFS\\
+\midrule
+Both sides fit & $+2$ & $-2$ & $2\times2=4$\\
+Substrate up only & $+2$ & $0$ & $2\times1=2$\\
+Product down only & $0$ & $-2$ & $2\times1=2$\\
+Reverse pattern (irreversible) & $-2$ & $+2$ & $0$ (gain-of-function list: 4)\\
+Reversible reaction & $+2$ & $-2$ & 4 in both lists\\
+Product not measured & $+2$ & n/m & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+An unchanged measured metabolite contributes 0 to its side's mean; an unmeasured one is
+left out. A reaction needs at least one significant neighbour to score.
+
+\paragraph{Why a mean (D46).} The earlier block score summed $x$ over each side, so a
+reaction scored higher for the number of metabolites it touches, not for the size of the
+change. In arginase deficiency the lumped apoC1--3 reactions (17 amino-acid products)
+outscored arginase itself. With the mean, a side's 8 decreased, 8 unchanged and 1
+increased amino acid (arginine) average to a small value, and those reactions score
+0.4--0.6, against 6.13 for arginase. On the test set the change alters no causal gene's
+score and no headline number; it was adopted on stoichiometry, not performance.
+
+\begin{remark}
+This is Reafect's block rule applied to one reaction at a time, without Reafect's
+spreading over pathway maps (D38). Used alone as a ranking it matches Reafect where the
+causal enzyme touches a changed metabolite. It gives no rank at all to the other genes,
+which all tie at the bottom.
+\end{remark}
+
+%======================================================================
+\section{Steered absorbing walk, capped at 12 reactions}\label{sec:walk}
+%======================================================================
+
+The walk is the directed absorbing random walk of
+\path{docs/metaboenrich.directed_absorbing_random_walk.tex}, with three settings fixed:
+sources are the increased metabolites, a step cap of 12 reactions (D41/D42), and
+steering by the EFS (D45).
+
+\subsection{State space}
+Walkers carry their direction of travel, so the walk runs on a directed graph of states
+$\X$:
+\begin{itemize}[nosep]
+  \item \emph{start states}, one per metabolite;
+  \item \emph{direction states} $\rho^{\fwd}$ and/or $\rho^{\bwd}$ per reaction node, as
+        its direction allows;
+  \item \emph{arrival states} $(\mu\mid d)$: on metabolite $\mu$, having arrived through
+        direction $d$.
+\end{itemize}
+The arcs are: start $\mu\to d$ if $d$ consumes $\mu$; $d\to(\mu\mid d)$ if $d$ produces
+$\mu$; and $(\mu\mid d)\to d'$ if $d'$ consumes $\mu$, except $d'=\overline d$ (no
+immediate reversal through the same reaction). Arrival states of targets absorb every
+walker ($a_u=1$); all other states have $a_u=0$. States from which no target can be
+reached are dropped; walkers that step into a dead end are lost.
+
+\subsection{Steering}\label{sec:steer}
+A blocked enzyme should pass less flux, so at a metabolite a walker prefers reaction
+directions that do \emph{not} look blocked. For a direction $d$ of reaction $\rho$, let
+$\EFS_d$ be the score of that direction: $\bar x$ of the side $d$ consumes minus $\bar x$
+of the side it produces (so $\EFS_{\rho^{\bwd}}=-\EFS_{\rho^{\fwd}}$; no absolute value
+here). Each arc into a direction state gets weight
+\begin{equation}
+  w_{u\to d}=\exp\bigl(\mathrm{clip}(-\beta\,\EFS_d,\,-10,\,10)\bigr),\qquad \beta=2,
+\end{equation}
+and every other arc has weight 1. The transition probabilities are
+\begin{equation}
+  Q_{uv}=(1-a_u)\,\frac{w_{u\to v}}{\sum_{v'}w_{u\to v'}} .
+\end{equation}
+With $\beta=0$ this is the unsteered walk. At a fork between a reaction with EFS $+1$ and
+one with EFS 0, the first gets weight $e^{-2}=0.14$ against 1, so 12\% of walkers take it;
+with EFS $-1$ (the reverse pattern) it gets $e^{2}=7.4$, so 88\% do.
+
+\subsection{The step cap}
+A reaction is two walk steps (into the direction state, then out to a metabolite). With a
+cap of $L=12$ reactions, only walks absorbed within $T=2L=24$ steps count. Let $g_k(u)$
+be the probability that a walk from $u$ is absorbed within $k$ more steps:
+\begin{equation}
+  g_0=a,\qquad g_k=a+Q\,g_{k-1}\quad(k=1,\dots,T).
+\end{equation}
+For source $s$, $h_T(s)=g_T(s)$ is the probability of absorption within the cap. With
+$n^{(0)}_s=e_s$ and $n^{(t+1)}_s=Q^{\top}n^{(t)}_s$, the expected number of times a walk
+from $s$ that is absorbed within the cap crosses arc $u\to v$ is
+\begin{equation}
+  c_s(u\to v)=\frac{1}{h_T(s)}\sum_{t=0}^{T-1} n^{(t)}_s(u)\,Q_{uv}\,g_{T-t-1}(v).
+  \label{eq:capped}
+\end{equation}
+This is the finite-horizon form of Doob's $h$-transform: be at $u$ after $t$ steps, step
+to $v$, then be absorbed within the $T-t-1$ steps left. It is computed exactly, not by
+simulation. Without a cap, traffic spreads over hundreds of reactions far from the data;
+caps from 10 to 20 perform about equally well (D42).
+
+\subsection{From traffic to gene ranks}
+\begin{enumerate}[nosep]
+  \item \textbf{Net flow and throughput.} The signed arc traffic is summed onto the edges
+        of $G$, giving net flow $F_s(e)$. Throughput is
+        $T_s(v)=\tfrac12\sum_{e\ni v}|F_s(e)|$.
+  \item \textbf{Source weights.} Source $s$ releases walkers in proportion to
+        $\varphi_s$; its share of the walkers absorbed within the cap is
+        $w_s=\varphi_s h_T(s)/\sum_{s'}\varphi_{s'}h_T(s')$.
+  \item \textbf{Node scores.} Traffic (conductivity) $c(v)=\sum_s w_sT_s(v)$; bottleneck
+        $\beta(v)=\max_s T_s(v)$.
+  \item \textbf{Reaction score.} Among reaction nodes with $c>0$, the mean of the
+        percentile ranks of $c$ and $\beta$.
+  \item \textbf{Gene score.} A gene takes its best reaction's score; ties are broken by
+        total traffic. Genes are ranked $1,2,\dots$ on $\mathcal U$; genes on no
+        reaction with traffic share the bottom rank (the average of the ranks they
+        occupy).
+\end{enumerate}
+This gives the walk rank $r_g$.
+
+\subsection{One-sided data}
+If only increased metabolites are significant ($\Tset=\emptyset$), the measured
+metabolites that did not change (the ground) absorb the walkers. If only decreased
+metabolites are significant, the benchmark does not run the walk (every gene gets the same
+walk rank, so the final ranking is the EFS ranking; 2 of 75 comparisons, both TDO2); the
+command-line tool releases walkers evenly from the ground (not evaluated).
+
+%======================================================================
+\section{Combine and rank}\label{sec:combine}
+%======================================================================
+
+\subsection{Definition}
+With the walk rank $r_g$ over the $n$ genes of $\mathcal U$ and the gene EFS $b_g$:
+\begin{align}
+  p_g &= 1-\frac{r_g-1}{n}\qquad(\text{walk position}: 1 \text{ for the walk's top gene}),\\
+  s_g &= p_g\,\bigl(1+\lambda\,b_g\bigr),\qquad \lambda=0.3 .
+\end{align}
+Genes are ranked by $s_g$, highest first; ties get the average rank. (In the code and the
+command-line options this step is called \emph{boost}.)
+
+\subsection{Properties}
+\begin{itemize}[nosep]
+  \item \textbf{EFS only lifts.} $s_g\ge p_g$, with equality when $b_g=0$. A gene with no
+        EFS keeps its walk position; it moves down only when EFS-supported genes overtake
+        it.
+  \item \textbf{Agreement compounds.} The lift scales with $p_g$: a gene high on the walk
+        with a modest EFS beats a gene with a larger EFS that the walk ranks low.
+  \item \textbf{Near the top of the walk, the EFS decides.} Positions of the walk's top
+        100 genes all lie in 0.90--1, while $1+\lambda b_g$ ranges from 1 to 3 or more. So
+        among genes the walk already ranks highly, the EFS sets the order.
+  \item \textbf{Reaching the top from nowhere.} A gene with no walk traffic sits at the
+        tail position, typically 0.3--0.5. It reaches the top only if
+        $1+\lambda b_g>1/p_{\text{tail}}$, i.e.\ $b_g\gtrsim3.3$--$6.7$: a large local
+        change.
+  \item \textbf{Ranks, not raw traffic.} Raw traffic varies by orders of magnitude
+        between comparisons; positions are on the same 0--1 scale in every comparison,
+        so one $\lambda$ works across comparisons.
+\end{itemize}
+
+\subsection{Choice of \texorpdfstring{$\lambda$}{lambda} and \texorpdfstring{$\beta$}{beta}}
+\begin{itemize}[nosep]
+  \item $\lambda$: the grid $\{0.1,0.3,1\}$ was fixed in advance; leaving one study out
+        picks 0.3 for all 52 studies (D44). A finer grid (0.05--2) is flat (top 10
+        20--22): the gain comes from turning the lift on, not from its size (D46).
+  \item $\beta$: with $\lambda=0.3$, $\beta=0/2/3/5/10$ give top 1 $7/9/10/10/9$, top 10
+        $21/21/19/19/20$, median $72/65/60/66/84$ (D46). Steering lifts top-1 hits for
+        any $\beta\ge2$ and nothing improves above 2, so 2 is kept as the smallest value
+        with the full effect. Leave-one-study-out is unstable here; $\beta$ is not a
+        sharply determined parameter.
+\end{itemize}
+
+\subsection{Gain-of-function mirror list}\label{sec:gof}
+An overactive enzyme leaves the reverse footprint (product up, substrate down), which the
+EFS ignores on irreversible reactions and the increased-to-decreased walk cannot cross.
+Every run therefore also writes a mirror list (\code{gof\_genes.tsv}): $x$ negated (so the
+EFS reads product up / substrate down), sources = decreased, targets = increased, and the
+same steering and combination. It is not evaluated: the test set has only 3
+gain-of-function studies.
+
+%======================================================================
+\section{Worked examples}\label{sec:examples}
+%======================================================================
+
+\paragraph{Arginase deficiency: the EFS finds the causal gene.}
+Arginine is up ($x=+3.96$) and urea, the product of arginase, is down ($x=-2.17$), so
+arginase has $\EFS=3.96+2.17=6.13$, the highest of any reaction, and ARG1 is EFS rank 1
+(tied with ARG2). Walkers rarely pass through arginase, so ARG1 is only walk rank 72:
+$p=1-71/1060=0.933$. Combined,
+\[
+  s_{\text{ARG1}}=0.933\times(1+0.3\times6.13)=0.933\times2.84=2.65,
+\]
+above GATM, the walk's top gene ($p=1$, $b=3.96$, $s=2.19$). ARG1 ranks 1. Dozens of
+other reactions consume arginine and pick up its $+3.96$, but only arginase also has its
+product fall; the apoC1--3 reactions, which list arginine among 17 products, score
+0.4--0.6.
+
+\paragraph{ASL deficiency: the walk finds the causal gene.}
+Citrulline is up and AMP is down. The walk's main route runs citrulline $\to$ ASS1 $\to$
+argininosuccinate $\to$ ASL $\to$ fumarate $\to$ ADSL $\to$ AMP, and ASL is walk rank 4
+($p=0.997$). Its EFS is weak: argininosuccinate was not measured, so only fumarate's rise
+counts ($b=1.56$), and ASL is EFS rank 51. Combined, $s=0.997\times1.47=1.46$, rank 5,
+behind OTC, ASS1 and CTH (walk ranks 2, 3, 5 with $b=2.93$, $2.93$, $2.69$) and ADSL (walk
+rank 1, $b=1.56$). The walk carries ASL; the EFS only reorders the top few.
+
+%======================================================================
+\section{Procedure}
+%======================================================================
+
+\begin{enumerate}[label=\arabic*.,nosep]
+  \item Map the DAA table onto the network. Form $\Sset$, $\Tset$, the ground, $\varphi$
+        and $x$.
+  \item \emph{EFS.} For every reaction node, $E(\rho)$ from the side means over measured
+        metabolites; $\EFS(\rho)$; then $b_g$ by maximum over each gene's reactions.
+  \item \emph{Walk.} Build the states $\X$ and arcs (once per network). Weight the arcs
+        into direction states by $e^{-\beta\EFS_d}$ and normalise. Set absorption at the
+        arrival states of $\Tset$ (or the ground). Compute $g_0,\dots,g_{24}$; propagate
+        $n^{(t)}$ for $t\le24$ per block of sources and accumulate \eqref{eq:capped}.
+        Fold traffic onto edges, weight sources by $w_s$, sum into $c$ and $\beta$.
+  \item Score reactions (mean percentile of $c$ and $\beta$) and genes (best reaction);
+        rank on $\mathcal U$ to get $r_g$.
+  \item \emph{Combine.} $p_g=1-(r_g-1)/n$; $s_g=p_g(1+0.3\,b_g)$; rank descending, ties
+        averaged.
+  \item \emph{Mirror.} Repeat 2--5 with $x\to-x$ and sources and targets swapped
+        (gain-of-function list).
+\end{enumerate}
+\paragraph{Cost.} The EFS is a sparse matrix--vector product. The walk dominates: one
+sparse LU factorisation for the steered transition matrix, $T=24$ sparse products for
+$g$, and 24 more per block of sources. A comparison takes seconds.
+
+%======================================================================
+\section{Evaluation}\label{sec:eval}
+%======================================================================
+
+\subsection{Test set and scoring}
+The test set has 75 case-vs-control comparisons drawn from 52 independent studies or
+patient groups (D26--D29), each with a known causal gene and at least 3 changed
+metabolites on the network: 15 inborn-error patient groups, 50 Metabolomics Workbench
+comparisons and 10 MetaboLights comparisons. The perturbations are knockouts,
+knockdowns, inhibitors and inherited defects. Every method ranks the same shared list of
+1,060 genes; the score of a comparison is the causal gene's rank (best causal gene if
+several). Methods are compared with a two-sided sign test over studies (study median
+rank), so that studies with many comparisons do not dominate. Numbers in this section are
+from \code{tools/workflow\_summary.py} (\code{results/workflow\_summary/}).
+
+\subsection{Results}
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrrrrr}
+\toprule
+Method & Top 1 & Top 10 & Top 20 & Top 50 & Median rank\\
+\midrule
+\textbf{MetaboCatalyst} (steered walk + EFS) & \textbf{9} & 21 & 27 & \textbf{36} & \textbf{65}\\
+Reafect (Bongaerts et al.\ 2022) & 3 & \textbf{22} & \textbf{28} & 34 & 107\\
+Steered walk alone ($\beta=2$) & 2 & 13 & 16 & 29 & 75\\
+Walk capped at 12, unsteered & 3 & 15 & 17 & 30 & 113\\
+EFS alone & 4 & 19 & 23 & 27 & 540\\
+Random (expected) & 0.1 & 0.7 & 1.4 & 3.5 & 530\\
+\bottomrule
+\end{tabular}
+\caption{Causal gene in the top $k$ (of 75 comparisons) and median rank among 1,060
+genes.}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrrl}
+\toprule
+MetaboCatalyst vs & Studies better & Studies worse & $p$\\
+\midrule
+EFS alone & 32 & 14 & 0.011\\
+Reafect & 29 & 20 & 0.25\\
+Walk capped at 12, unsteered & 26 & 23 & 0.78\\
+Steered walk alone & 18 & 31 & 0.085\\
+\bottomrule
+\end{tabular}
+\caption{Two-sided sign test over the 52 studies; studies with equal median rank are
+dropped.}
+\end{table}
+
+MetaboCatalyst has the most top-1 hits and the best median rank, and is level with
+Reafect in the top 10 and top 20. It beats the EFS alone on the sign test, and is ahead
+of Reafect in more studies than behind (not significant). Against the walks alone it wins
+on top-$k$ and median but not on the sign test, for the reason in \S\ref{sec:where}.
+
+\subsection{Where it works}\label{sec:where}
+The 75 comparisons split by whether any causal gene has a reaction touching a metabolite
+measured in that comparison (\emph{local}, 49) or not (\emph{distant}, 26).
+\begin{table}[ht]
+\centering
+\begin{tabular}{l rrr rrr}
+\toprule
+& \multicolumn{3}{c}{Local (49)} & \multicolumn{3}{c}{Distant (26)}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Method & Top 10 & Top 50 & Median & Top 10 & Top 50 & Median\\
+\midrule
+MetaboCatalyst & \textbf{21} & \textbf{32} & \textbf{18} & 0 & 4 & 349\\
+Reafect & \textbf{21} & 29 & 20 & 1 & 5 & 706\\
+Steered walk alone & 11 & 23 & 61 & \textbf{2} & \textbf{6} & 347\\
+Walk capped at 12, unsteered & 13 & 25 & 46 & \textbf{2} & 5 & \textbf{315}\\
+EFS alone & 19 & 27 & 28 & 0 & 0 & 569\\
+\bottomrule
+\end{tabular}
+\caption{Local: a causal gene's reaction touches a measured metabolite. Distant: it does
+not.}
+\end{table}
+\begin{itemize}[nosep]
+  \item \textbf{Local causal genes.} MetaboCatalyst is the best ranking (median 18) and
+        level with Reafect in the top 10. The walk separates the real block from the
+        incidental ones among the many genes with an EFS in a typical comparison.
+  \item \textbf{Distant causal genes.} No method ranks them usefully: the walks place them
+        above chance (median about 320--350 against 530) but rarely in the top 50. Against
+        the unsteered capped walk, MetaboCatalyst is better in 8 of these 26 comparisons
+        and worse in 17, by a median 6 places, because EFS-supported genes overtake the
+        causal gene. These many small losses are why it does not beat the walks on the
+        sign test, even though it is far better on top-$k$ and median rank.
+\end{itemize}
+
+\subsection{What was tested and not adopted}
+\begin{itemize}[nosep]
+  \item \emph{Guided walk} (D44): walkers \emph{prefer} reactions with a high block score
+        ($e^{+\beta B}$). A little worse than the capped walk at every $\beta$.
+  \item \emph{Switch} (D44): the block ranking first when a comparison's strongest block
+        score beats 500 shuffles. Triggered in 4 of 75 comparisons.
+  \item \emph{Best of two ranks} (D37/D38): MetaboCatalyst's earlier lift (D44) beat it in
+        31 studies against 8.
+  \item \emph{Traffic lost to steering} (D45): scoring reactions by the traffic they lose
+        when steered fails (top 10 5): absorbed walkers still pass the blocked reaction.
+  \item \emph{Sources = decreased} (D45), plain or steered, with either polarity: all
+        worse (best top 10 12).
+  \item \emph{Splitting $x$ over a metabolite's reactions} and \emph{half credit for
+        reversible reactions} (D46): both lose top-10 hits (17--19 vs 21).
+\end{itemize}
+
+%======================================================================
+\section{Limitations}
+%======================================================================
+\begin{itemize}[nosep]
+  \item \textbf{Developed on the test set.} The orientation, the cap, the EFS, the
+        steering and the combination were all chosen after being scored on these 75
+        comparisons. Leaving one study out guards $\lambda$ only, and is unstable for
+        $\beta$. The results need confirming on new comparisons; until then
+        \code{-{}-mode boost} is opt-in.
+  \item \textbf{Distant causal genes are not found.} The claim is limited to causal
+        enzymes next to the measured data, about two thirds of the test set.
+  \item \textbf{Small sign-test losses to the walks alone}, from distant causal genes
+        that EFS-supported genes overtake.
+  \item \textbf{Gain of function is not evaluated} (3 studies in the test set).
+  \item \textbf{Annotation artefacts pass through.} A gene inherits the EFS of any
+        reaction it is annotated to.
+  \item \textbf{Universe.} Benchmark ranks are among the 1,060-gene shared list; the
+        command-line tool ranks all 2,191 network genes, so its ranks are not directly
+        comparable to the benchmark numbers.
+  \item \textbf{Archive.} \code{archive/2026-12-04\_boost/} holds the D44 version
+        (unsteered, summed block score), not this one.
+\end{itemize}
+
+%======================================================================
+\section{Implementation and reproduction}
+%======================================================================
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+File & Role\\
+\midrule
+\code{metaboenrich/blend.py} & \code{reaction\_sides}, \code{block\_x}, \code{gof\_x}, \code{reaction\_block} and \code{gene\_block} (EFS), \code{steered\_prep} (steering), \code{boost} (combine)\\
+\code{metaboenrich/walk.py} & absorbing walk; \code{horizon=("steps", 12)} for the cap\\
+\code{metaboenrich/\_\_main\_\_.py} & \code{-{}-mode boost}: 3-rule network, sources = increased, cap 12, \code{-{}-avoid-beta} 2, \code{-{}-boost-lambda} 0.3; writes \code{genes.tsv} and \code{gof\_genes.tsv}\\
+\code{tools/avoid\_walk.py}, \code{tools/combo\_walk.py} & steering alone and with the lift (D45)\\
+\code{tools/side\_mean.py}, \code{tools/beta\_high.py} & mean per side and steering strength (D46); \code{results/beta\_high} holds the current ranks\\
+\code{tools/workflow\_summary.py} & the tables of \S\ref{sec:eval}\\
+\code{tests/test\_blend.py} & unit tests of the EFS, steering and combination\\
+\bottomrule
+\end{tabularx}
+
+\medskip
+To run on new data:
+\begin{center}
+\code{python -m metaboenrich -{}-mode boost -{}-daa table.csv -{}-out results/run}
+\end{center}
+
+\section*{References}
+\begin{itemize}[nosep,leftmargin=*]
+  \item Bongaerts M., et al. (2022). Reafect: a network-based method to rank causal
+        enzymes from metabolomics data. \emph{Mol Genet Metab} 136:199.
+        doi:10.1016/j.ymgme.2022.05.002.
+  \item Robinson J.L., et al. (2020). An atlas of human metabolism. \emph{Sci Signal}
+        13:eaaz1482. (Human-GEM.)
+  \item Doob J.L. (1957). Conditional Brownian motion and the boundary limits of
+        harmonic functions. \emph{Bull Soc Math France} 85:431--458.
+  \item Kemeny J.G., Snell J.L. (1960). \emph{Finite Markov Chains}. Van Nostrand.
+  \item Project decisions: \code{docs/decisions.md}, D17 (walk), D20--D21 (orientation),
+        D26--D29 (test set), D38 (block score), D41--D42 (cap), D44 (combination), D45
+        (steering, gain-of-function list), D46 (mean per side, $\beta$).
+\end{itemize}
+
+\end{document}
