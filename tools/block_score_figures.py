@@ -70,7 +70,7 @@ def legend(ax, y, x0=0.5, gap=2.6, extra=(), items_n=4):
 def fig_rule(out):
     W, H = 16, 9
     fig, ax = canvas(W, H)
-    ax.text(0.5, 8.45, "Block evidence score = magnitude × support", color=INK, fontsize=26, weight="bold",
+    ax.text(0.5, 8.45, "Enzyme Function Score (EFS) = magnitude × support", color=INK, fontsize=26, weight="bold",
             va="center")
     ax.text(0.5, 7.85, "magnitude = average |log2FC| of the sides that fit the pattern: how big the disturbance is.",
             color=MUTED, fontsize=15, va="center")
@@ -157,7 +157,7 @@ def fig_arginase(out):
     v = lambda m: xs.get(m, 0.0)
     W, H = 16, 9
     fig, ax = canvas(W, H)
-    ax.text(0.5, 8.45, "Block scores in arginase deficiency (ARG1)", color=INK, fontsize=26, weight="bold",
+    ax.text(0.5, 8.45, "Enzyme Function Scores in arginase deficiency (ARG1)", color=INK, fontsize=26, weight="bold",
             va="center")
     ax.text(0.5, 7.85, "Real data: every reaction around arginine and urea, with its score", color=MUTED,
             fontsize=15, va="center")
@@ -203,7 +203,7 @@ def fig_arginase(out):
                 color=MUTED, fontsize=13, ha="center")
     # gene list
     tx, ty = 12.3, 4.6
-    ax.text(tx, ty, "Gene block score b", color=INK, fontsize=16, weight="bold")
+    ax.text(tx, ty, "Gene EFS", color=INK, fontsize=16, weight="bold")
     ax.text(tx, ty - 0.4, f"{n_scored} of {n_genes:,} genes score > 0; top:", color=MUTED, fontsize=12.5)
     groups = [(("ARG1", "ARG2"), "two-sided"), (("NOS1", "NOS2", "NOS3", "GATM", "ASL"), "arginine up"),
               (("UMPS", "DHODH"), "orotate up"), (("AGMAT", "ALLC"), "urea down")]
@@ -231,7 +231,7 @@ def fig_steer(out, beta=2.0):
     fig, ax = canvas(W, H)
     ax.text(0.5, 8.45, "Steering: walkers turn away from reactions that look blocked", color=INK, fontsize=26,
             weight="bold", va="center")
-    ax.text(0.5, 7.85, "At each fork a walker picks a step with weight e^(−β × block score), β = 2.  "
+    ax.text(0.5, 7.85, "At each fork a walker picks a step with weight e^(−β × EFS), β = 2.  "
             "Dots: where 20 walkers go.", color=MUTED, fontsize=15, va="center")
     panels = [(1.0, "Looks blocked", "avoided", POS), (0.0, "No evidence", "no change", ZERO),
               (-1.0, "Looks open (reverse pattern)", "preferred", NEG)]
@@ -260,16 +260,16 @@ def fig_steer(out, beta=2.0):
                 px, py = a[0] + f * (b[0] - a[0]), a[1] + f * (b[1] - a[1])
                 ax.add_patch(Circle((px, py), 0.075, color=INK, zorder=4))
             ax.text(ex + 0.38, ey, f"{100 * sh:.0f}%", color=INK, fontsize=16, va="center", weight="bold")
-        ax.text(top[0], top[1] + 0.48, f"block {score:+g}".replace("+0", "0").replace("-", "−"),
+        ax.text(top[0], top[1] + 0.48, f"EFS {score:+g}".replace("+0", "0").replace("-", "−"),
                 color=col if score else MUTED, fontsize=14, ha="center", weight="bold")
-        ax.text(bot[0], bot[1] - 0.6, "block 0", color=MUTED, fontsize=14, ha="center")
+        ax.text(bot[0], bot[1] - 0.6, "EFS 0", color=MUTED, fontsize=14, ha="center")
         wt = f"e^(−2 × {score:g}) = {w_top:.2f}".replace("−2 × -1", "−2 × −1")
         ax.text(x0 + 2.35, 2.25, f"weight {wt}  vs  1", color=MUTED, fontsize=13.5, ha="center")
         ax.text(x0 + 2.35, 1.8, verdict, color=col if score else MUTED, fontsize=16, ha="center", style="italic",
                 weight="bold")
     # colour key for reaction block score
     kx, ky = 0.6, 0.4
-    ax.text(kx, ky, "reaction block score:", color=MUTED, fontsize=13, va="center")
+    ax.text(kx, ky, "reaction EFS:", color=MUTED, fontsize=13, va="center")
     for j, (c, lab) in enumerate(((NEG, "negative (looks open)"), (ZERO, "0"), (POS, "positive (looks blocked)"))):
         xx = kx + 2.6 + j * 3.0
         rxn(ax, xx, ky, c, s=0.3); ax.text(xx + 0.3, ky, lab, color=MUTED, fontsize=13, va="center")
@@ -410,14 +410,14 @@ def fig_combine(out, lam=0.3):
     keep = t[(t.walk <= 10) | (t.final <= 10) | (t.block <= 9)].copy()
     W, H = 16, 9
     fig, ax = canvas(W, H)
-    ax.text(0.5, 8.45, "Three rankings: block evidence, walk, and the two combined", color=INK, fontsize=26,
+    ax.text(0.5, 8.45, "Three rankings: EFS, walk, and the two combined", color=INK, fontsize=26,
             weight="bold", va="center")
-    ax.text(0.5, 7.85, f"final score = walk position × (1 + λ × b)      walk position = 1 − (walk rank − 1) / "
+    ax.text(0.5, 7.85, f"final score = walk position × (1 + λ × EFS)      walk position = 1 − (walk rank − 1) / "
             f"{n:,}      λ = {lam:g}", color=MUTED, fontsize=15, va="center")
     ax.text(0.5, 7.4, "Arginase deficiency (real data): genes in the top 10 of any of the three rankings.",
             color=MUTED, fontsize=15, va="center")
     BX, WX, FX, top, step = 2.55, 5.9, 9.25, 6.5, 0.3
-    heads = ((BX, "block rank", "right", "b alone"), (WX, "walk rank", "center", "walker traffic"),
+    heads = ((BX, "EFS rank", "right", "EFS alone"), (WX, "walk rank", "center", "walker traffic"),
              (FX, "final rank", "left", "combined"))
     for x, h, ha, sub in heads:
         ax.text(x, 7.0, h, color=INK, fontsize=15, ha=ha, weight="bold")
@@ -442,99 +442,18 @@ def fig_combine(out, lam=0.3):
         ax.text(FX, ys[3], f"{r.sym}  #{r.final:g}", color=tc, fontsize=12.5, va="center", weight=fw)
     ex = 11.4
     ax.text(ex, 7.0, "How they combine", color=INK, fontsize=16, weight="bold")
-    ax.text(ex, 6.55, "The final score uses the value of b, not\nits rank: a gene's walk position is "
-            "multiplied\nby 1 + 0.3 × b.\n\nBlock evidence alone ties many genes\n(NOS1–3, GATM and ASL all "
+    ax.text(ex, 6.55, "The final score uses the value of EFS, not\nits rank: a gene's walk position is "
+            "multiplied\nby 1 + 0.3 × EFS.\n\nEFS alone ties many genes\n(NOS1–3, GATM and ASL all "
             "score 3.96)\nand says nothing about genes with no\nfootprint. The walk orders everything,\nbut "
-            "near its top the positions are\nall 0.9–1, so b decides there.\n\nARG1: block #1, walk #72, "
-            "final #1.\nOTC: no block evidence, walk #4, final #104.", color=MUTED, fontsize=13.5, va="top",
+            "near its top the positions are\nall 0.9–1, so EFS decides there.\n\nARG1: EFS #1, walk #72, "
+            "final #1.\nOTC: no EFS evidence, walk #4, final #104.", color=MUTED, fontsize=13.5, va="top",
             linespacing=1.4)
-    ax.text(0.5, 0.75, "Purple: genes with block evidence; grey: none. Block ranks of tied genes show the highest "
+    ax.text(0.5, 0.75, "Purple: genes with an EFS; grey: none. EFS ranks of tied genes show the highest "
             "place they share. Walk steered (β = 2), capped at 12 reactions.", color=MUTED, fontsize=12.5,
             va="center")
     for ext in ("png", "svg"):
         fig.savefig(out / f"10_combining.{ext}", dpi=200, facecolor=BG)
     plt.close(fig)
-
-
-def fig_flow(out):
-    """Pipeline in three phases (columns). Writes the full figure (11_pipeline), the cumulative builds
-    (11_pipeline_p1..p3) and transparent per-phase layers (11_pipeline_layer1..3) to stack with click animations."""
-    from matplotlib.patches import FancyBboxPatch
-    TRAF = "#F2B33D"
-    W, H = 16, 9
-    BANDS = {1: (0.3, 6.95, "Phase 1", "Inputs and mapping"), 2: (7.2, 11.55, "Phase 2", "Two readings of the data"),
-             3: (11.8, 15.7, "Phase 3", "Combine and rank")}
-
-    def draw(phases, transparent):
-        fig, ax = canvas(W, H)
-        if transparent:
-            fig.patch.set_alpha(0); ax.patch.set_alpha(0)
-
-        def box(x0, y0, x1, y1, title, body, ec, tc=INK):
-            ax.add_patch(FancyBboxPatch((x0, y0), x1 - x0, y1 - y0, boxstyle="round,pad=0.02,rounding_size=0.15",
-                                        fc="#26272D", ec=ec, lw=2.2, zorder=2))
-            cx = (x0 + x1) / 2
-            ax.text(cx, y1 - 0.32 if body else (y0 + y1) / 2, title, color=tc, fontsize=15, ha="center",
-                    va="center", weight="bold", zorder=3)
-            if body:
-                ax.text(cx, y1 - 0.68, body, color=MUTED, fontsize=12.5, ha="center", va="top", zorder=3,
-                        linespacing=1.35)
-
-        def link(p, q, label=None, col=MUTED, off=(0, 0.22), ha="center"):
-            ax.add_patch(FancyArrowPatch(p, q, arrowstyle="-|>", mutation_scale=16, color=col, lw=2, zorder=1,
-                                         shrinkA=2, shrinkB=2))
-            if label:
-                ax.text((p[0] + q[0]) / 2 + off[0], (p[1] + q[1]) / 2 + off[1], label, color=col, fontsize=12.5,
-                        ha=ha, va="center", style="italic")
-
-        def band(k):
-            x0, x1, name, sub = BANDS[k]
-            ax.add_patch(FancyBboxPatch((x0, 1.75), x1 - x0, 5.95, boxstyle="round,pad=0.02,rounding_size=0.2",
-                                        fc="#222328", ec="#3A3B42", lw=1.2, zorder=0))
-            ax.text((x0 + x1) / 2, 7.38, f"{name}  ·  {sub}", color=MUTED, fontsize=14, ha="center", va="center",
-                    weight="bold", zorder=3)
-
-        if 1 in phases:
-            ax.text(0.5, 8.45, "MetaboCatalyst: from metabolite changes to a ranked gene list", color=INK,
-                    fontsize=26, weight="bold", va="center")
-            band(1)
-            box(0.6, 4.95, 3.0, 6.45, "Metabolomics", "log2FC and p\nper metabolite", MUTED)
-            box(0.6, 2.25, 3.0, 3.75, "Network", "Human-GEM, pruned:\nreactions, sides, genes", MUTED)
-            box(3.55, 3.35, 6.65, 5.15, "1  Map changes", "x = log2FC if significant, else 0\n"
-                "increased = walk sources\ndecreased = walk targets", INK)
-            link((3.0, 5.7), (3.55, 4.7))
-            link((3.0, 3.0), (3.55, 3.8))
-        if 2 in phases:
-            band(2)
-            box(7.6, 4.95, 11.15, 6.75, "2  Block evidence", "per reaction: mean x substrates\n− mean x products\n"
-                "per gene: best reaction → b", CAUSAL)
-            box(7.6, 2.05, 11.15, 3.95, "3  Steered absorbing walk", "increased → decreased, ≤ 12 reactions\n"
-                "step weight e^(−β × score), β = 2\ntraffic of arriving walks → rank", TRAF)
-            link((6.65, 4.7), (7.6, 5.6))
-            link((6.65, 3.8), (7.6, 3.0))
-            link((9.375, 4.95), (9.375, 3.95), "steers", col=CAUSAL, off=(0.45, 0))
-        if 3 in phases:
-            band(3)
-            box(12.15, 4.2, 15.35, 5.7, "4  Combine", "walk position × (1 + λ × b)\nλ = 0.3", INK)
-            box(12.15, 2.45, 15.35, 3.35, "Final gene ranking", "", INK)
-            link((11.15, 5.85), (12.15, 5.35), "b", col=CAUSAL, off=(0.05, 0.25))
-            link((11.15, 3.6), (12.15, 4.55), "walk rank", col=TRAF, off=(0.62, -0.25))
-            link((13.75, 4.2), (13.75, 3.35))
-            ax.add_patch(FancyBboxPatch((0.4, 0.45), 15.2, 0.85, boxstyle="round,pad=0.02,rounding_size=0.12",
-                                        fc="none", ec=GOF, lw=1.6, ls=(0, (4, 3))))
-            ax.text(8.0, 0.87, "Gain-of-function list: the same four steps with every x flipped (walk runs "
-                    "decreased → increased; scores the overactive pattern). Built in, not yet evaluated.",
-                    color=MUTED, fontsize=13, ha="center", va="center")
-        return fig
-
-    for name, ph, tr in [("11_pipeline", {1, 2, 3}, False), ("11_pipeline_p1", {1}, False),
-                         ("11_pipeline_p2", {1, 2}, False), ("11_pipeline_p3", {1, 2, 3}, False),
-                         ("11_pipeline_layer1", {1}, False), ("11_pipeline_layer2", {2}, True),
-                         ("11_pipeline_layer3", {3}, True)]:
-        fig = draw(ph, tr)
-        for ext in (("png", "svg") if name == "11_pipeline" else ("png",)):
-            fig.savefig(out / f"{name}.{ext}", dpi=200, facecolor="none" if tr else BG, transparent=tr)
-        plt.close(fig)
 
 
 def main():
@@ -544,7 +463,6 @@ def main():
     fig_steer(out)
     fig_walk(out)
     fig_combine(out)
-    fig_flow(out)
 
 
 if __name__ == "__main__":
