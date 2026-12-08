@@ -283,8 +283,9 @@ def mix(col, f):
 
 
 def efs_f(sc, smax):
-    """Shade strength for an EFS: linear in the score, with a small floor so any positive score stays visible."""
-    return 0.12 + 0.88 * sc / smax
+    """Shade strength for an EFS: steep (power 2.5), so the top score stands well clear of the rest; a small floor
+    keeps any positive score visible. 3.96 of 6.13 -> 0.39; 0.5 of 6.13 -> 0.08."""
+    return 0.08 + 0.92 * (sc / smax) ** 2.5
 
 
 def split_square(shapes, c, side, c_lof, c_gof, name):
@@ -344,6 +345,7 @@ def slide_context(prs, D, unit, focus_mets, focus_rxn_ids, causal_gene, mode, ti
         c = line(ge.shapes, to(pos[mnode]), to(pos[rnode]), "6A6B72" if foc else EDGE, 1.75 if foc else 0.75,
                  round_cap=False)
     gr = sh.add_group_shape(); gr.name = "Reactions"
+    gc = sh.add_group_shape(); gc.name = "Causal reaction"            # drawn above the others
     placed, labels = [], []
     order = sorted(rb, key=lambda b_: (causal_gene not in {D["model"].genes.get(e) or e for r in rb[b_]
                                                             for e in g.reaction_genes[r]}, b_))
@@ -354,17 +356,20 @@ def slide_context(prs, D, unit, focus_mets, focus_rxn_ids, causal_gene, mode, ti
         foc = b_ in focus_b
         gl = {D["model"].genes.get(e) or e for r in rs for e in g.reaction_genes[r]}
         side = 0.2 if foc else 0.11
+        causal_here = causal_gene in gl and foc
+        tgt = gc.shapes if causal_here else gr.shapes
         if mode == "efs":
             rev = any(D["sides"][r][2] for r in rs)
             f = efs_f(sc, smax)
+            side *= 0.7 + 0.6 * sc / smax                 # size follows the EFS too
             if sc <= 1e-12:
-                shp = square(gr.shapes, p, side, OFF, b_)
+                shp = square(tgt, p, side, OFF, b_)
             elif rev:
-                shp = split_square(gr.shapes, p, side, mix(LOF, f), mix(GOF, f), b_)
+                shp = split_square(tgt, p, side, mix(LOF, f), mix(GOF, f), b_)
             else:
-                shp = square(gr.shapes, p, side, mix(LOF, f), b_)
+                shp = square(tgt, p, side, mix(LOF, f), b_)
         else:
-            shp = square(gr.shapes, p, side, shade(sc / smax) if sc > 1e-9 else OFF, b_)
+            shp = square(tgt, p, side, shade(sc / smax) if sc > 1e-9 else OFF, b_)
         if causal_gene in gl and foc and hasattr(shp, "line"):
             outline(shp, w=2)
         near = any(abs(p[0] - q[0]) < 0.75 and abs(p[1] - q[1]) < 0.3 for q in placed)
