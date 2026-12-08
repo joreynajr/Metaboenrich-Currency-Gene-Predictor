@@ -465,7 +465,7 @@ def build(out):
                   "Every reaction that touches the metabolites of the close-up, coloured by EFS",
                   "{n_r} reactions and {n_m} metabolites: every reaction using arginine, urea, ornithine, citrulline, "
                   "argininosuccinate, agmatine or allantoate.\n\nBold labels: the metabolites of the close-up. "
-                  "Large squares: reactions joining two of those metabolites.\n\nShading and size follow the numbers: brighter, "
+                  "Large squares: reactions joining two of those metabolites. Arrows (substrate → reaction → product) on the reactions discussed.\n\nShading and size follow the numbers: brighter, "
                   "larger purple = higher EFS; brighter, larger red or blue = larger change (|log2FC|).\n\n"
                   "Arginine feeds dozens of reactions, "
                   "and each one picks up its +3.96. Only arginase also has its product (urea) fall.",
@@ -481,7 +481,7 @@ def build(out):
                   "Every reaction that touches the metabolites of the close-up, coloured by walk traffic",
                   "{n_r} reactions and {n_m} metabolites: every reaction using citrulline, argininosuccinate, "
                   "fumarate, AMP, carbamoyl phosphate, homocitrulline or lysine.\n\nBold labels and large squares: "
-                  "the two routes of the close-up.\n\nShading follows the numbers: brighter teal = more traffic; "
+                  "the two routes of the close-up, with arrows for direction (double-headed = reversible).\n\nShading follows the numbers: brighter teal = more traffic; "
                   "brighter, larger red or blue = larger change (|log2FC|).\n\nMost reactions here carry little or no counted traffic; the "
                   "walk concentrates on the few that connect the increases to the decreases.")
     prs.save(out)
