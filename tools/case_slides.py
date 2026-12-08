@@ -276,6 +276,30 @@ def slide_asl_close(prs, D):
 
 
 # ---------------------------------------------------------------- slides 2 and 4: zoomed-out context
+def mix(col, f):
+    """Blend from the no-score grey (f = 0) to `col` (f = 1)."""
+    a, b = [int(OFF[i:i + 2], 16) for i in (0, 2, 4)], [int(col[i:i + 2], 16) for i in (0, 2, 4)]
+    return "".join(f"{round(x + f * (y - x)):02X}" for x, y in zip(a, b))
+
+
+def efs_f(sc, smax):
+    """Shade strength for an EFS: linear in the score, with a small floor so any positive score stays visible."""
+    return 0.12 + 0.88 * sc / smax
+
+
+def split_square(shapes, c, side, c_lof, c_gof, name):
+    """Reversible reaction: square split on the diagonal, lower-left LoF colour, upper-right GoF colour."""
+    from pptx.enum.shapes import MSO_SHAPE
+    g = shapes.add_group_shape(); g.name = name + " (reversible)"
+    for col, rot in ((c_lof, 0), (c_gof, 180)):
+        t = g.shapes.add_shape(MSO_SHAPE.RIGHT_TRIANGLE, Inches(c[0] - side / 2), Inches(c[1] - side / 2),
+                               Inches(side), Inches(side))
+        t.rotation = rot
+        t.fill.solid(); t.fill.fore_color.rgb = rgb(col)
+        t.line.fill.background(); t.shadow.inherit = False
+    return g
+
+
 def slide_context(prs, D, unit, focus_mets, focus_rxn_ids, causal_gene, mode, title, subtitle, note):
     A, g = D[unit], D["g"]
     nid = names(g)
@@ -320,7 +344,7 @@ def slide_context(prs, D, unit, focus_mets, focus_rxn_ids, causal_gene, mode, ti
         c = line(ge.shapes, to(pos[mnode]), to(pos[rnode]), "6A6B72" if foc else EDGE, 1.75 if foc else 0.75,
                  round_cap=False)
     gr = sh.add_group_shape(); gr.name = "Reactions"
-    placed = []
+    placed, labels = [], []
     order = sorted(rb, key=lambda b_: (causal_gene not in {D["model"].genes.get(e) or e for r in rb[b_]
                                                             for e in g.reaction_genes[r]}, b_))
     for b_ in order:
@@ -332,8 +356,13 @@ def slide_context(prs, D, unit, focus_mets, focus_rxn_ids, causal_gene, mode, ti
         side = 0.2 if foc else 0.11
         if mode == "efs":
             rev = any(D["sides"][r][2] for r in rs)
-            shp = rxn(gr.shapes, p[0], p[1], sc > 1e-12, sc > 1e-12 and rev, side=side) if sc > 1e-12 else \
-                square(gr.shapes, p, side, OFF, b_)
+            f = efs_f(sc, smax)
+            if sc <= 1e-12:
+                shp = square(gr.shapes, p, side, OFF, b_)
+            elif rev:
+                shp = split_square(gr.shapes, p, side, mix(LOF, f), mix(GOF, f), b_)
+            else:
+                shp = square(gr.shapes, p, side, mix(LOF, f), b_)
         else:
             shp = square(gr.shapes, p, side, shade(sc / smax) if sc > 1e-9 else OFF, b_)
         if causal_gene in gl and foc and hasattr(shp, "line"):
@@ -343,8 +372,10 @@ def slide_context(prs, D, unit, focus_mets, focus_rxn_ids, causal_gene, mode, ti
             placed.append(p)
             lab = ", ".join(sorted(gl))
             lab = lab if len(lab) < 22 else lab[:20] + "…"
-            label(gr.shapes, p[0], p[1] - 0.22, 1.8, lab or "(no gene)", 10.5,
-                  LOF if causal_gene in gl else INK, bold=causal_gene in gl, align="c", h=0.22)
+            labels.append((p, lab, causal_gene in gl))
+    gl_ = sh.add_group_shape(); gl_.name = "Reaction labels"          # drawn last, so no square covers them
+    for p, lab, causal in labels:
+        label(gl_.shapes, p[0], p[1] - 0.22, 1.8, lab, 10.5, LOF if causal else INK, bold=causal, align="c", h=0.22)
     gm = sh.add_group_shape(); gm.name = "Metabolites"
     for m in mets:
         p = to(pos[("m", m)])
@@ -365,7 +396,8 @@ def slide_context(prs, D, unit, focus_mets, focus_rxn_ids, causal_gene, mode, ti
     g_ = sh.add_group_shape(); g_.name = "Legend"
     items = [("met", "up", "increased"), ("met", "down", "decreased"), ("met", "same", "unchanged"),
              ("met", "nm", "not measured")]
-    items += ([("rxn", LOF, "EFS > 0"), ("split", None, "reversible"), ("rxn", OFF, "EFS 0")] if mode == "efs"
+    items += ([("rxn", mix(LOF, efs_f(smax * 0.1, smax)), "low EFS"), ("rxn", LOF, f"high EFS ({smax:.2f})"),
+               ("split", None, "reversible"), ("rxn", OFF, "EFS 0")] if mode == "efs"
               else [("rxn", TRAF, "walk traffic"), ("rxn", OFF, "none")])
     legend(g_.shapes, 7.1, items)
 
@@ -381,7 +413,8 @@ def build(out):
                   "Every reaction that touches the metabolites of the close-up, coloured by EFS",
                   "{n_r} reactions and {n_m} metabolites: every reaction using arginine, urea, ornithine, citrulline, "
                   "argininosuccinate, agmatine or allantoate.\n\nBold labels: the metabolites of the close-up. "
-                  "Large squares: reactions joining two of those metabolites.\n\nArginine feeds dozens of reactions, "
+                  "Large squares: reactions joining two of those metabolites. Darker purple = higher EFS.\n\n"
+                  "Arginine feeds dozens of reactions, "
                   "and each one picks up its +3.96. Only arginase also has its product (urea) fall.")
     focus_asl = [r for r, gl in ASL_MAIN + ASL_SIDE if gl]
     slide_asl_close(prs, D)
