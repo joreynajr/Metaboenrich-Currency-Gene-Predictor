@@ -1,0 +1,76 @@
+label	cluster	perturbation	Reafect (stored)	Reafect (rerun, Dec KEGG)	Reafect truncated	MetaboCatalyst	MetaboCatalyst truncated
+pku	pku	inherited defect	2.0	2.0	2.0	4.0	4.0
+msud	msud	inherited defect	1.5	1.5	1.5	1.0	1.0
+aadc	aadc	inherited defect	515.0	519.0	634.0	308.0	308.0
+gamt	gamt	inherited defect	901.0	901.0	864.0	2.0	2.0
+otc	otc	inherited defect	107.0	108.0	98.0	96.0	107.0
+cit	cit	inherited defect	1.0	1.0	1.0	2.0	2.0
+asld	asld	inherited defect	2.0	2.0	2.0	5.0	5.0
+arg	arg	inherited defect	1.5	1.5	1.5	1.0	1.0
+mma	mma	inherited defect	16.0	16.0	48.0	331.0	332.0
+pa	pa	inherited defect	1.5	1.5	1.5	231.0	234.0
+ga	ga	inherited defect	877.0	878.0	878.0	121.0	119.0
+adsl	adsl	inherited defect	266.0	265.0	248.0	22.0	22.0
+mcc	mcc	inherited defect	65.5	70.5	81.5	14.0	14.0
+tmlhe	tmlhe	inherited defect	1.0	1.0	4.0	1.0	1.0
+cob	cob	inherited defect	165.0	167.0	232.0	316.0	316.0
+ST000276_AN000441	ST000276	gene removed or lost	60.5	60.5	68.5	46.0	46.0
+ST000698_AN001083	ST000698	gene removed or lost	409.5	405.5	417.5	30.0	29.0
+ST000698_AN001084	ST000698	gene removed or lost	383.5	381.5	392.5	10.0	10.0
+ST001375_AN002295	ST001375	gene removed or lost	783.5	783.5	783.5	908.0	908.0
+ST002115_AN003513	ST002115	chemically blocked	199.0	227.0	232.0	596.0	597.0
+ST002115_AN003514	ST002115	chemically blocked	332.0	332.0	330.0	406.0	406.0
+ST003262_AN005346	ST003262	chemically blocked	34.0	36.0	36.0	31.0	34.0
+ST003267_AN005352	ST003267	gene removed or lost	859.5	859.5	859.5	554.0	555.0
+ST003267_AN005353	ST003267	gene removed or lost	909.5	909.5	909.5	519.0	515.0
+ST003417_AN005616	FASN TVB-2640 (ST003412/ST003417)	chemically blocked	15.0	15.0	15.0	47.0	47.0
+ST003486_AN005724	ST003486	chemically blocked	3.0	3.0	3.0	2.0	2.0
+ST003487_AN005725	ST003487	chemically blocked	3.0	3.0	3.0	4.0	4.0
+ST003488_AN005726	ST003488	gene removed or lost	7.0	7.0	7.0	532.0	532.0
+ST003490_AN005730	ST003490	chemically blocked	3.0	3.0	3.0	2.0	2.0
+ST003499_AN005743	ADSL (ST003347/ST003499)	gene removed or lost	19.0	12.0	10.0	1.0	1.0
+ST003544_AN005821	ST003544	gene removed or lost	677.5	677.5	677.5	791.0	791.0
+ST003551_AN005837	ALDH7A1 (ST003551/ST003556)	gene removed or lost	1.0	1.0	1.0	1.0	1.0
+ST004125_AN006838	ST004125	gene added or altered	851.0	851.0	851.0	758.0	758.0
+ST004410_AN007374	ST004410	gene added or altered	40.0	44.0	53.0	35.0	31.0
+ST004441_AN007437	ST004441	chemically blocked	544.0	545.0	542.0	393.0	401.0
+ST004441_AN007438	ST004441	chemically blocked	834.5	834.5	834.5	586.0	586.0
+ST004490_AN007532	TIGAR (ST004490/ST004493)	gene removed or lost	950.5	950.5	950.5	746.0	746.0
+ST004493_AN007535	TIGAR (ST004490/ST004493)	gene removed or lost	967.5	967.5	967.5	234.0	236.0
+ST004825_AN008164	ST004825	chemically blocked	452.5	481.5	479.5	723.0	677.0
+ST005017_AN008524	ST005017	chemically blocked	909.5	909.5	909.5	922.5	922.5
+ST005225_AN008930	ST005225	gene removed or lost	461.0	459.0	458.0	366.0	361.0
+ST002234_AN003644	ST002234	gene removed or lost	907.5	907.5	907.5	545.0	547.0
+ST004104_AN006805	ST004104	gene removed or lost	744.0	749.0	749.0	860.0	860.0
+ST004104_AN006806	ST004104	gene removed or lost	863.5	863.5	863.5	711.5	711.5
+ST002876_AN004713_highNSD2	ST002876	gene removed or lost	922.0	922.0	922.0	416.0	422.0
+ST002876_AN004713_lowNSD2	ST002876	gene removed or lost	921.5	921.5	921.5	655.0	656.0
+ST003787_AN006223	ST003787	gene removed or lost	165.0	178.0	217.0	65.0	66.0
+ST003347_AN005482	ADSL (ST003347/ST003499)	inherited defect	20.0	19.0	15.0	123.0	124.0
+ST003691_AN006057	ST003691	gene removed or lost	402.5	400.5	402.5	722.0	723.0
+ST001441_AN002407	ST001441	inherited defect	508.0	513.0	511.0	382.0	382.0
+ST001441_AN002408	ST001441	inherited defect	23.0	23.0	20.0	358.0	358.0
+ST002323_AN003791_24h	ST002323	gene removed or lost	851.0	851.0	851.0	58.0	60.0
+ST002323_AN003791_48h	ST002323	gene removed or lost	828.5	828.5	828.5	11.0	11.0
+ST003365_AN005514	ST003365	chemically blocked	12.0	12.0	12.0	1.0	1.0
+ST003365_AN005515	ST003365	chemically blocked	6.0	6.0	6.0	5.0	5.0
+ST003411_AN005602	ST003411	chemically blocked	15.0	15.0	18.0	14.0	14.0
+ST003411_AN005603	ST003411	chemically blocked	23.0	24.0	24.0	15.0	15.0
+ST003412_AN005604	FASN TVB-2640 (ST003412/ST003417)	chemically blocked	8.0	8.0	8.0	8.0	12.0
+ST003412_AN005605	FASN TVB-2640 (ST003412/ST003417)	chemically blocked	6.0	6.0	6.0	1.0	1.0
+ST003430_AN005633	ST003430	chemically blocked	6.0	6.0	6.0	22.0	25.0
+ST003430_AN005634	ST003430	chemically blocked	6.0	6.0	6.0	1.0	1.0
+ST002231_AN003640_R132H	ST002231	gene added or altered	85.5	83.5	74.5	251.0	253.0
+ST002231_AN003641_R132H	ST002231	gene added or altered	2.5	2.5	2.5	9.0	11.0
+ST002231_AN003640_BAY	ST002231	chemically blocked	354.0	357.0	361.0	340.0	337.0
+ST002231_AN003641_BAY	ST002231	chemically blocked	4.0	4.0	4.0	1.0	1.0
+MTBLS3628_HILIC	MTBLS3628	gene removed or lost	3.0	3.0	5.0	2.0	2.0
+MTBLS3628_PHILIC	MTBLS3628	gene removed or lost	4.0	4.0	4.0	12.0	17.0
+MTBLS4722_LCMS	MTBLS4722	gene removed or lost	223.5	225.5	224.5	46.0	67.0
+MTBLS4223_HILIC_neg	MTBLS4223	gene removed or lost	41.5	41.5	24.5	34.0	34.0
+MTBLS7840_naive_RP_pos	MTBLS7840	gene removed or lost	247.0	248.0	245.0	95.0	96.0
+MTBLS7840_naive_RP_neg	MTBLS7840	gene removed or lost	735.0	735.0	735.0	302.0	302.0
+MTBLS7840_primed_RP_pos	MTBLS7840	gene removed or lost	296.0	297.0	278.0	116.0	114.0
+MTBLS7840_primed_RP_neg	MTBLS7840	gene removed or lost	742.0	743.0	742.0	118.0	121.0
+MTBLS10469_HILIC	MTBLS10469	chemically blocked	32.5	51.5	36.5	232.0	228.0
+MTBLS10469_RP	MTBLS10469	chemically blocked	4.5	2.5	4.5	18.0	18.0

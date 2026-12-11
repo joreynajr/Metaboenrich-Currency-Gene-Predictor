@@ -1,0 +1,210 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{booktabs,array,xcolor,enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=3pt}
+\newcommand{\ours}[1]{\textbf{#1}}
+\title{MetaboCatalyst against rival methods\\\large Benchmark on the 75 test comparisons}
+\date{11 December 2026}
+\author{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+
+\section*{Bottom line}
+\begin{itemize}
+\item Of the seven tools or tool families on Joaquin's list, four could be run on our data. These are Reafect,
+  reporter features (piano), MetExplore's MetaboRank propagation, and MetaboAnalyst\slash mummichog-style pathway
+  enrichment. The other three need inputs our studies do not have: time courses (IMF\slash STM), a knockout reference
+  library (Zampieri), or isotope tracing and fluxes (pyTFA\slash INCA). COSMOS needs transcriptomics or
+  phosphoproteomics as well, so it was not run either.
+\item \ours{MetaboCatalyst ranks the causal gene highest overall}, with 9 comparisons at rank 1, 21 in the top 10
+  and a median rank of 65 out of 1,060. Compared study by study, it beats reporter, MetaboRank, pathway enrichment
+  and current flow significantly (two-sided sign test, $p \le 0.011$).
+\item \ours{Reafect is the only close rival.} It matches MetaboCatalyst in the top 10 (22 vs 21) but has a worse
+  median (107 vs 65). MetaboCatalyst does better in 29 studies and worse in 20 ($p = 0.25$, not significant). Reafect
+  is strongest on inherited metabolic disorders, which is the use it was designed for.
+\item \ours{Current flow}, our earlier ranking, is no better than the generic tools. It ties with reporter,
+  MetaboRank and pathway enrichment, and loses to Reafect (17 studies better, 34 worse, $p = 0.024$).
+\end{itemize}
+
+\section*{Which tools could be run}
+\small
+\begin{tabular}{@{}>{\raggedright}p{3.6cm}>{\raggedright}p{5.4cm}>{\raggedright\arraybackslash}p{6.4cm}@{}}
+\toprule
+Tool & Needs & Status on our data\\\midrule
+Reafect & metabolite z-scores, KEGG network & \textbf{Run} with its own code and network (the earlier
+  head-to-head). It reproduced its published results first.\\
+Reporter features (piano) & feature p-values, feature sets & \textbf{Run} with Bioconductor piano 2.30,
+  unmodified.\\
+MetExplore (MetaboRank) & identified metabolites, network & \textbf{Run} as a reimplementation of MetaboRank
+  (MetExplore is a web tool).\\
+MetaboAnalyst / mummichog & metabolite list or m/z peak table, pathways & \textbf{Run} as pathway
+  over-representation. The m/z matching step of mummichog does not apply because our metabolites are already
+  identified.\\
+PAPi & per-sample abundances & Not run: most studies have summary tables only, and PAPi outputs pathways,
+  not genes.\\
+COSMOS & metabolomics \emph{plus} transcriptomics or phosphoproteomics, ILP solver & Not run: our data are
+  metabolomics only.\\
+IMF / STM & time series after an acute perturbation & Not run: all our data are steady-state case vs
+  control.\\
+Zampieri MoA profiling & reference library of knockout metabolomes & Not run: no human library exists, and
+  most of our causal genes occur in only one study.\\
+pyTFA / INCA & $^{13}$C labelling, uptake and secretion rates, concentrations & Not run: no tracing or
+  flux data.\\\bottomrule
+\end{tabular}
+\normalsize
+
+\section*{How the comparison was set up}
+\begin{itemize}
+\item \textbf{Test set.} There are 75 comparisons from 52 studies, each with a known causal gene. 18 are inherited
+  metabolic disorders and 57 are other perturbations (30 gene removed or lost, 23 chemically blocked, 4 gene added or altered).
+\item \textbf{Same data, each tool's own input format.} Every method starts from the same measured metabolites
+  (log$_2$ fold change and $p$-value per comparison), converted into the input the tool asks for:
+  \begin{itemize}
+  \item \emph{Reafect} needs one $z$-score per metabolite, keyed by KEGG id. For the inherited-disorder cohorts
+    we had per-patient data, so the $z$ is the group $z$ (mean patient $z \times \sqrt{n}$). For the other
+    studies, $z = \mathrm{sign}(\log_2\mathrm{FC}) \cdot \Phi^{-1}(1 - p/2)$, where $\Phi^{-1}$ is the inverse
+    normal. Every measured metabolite with a KEGG id is included, not only the significant ones. A median of 84\%
+    of measured metabolites had a KEGG id.
+  \item \emph{Reporter} takes $p$-values, which is its native input.
+  \item \emph{MetaboRank} and \emph{pathway enrichment} take a list of changed metabolites. They get the same
+    increased and decreased calls that MetaboCatalyst uses.
+  \end{itemize}
+  Caveat for Reafect: these $z$ values are test statistics that grow with sample size. They are not the
+  per-patient deviations Reafect was tuned on. Multiplying every $z$ in a comparison by the same number does
+  not change Reafect's ranking, because its score is proportional to $z$. Large values could still dominate,
+  so we tested Reafect's own truncation of extreme $z$ (see ``Input-scale check'' below).
+\item \textbf{Same network.} Reporter, MetaboRank and pathway enrichment use MetaboCatalyst's network: Human-GEM
+  with currency metabolites (ATP, water and so on) removed, and Human-GEM subsystems as the pathways. Reafect
+  uses its own KEGG network.
+\item \textbf{Same ranking universe.} Rank is the causal gene's position among the 1,060 genes used in the
+  Reafect head-to-head; 1 is best. If a study has several causal genes, the best-placed one counts. Genes a
+  method cannot score share the bottom rank, and this penalty is the same for every method.
+\item \textbf{Statistics.} A comparison counts as ``top $k$'' if the causal gene's rank is $k$ or better. For the
+  study-level sign test, each method gets one median rank per study. We count the studies where method A ranks
+  the gene better than method B and the studies where it ranks it worse, drop ties, and run a two-sided binomial
+  test.
+\end{itemize}
+
+\section*{Results}
+\subsection*{All 75 comparisons}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Method & Top 1 & Top 10 & Top 20 & Top 50 & Median rank\\\midrule
+\ours{MetaboCatalyst} & \ours{9} & 21 & 27 & \ours{36} & \ours{65}\\
+\ours{Current flow} & 3 & 10 & 16 & 23 & 270\\
+Reafect & 3 & \ours{22} & \ours{28} & 34 & 107\\
+Reporter (piano) & 2 & 16 & 18 & 25 & 209\\
+MetaboRank (MetExplore) & 0 & 8 & 16 & 23 & 151\\
+Pathway enrichment & 0 & 1 & 2 & 17 & 249\\\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{By kind of perturbation}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{Inherited disorders (18)} & \multicolumn{3}{c}{Other perturbations (57)}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Method & Top 10 & Top 50 & Median & Top 10 & Top 50 & Median\\\midrule
+\ours{MetaboCatalyst} & 7 & 9 & 59 & 14 & 27 & 65\\
+\ours{Current flow} & 2 & 6 & 201 & 8 & 17 & 328\\
+Reafect & 7 & 10 & 22 & 15 & 24 & 224\\
+Reporter (piano) & 6 & 7 & 285 & 10 & 18 & 208\\
+MetaboRank (MetExplore) & 1 & 4 & 172 & 7 & 19 & 151\\
+Pathway enrichment & 0 & 7 & 255 & 1 & 10 & 247\\\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Study by study (sign test)}
+Each cell gives the number of studies where our method ranks the causal gene better, then worse; ties are dropped,
+and the two-sided $p$ follows.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Rival & MetaboCatalyst vs rival & Current flow vs rival\\\midrule
+Reafect & 29 -- 20, $p = 0.25$ & 17 -- 34, $p = 0.024$\\
+Reporter (piano) & 35 -- 16, $p = 0.011$ & 26 -- 26, $p = 1.0$\\
+MetaboRank (MetExplore) & 37 -- 14, $p = 0.002$ & 23 -- 29, $p = 0.49$\\
+Pathway enrichment & 37 -- 15, $p = 0.003$ & 27 -- 25, $p = 0.89$\\
+Current flow & 40 -- 11, $p < 0.001$ & ---\\\bottomrule
+\end{tabular}
+\end{center}
+Split by kind of perturbation, MetaboCatalyst and Reafect tie on inherited disorders (8 -- 8). On other
+perturbations MetaboCatalyst leads, 22 -- 12, but this is not significant ($p = 0.12$).
+
+\subsection*{Fairness checks}
+\begin{itemize}
+\item \textbf{Blind spots.} Some causal genes are invisible to a method, and those comparisons count as losses for
+  it:
+  \begin{itemize}
+  \item reporter can score the causal gene in only 49 of 75 comparisons, because a gene needs a measured
+    metabolite on one of its reactions;
+  \item pathway enrichment can score 70, Reafect 61, and MetaboRank all 75.
+  \end{itemize}
+  We repeated the test on only the comparisons each rival \emph{can} score. On those 49, reporter has median rank
+  44 and 16 in the top 10, against MetaboCatalyst's median 18 and 21 in the top 10. MetaboCatalyst is still better
+  in 25 studies and worse in 11 ($p = 0.029$). Against pathway enrichment on its 70 comparisons the result is 33
+  -- 17 ($p = 0.033$).
+\item \textbf{Tuning on the test set.} MetaboCatalyst's two settings were chosen on these same comparisons: the
+  steering strength $\beta = 2$ and the EFS weight $\lambda = 0.3$. When each study's settings are chosen on the
+  other studies only (leave one study out), MetaboCatalyst gets 9 at rank 1, 19 in the top 10, 34 in the top 50
+  and a median of 84. Against each rival it then scores:
+  \begin{itemize}
+  \item Reafect: 28 -- 21 ($p = 0.39$);
+  \item reporter: 35 -- 16 ($p = 0.011$);
+  \item MetaboRank: 39 -- 13 ($p < 0.001$);
+  \item pathway enrichment: 39 -- 13 ($p < 0.001$).
+  \end{itemize}
+  So the conclusions hold. The rivals were run with their published defaults.
+\item \textbf{Input-scale check (truncation).} Reafect's notebook can soften extreme $z$-scores with the curve
+  $T(z) = \mathrm{sign}(z)\,(|z|^{0.75}\alpha + |z|(1-\alpha))$, where $\alpha = 1/(1+e^{2-|z|})$. Below
+  $|z| \approx 2$ the curve barely changes $z$; above it, $z$ moves toward $|z|^{0.75}$.
+  \begin{itemize}
+  \item We reran Reafect with this curve on all 75 comparisons, using the same KEGG maps as an untruncated
+    rerun.
+  \item As a symmetric check, we applied the same curve to MetaboCatalyst's $|\log_2\mathrm{FC}|$ inputs, keeping
+    its settings fixed. Its untruncated rerun matched the stored ranks in 75 of 75 comparisons.
+  \end{itemize}
+  Truncation helped neither method:
+  \begin{itemize}
+  \item \emph{Reafect:} top 10 went from 22 to 23 and the median rank from 108 to 98, but the inherited-disorder
+    median worsened from 21 to 34. By study it was better in 13 and worse in 13 ($p = 1$).
+  \item \emph{MetaboCatalyst:} top 10 went from 21 to 19 and the median from 65 to 67. By study it was better in 7
+    and worse in 19 ($p = 0.029$), so the plain version stays.
+  \end{itemize}
+  The head-to-head does not change. MetaboCatalyst vs truncated Reafect is 29 -- 21 ($p = 0.32$); with both
+  truncated it is 28 -- 23 ($p = 0.58$). The tables above use the original stored Reafect run, which is slightly
+  better for Reafect than the December rerun (17 studies to 6, $p = 0.035$). The small difference comes from the
+  KEGG download date. Details: \path{results/truncation_summary.md}.
+\item \textbf{Reimplementations.} MetaboRank and pathway enrichment are our reimplementations; their scripts are
+  in the method folders. Reporter uses piano unmodified, and Reafect uses its own code.
+\item \textbf{Pathway methods tie by design.} Every gene in an enriched pathway gets the same score, so pathway
+  enrichment can point to the pathway but rarely to the enzyme. It is in the comparison because it is the most
+  common analysis people run, not because it was built for this question.
+\end{itemize}
+
+\section*{Where the files are}
+Everything is in \path{benchmarks/rival_methods} of the repository:
+\begin{itemize}
+\item one folder per method, each with a README and, for the methods that were run, the script and its scores;
+\item \path{_shared} holds the input export (\path{export_inputs.py}) and the scoring script (\path{evaluate.py});
+\item \path{results} holds the outputs: \path{per_unit.tsv} (the causal gene's rank for every method and
+  comparison), \path{summary.tsv}, \path{sign_tests.tsv} and \path{coverage.tsv}.
+\end{itemize}
+
+\section*{References}
+\small
+\begin{itemize}
+\item Bongaerts M et al. (2022) Reafect. \emph{Mol Genet Metab}, doi:10.1016/j.ymgme.2022.05.002.
+\item Patil KR, Nielsen J (2005) Uncovering transcriptional regulation of metabolism by using metabolic network
+  topology. \emph{PNAS} 102:2685. Väremo L et al. (2013) piano. \emph{Nucleic Acids Res} 41:4378.
+\item Frainay C et al. (2019) MetaboRank. \emph{Bioinformatics} 35:274.
+\item Li S et al. (2013) mummichog. \emph{PLoS Comput Biol} 9:e1003123. Pang Z et al. (2021) MetaboAnalyst 5.0.
+  \emph{Nucleic Acids Res} 49:W388.
+\item Aggio RBM et al. (2010) PAPi. \emph{Bioinformatics} 26:2969. Dugourd A et al. (2021) COSMOS. \emph{Mol Syst
+  Biol} 17:e9730.
+\end{itemize}
+\end{document}

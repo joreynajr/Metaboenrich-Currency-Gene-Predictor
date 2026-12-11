@@ -1,0 +1,19 @@
+subset	comparisons	studies	method	top 1	top 10	top 20	top 50	median rank	mean percentile
+all	75	52	MetaboCatalyst	9	21	27	36	65.0	21.695597484276725
+all	75	52	Current flow	3	10	16	23	270.0	33.1056603773585
+all	75	52	Reafect	3	22	28	34	107.0	29.7440251572327
+all	75	52	Reporter (piano)	2	16	18	25	209.0	30.505031446540876
+all	75	52	MetaboRank (MetExplore)	0	8	16	23	150.5	25.393081761006286
+all	75	52	Pathway ORA (MetaboAnalyst)	0	1	2	17	248.5	31.37421383647799
+inherited defects	18	17	MetaboCatalyst	3	7	8	9	59.0	12.148846960167713
+inherited defects	18	17	Current flow	0	2	4	6	200.5	22.84853249475891
+inherited defects	18	17	Reafect	2	7	9	10	21.5	18.20754716981132
+inherited defects	18	17	Reporter (piano)	2	6	6	7	284.5	32.11215932914046
+inherited defects	18	17	MetaboRank (MetExplore)	0	1	3	4	171.75	19.38679245283019
+inherited defects	18	17	Pathway ORA (MetaboAnalyst)	0	0	1	7	255.25	26.61425576519916
+other perturbations	57	36	MetaboCatalyst	6	14	19	27	65.0	24.710360807679574
+other perturbations	57	36	Current flow	3	8	12	17	328.0	36.34475339291625
+other perturbations	57	36	Reafect	1	15	19	24	223.5	33.38712346904998
+other perturbations	57	36	Reporter (piano)	0	10	12	18	207.5	29.997517378351535
+other perturbations	57	36	MetaboRank (MetExplore)	0	7	13	19	150.5	27.289804700430324
+other perturbations	57	36	Pathway ORA (MetaboAnalyst)	0	1	1	10	247.0	32.87735849056604

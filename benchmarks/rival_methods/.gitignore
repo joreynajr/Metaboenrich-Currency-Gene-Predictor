@@ -1,0 +1,8 @@
+# Regenerable outputs (rerun the scripts; see README.md)
+_shared/metabolites/
+*.tsv.gz
+*.log
+_shared/edges.tsv
+_shared/gene_reactions.tsv
+_shared/node_names.tsv
+_shared/reaction_subsystems.tsv

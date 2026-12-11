@@ -1,0 +1,28 @@
+subset	ours	vs	studies better	studies worse	tied	p (two-sided sign test)
+all	MetaboCatalyst	Current flow	40	11	1	5.703811637403078e-05
+all	MetaboCatalyst	Reafect	29	20	3	0.2528697301676033
+all	MetaboCatalyst	Reporter (piano)	35	16	1	0.010973562899720513
+all	MetaboCatalyst	MetaboRank (MetExplore)	37	14	1	0.0017691971837869858
+all	MetaboCatalyst	Pathway ORA (MetaboAnalyst)	37	15	0	0.003185253447776759
+all	Current flow	Reafect	17	34	1	0.024092907698449295
+all	Current flow	Reporter (piano)	26	26	0	1.0
+all	Current flow	MetaboRank (MetExplore)	23	29	0	0.48845566937989204
+all	Current flow	Pathway ORA (MetaboAnalyst)	27	25	0	0.8898839652765371
+inherited defects	MetaboCatalyst	Current flow	16	1	0	0.000274658203125
+inherited defects	MetaboCatalyst	Reafect	8	8	1	1.0
+inherited defects	MetaboCatalyst	Reporter (piano)	14	2	1	0.004180908203125
+inherited defects	MetaboCatalyst	MetaboRank (MetExplore)	14	3	0	0.012725830078125
+inherited defects	MetaboCatalyst	Pathway ORA (MetaboAnalyst)	13	4	0	0.049041748046875
+inherited defects	Current flow	Reafect	5	12	0	0.143463134765625
+inherited defects	Current flow	Reporter (piano)	10	7	0	0.629058837890625
+inherited defects	Current flow	MetaboRank (MetExplore)	8	9	0	1.0
+inherited defects	Current flow	Pathway ORA (MetaboAnalyst)	10	7	0	0.629058837890625
+other perturbations	MetaboCatalyst	Current flow	25	10	1	0.016673847800120715
+other perturbations	MetaboCatalyst	Reafect	22	12	2	0.12144948495551944
+other perturbations	MetaboCatalyst	Reporter (piano)	22	14	0	0.24298495403490966
+other perturbations	MetaboCatalyst	MetaboRank (MetExplore)	24	11	1	0.040959591511636986
+other perturbations	MetaboCatalyst	Pathway ORA (MetaboAnalyst)	25	11	0	0.028816719655878845
+other perturbations	Current flow	Reafect	12	23	1	0.08953107893466952
+other perturbations	Current flow	Reporter (piano)	17	19	0	0.8679394004284404
+other perturbations	Current flow	MetaboRank (MetExplore)	16	20	0	0.617719317029696
+other perturbations	Current flow	Pathway ORA (MetaboAnalyst)	18	18	0	1.0
