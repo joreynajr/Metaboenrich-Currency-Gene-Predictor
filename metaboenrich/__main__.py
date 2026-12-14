@@ -12,6 +12,7 @@ not yet evaluated. Judged on the test set; not the default until confirmed on ne
 import argparse
 import hashlib
 import json
+import sys
 import time
 from pathlib import Path
 
@@ -194,6 +195,9 @@ def boost_genes(genes, graph, model, x, lam, measured=None):
 
 
 def main(argv=None):
+    for stream in (sys.stdout, sys.stderr):      # Windows consoles (cp1252) cannot print arrows
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(errors="replace")
     args = parse_args(argv)
     boosted = args.mode == "boost"
     if args.sources is None:

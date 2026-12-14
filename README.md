@@ -1,56 +1,42 @@
-# Metaboenrich (prototype)
+# MetaboCatalyst
 
-Kirchhoff–Ohm current-flow analysis of a metabolomics differential abundance
-analysis (DAA) on the [Human-GEM](https://github.com/SysBioChalmers/Human-GEM)
-metabolic network. Significantly decreased metabolites act as current
-sources and significantly increased metabolites as sinks (`--sources
-increased` swaps them, as in the protocol). Reactions, metabolites and genes
-are then ranked by how much current they carry (*conductivity*) and how much
-they constrain it (*bottleneck*).
+MetaboCatalyst predicts which enzyme is defective from a metabolomics
+comparison. It takes a differential abundance analysis (DAA) table, with a fold
+change and p-value per metabolite, maps it onto the
+[Human-GEM](https://github.com/SysBioChalmers/Human-GEM) metabolic network, and
+ranks every gene by how likely its enzyme is to be the one that is blocked.
 
-This implements the Metaboenrich protocol (Frasketi, Reyna, Montefusco,
-Aug 2026): §1 (undirected) fully, and §2 (directed) as a path filter. Where the
-protocol leaves a choice open, the choice made here is listed under
-[Decisions still open](#decisions-still-open).
+It combines two kinds of evidence:
 
-- [Setup](#setup)
-- [Running an analysis](#running-an-analysis)
+- **Enzyme Function Score (EFS).** This is local evidence: a blocked enzyme's
+  substrates pile up and its products run low.
+- **Steered absorbing walk.** This is network evidence: the enzymes that sit on
+  the routes from the increased metabolites to the decreased ones. The walk is
+  steered away from reactions whose EFS says they are blocked.
+
+The package and command are still called `metaboenrich`, the project's earlier
+name.
+
+- [Installation](#installation)
+- [Quick start](#quick-start)
+- [Input: the DAA table](#input-the-daa-table)
 - [Outputs](#outputs)
+- [How MetaboCatalyst ranks genes](#how-metabocatalyst-ranks-genes)
+- [How well it works](#how-well-it-works)
+- [Other modes: current flow and the plain walk](#other-modes-current-flow-and-the-plain-walk)
 - [Viewing results in Cytoscape](#viewing-results-in-cytoscape)
-- [The locked network](#the-locked-network)
-- [How it works](#how-it-works)
-- [Decisions still open](#decisions-still-open)
+- [The network](#the-network)
 - [Known limitations](#known-limitations)
+- [Documents](#documents)
 - [Development](#development)
 
-## Documents
+## Installation
 
-| Document | What it is |
-|---|---|
-| [docs/_out_of_date/report.html](docs/_out_of_date/report.html) | Progress report: network, benchmark, version 0.2, blind predictions (download and open in a browser) |
-| [docs/_out_of_date/pruning_atlas.html](docs/_out_of_date/pruning_atlas.html) | Pruning Atlas: structural effect of each pruning step, with linked network diagrams (download and open) |
-| [docs/stage_diagrams/](docs/stage_diagrams/) | The pruning-stage diagrams as Cytoscape files, style and opening steps |
-| [docs/_out_of_date/carbon_atlas.html](docs/_out_of_date/carbon_atlas.html) | Carbon Channel Atlas: the carbon method (Rules 1 + 2) on its own, with the first method for reference (download and open) |
-| [docs/carbon_diagrams/](docs/carbon_diagrams/) | The carbon-network diagrams as Cytoscape files |
-| [docs/_out_of_date/rw_report.html](docs/_out_of_date/rw_report.html) | Absorbing-walk report: the experimental `--mode walk` against current flow on the inborn-error benchmark (download and open; rebuild with `python tools/report/build_rw_report.py`) |
-| [docs/_out_of_date/network_report.html](docs/_out_of_date/network_report.html) | Network Explorer: interactive cytoscape.js views of each benchmark disorder's current-carrying subnetwork and top pathways, for current flow and the walk (download and open; rebuild with `python tools/report/build_network_report.py`, about 8 minutes) |
-| [docs/3_rule_pruning_methods.md](docs/3_rule_pruning_methods.md) | 3-rule pruning: methods draft (every step, parameters, counts, benchmark, limitations) |
-| [docs/_out_of_date/three_rule_atlas.html](docs/_out_of_date/three_rule_atlas.html) | 3-Rule Pruning Atlas: the nine networks compared, with benchmark and linked diagrams (download and open) |
-| [docs/three_rule_diagrams/](docs/three_rule_diagrams/) | The 3-rule pruning networks as Cytoscape files |
-| [docs/benchmark.md](docs/benchmark.md) | Inborn-error benchmark: data, method, per-disorder results |
-| [docs/decisions.md](docs/decisions.md) | Every methodological decision, with evidence and who decided |
-| [CHANGELOG.md](CHANGELOG.md) | Versions and what changed |
-| [predictions/published_v1/](predictions/published_v1/PREDICTIONS.md) | Sealed blind predictions on published datasets |
-| [predictions/published_v2/](predictions/published_v2/PREDICTIONS.md) | The same units rebuilt with sources = down, the default since D20 (`python benchmarks/published_predictions.py --from-run predictions/published_v1 --out predictions/published_v2`) |
-
-Rebuild the report with `python tools/report/build_report.py --public` and the
-atlas with `python tools/atlas/build_atlas.py` (see each script's header).
-
-## Setup
-
-Python 3.9 or later.
+You need Python 3.9 or later and git.
 
 ```sh
+git clone https://github.com/joreynajr/Metaboenrich-Currency-Gene-Predictor.git
+cd Metaboenrich-Currency-Gene-Predictor
 python -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt        # Windows
 # .venv/bin/python -m pip install -r requirements.txt          # macOS / Linux
@@ -58,334 +44,285 @@ python -m venv .venv
 
 On Windows, use `py` instead of `python` if `python` opens the Microsoft Store.
 
-The first run downloads Human-GEM v2.0.1 (46 MB SBML) to `data/Human-GEM.xml`
-and checks it against a pinned SHA-256, so every machine uses the same model.
+`requirements.txt` installs numpy, scipy, pandas and RDKit. RDKit reads the
+chemical structures used to build MetaboCatalyst's network. The Human-GEM v2.0.1
+model, its pathway file and the precomputed atom mappings are included in
+`data/`, so nothing is downloaded. If `data/Human-GEM.xml` is missing, the first
+run fetches the pinned release and checks it against a stored SHA-256, so every
+machine uses the same model.
 
-## Running an analysis
+`requirements-atoms.txt` is only needed to recompute the atom mappings
+(`python -m metaboenrich.atoms`), which most users never do. It pulls in PyTorch
+and several hundred MB.
+
+Check the installation with the test suite (about a minute):
 
 ```sh
-.venv\Scripts\python -m metaboenrich --daa examples/example_daa.csv --out results/example
+.venv\Scripts\python -m unittest discover -s tests -t .
 ```
 
-A run on the full network takes a few seconds. **`examples/example_daa.csv`
-is synthetic**: a made-up, hypoxia-like pattern for exercising the
-pipeline. Don't interpret its results.
+## Quick start
 
-### Input: the DAA table
+```sh
+.venv\Scripts\python -m metaboenrich --mode boost --daa examples/example_daa.csv --out results/example
+```
 
-A CSV or TSV file with one row per metabolite. Column names are set on the
-command line:
+`--mode boost` is the MetaboCatalyst workflow. A run takes about 15 seconds.
+The ranked genes are in `results/example/genes.tsv`, best first, and the console
+prints the top reactions and genes.
+
+**`examples/example_daa.csv` is synthetic**: a made-up pattern for testing the
+installation. Don't interpret its results.
+
+On your own data:
+
+```sh
+.venv\Scripts\python -m metaboenrich --mode boost --daa my_comparison.csv --out results/my_comparison ^
+    --id-col HMDB KEGG Name --fc-col log2FC --p-col padj
+```
+
+(On macOS / Linux, use `\` instead of `^` to continue a line.)
+
+## Input: the DAA table
+
+The input is a CSV or TSV file with one row per measured metabolite. Include
+every measured metabolite, not only the significant ones: the unchanged ones
+are evidence too. Column names are set on the command line:
 
 | option | default | contents |
 |---|---|---|
 | `--id-col` | `metabolite` | One or more identifier columns, tried in order for each row, e.g. `--id-col HMDB KEGG Name`. Accepts Human-GEM ids (`MAM01306`, `MAM01306m`), HMDB (`HMDB0000208` or `HMDB00208`), KEGG (`C00026`), ChEBI (`CHEBI:30915`) or Human-GEM names (case-insensitive) |
-| `--fc-col` | `log2FC` | log2 fold change (add `--fc-linear` if the column is a plain fold change) |
-| `--p-col` | `padj` | p-value, compared with `--alpha` (default 0.05) |
-| `--min-log2fc` | `0` | sources/targets must also have \|log2FC\| ≥ this |
-| `--sources` | `decreased` | which significant metabolites are the sources: `decreased` or `increased` |
+| `--fc-col` | `log2FC` | log2 fold change, case vs control (add `--fc-linear` if the column is a plain fold change) |
+| `--p-col` | `padj` | p-value, compared with `--alpha` |
+| `--alpha` | `0.05` | significance cutoff |
+| `--min-log2fc` | `0` | significant metabolites must also have \|log2FC\| ≥ this, e.g. 0.585 for 1.5-fold |
+| `--id-translation` | none | optional synonym table (columns KEGG, HMDB, NAME1…NAMEn) for metabolites given by a name Human-GEM doesn't recognise |
 
-Metabolites with p < alpha and log2FC < 0 are **sources**, and those with
-log2FC > 0 are **targets**. A log2FC of exactly 0 gets no role. This departs
-from protocol §1.3, where increases are the sources (decision D20,
-2026-10-16). `--sources increased` restores the protocol's orientation
-(see step 4 for what it changes). `summary.json` records the choice under
-`orientation`.
+A metabolite with p < alpha and log2FC > 0 is **increased**, and one with
+log2FC < 0 is **decreased**. In `--mode boost` the walkers start at the
+increased metabolites and are absorbed at the decreased ones.
 
-**MetaboAnalyst-style `statistic_analysis.csv`** files hold several
-comparisons. Pick one comparison with `--fc-col` and `--p-col`:
+If a comparison has only increased metabolites, or only decreased ones, the
+measured unchanged metabolites take the missing side's place (`--one-sided
+auto`, the default).
+
+Check `daa_unmapped.tsv` after a run. It lists the rows that could not be
+matched to a Human-GEM metabolite. Drugs, food compounds and many lipids have
+no reactions in the model.
+
+**MetaboAnalyst `statistic_analysis.csv`** files hold several comparisons. Pick
+one with `--fc-col` and `--p-col`:
 
 ```sh
-.venv\Scripts\python -m metaboenrich --daa statistic_analysis.csv --out results/A_vs_B ^
+.venv\Scripts\python -m metaboenrich --mode boost --daa statistic_analysis.csv --out results/A_vs_B ^
     --id-col HMDB KEGG Name ^
     --fc-col "Log2_Fold_Change(GroupA vs GroupB)" ^
     --p-col "Tukey_HSD_P_Value(GroupA vs GroupB)"
 ```
 
-In those files `Fold_Change(A vs B)` is B / A, so sources are metabolites
-lower in B. For multi-group designs, use the Tukey HSD p-values; the t-test
-p-values are not corrected for multiple comparisons.
-
-### Common options
-
-| option | effect |
-|---|---|
-| `--mode directed` | keep only source–target pairs joined by a directed path (protocol §2.2) |
-| `--mode walk` | experimental: replace current flow with an absorbing random walk that follows reaction directions (step 8 below) |
-| `--walk-kappa K` | walk mode: targets absorb with probability 1 − exp(−K·\|log2FC\|) instead of always |
-| `--pair-weight fc` | weight each pair by (\|log2FC_s\| + \|log2FC_t\|) / 2 instead of 1 |
-| `--no-leave-one-out` | rank on raw scores instead of leave-one-out scores (see below) |
-| `--currency MAM01261 ...` | remove extra metabolites from every reaction |
-| `--currency-mode remove` | remove every currency metabolite everywhere (the original approach) |
-| `--reaction-edits FILE` / `none` | use a different reaction-edits table, or none |
-| `--cytoscape-min-current X` | edge cutoff for the Cytoscape subnetwork (default 0.1) |
-
-`python -m metaboenrich --help` lists everything.
+In those files `Fold_Change(A vs B)` is B / A, so "increased" means higher in
+B. For multi-group designs, use the Tukey HSD p-values; the t-test p-values are
+not corrected for multiple comparisons.
 
 ## Outputs
 
-Everything is written to the `--out` directory:
-
-| file | contents |
-|---|---|
-| `genes.tsv` | genes ranked by the best final score of any reaction they catalyse |
-| `reactions.tsv` | every reaction carrying current, with scores, genes, and `only_reaction_of` (sources/targets whose only reaction this is) |
-| `intermediate_metabolites.tsv` | unmeasured or non-significant metabolites that relay current |
-| `source_target_metabolites.tsv` | scores for the sources and targets |
-| `cytoscape/current_subnetwork.graphml` | the part of the network that carries current (see below) |
-| `cytoscape/full_network.graphml` | the whole network, with every score attached |
-| `daa_mapping.tsv`, `daa_unmapped.tsv` | how each DAA row mapped onto the model, and the rows that didn't |
-| `excluded_pairs.tsv` | source–target pairs dropped (disconnected, or no directed path) |
-| `currency_metabolites.tsv` | every metabolite's reaction count and currency handling |
-| `currency_edges.tsv` | every cofactor–reaction decision (kept or removed, and why) |
-| `summary.json` | run parameters and counts |
-
-**Score columns.** Throughput is the fraction of one source–target pair's unit
-current passing through a node.
+Everything is written to the `--out` folder. The main file is **`genes.tsv`**:
+one row per gene, best candidate first.
 
 | column | meaning |
 |---|---|
-| `conductivity` | mean throughput over all pairs |
-| `bottleneck` | largest throughput for any single pair (1 = the only route between some source and target) |
-| `conductivity_loo`, `bottleneck_loo` | the same, but the lowest value after leaving out any one source or target; **these are used for ranking** |
-| `final_score` | mean percentile rank of the two ranking columns, within reactions (or within metabolites) |
-| `accumulated_current` | summed throughput over pairs (the protocol's reaction "voltage" update) |
-| `bottleneck_frac` | fraction of pairs where throughput ≥ `--bottleneck-tau` (informational) |
+| `ensembl_id`, `symbol` | the gene |
+| `boost_rank` | **the MetaboCatalyst rank** (1 = most likely defective) |
+| `boost_score` | the score behind it: `position × (1 + 0.3 × block_score)` |
+| `walk_rank` | the gene's rank by walker traffic alone |
+| `position` | the walk rank turned into a 0–1 scale: `1 − (walk_rank − 1) / number of genes` |
+| `block_score` | the gene's **Enzyme Function Score** (EFS); the code still uses the earlier name "block score". 0 = no evidence |
+| `walk_traffic` | whether any counted walker passed through the gene's reactions |
+| `best_reaction`, `best_score` | the gene's highest-scoring reaction and its walk score |
+| `n_reactions` | how many of the gene's reactions are in the network |
 
-For sources and targets, `conductivity` is instead the mean effective
-conductance (1 / resistance) to their partners.
+Other files:
+
+| file | contents |
+|---|---|
+| `reactions.tsv` | every reaction with walker traffic, with its scores and genes |
+| `gof_genes.tsv`, `gof_reactions.tsv` | the **gain-of-function** mirror: the same analysis with the pattern reversed (a product piling up and a substrate running low, as with an overactive enzyme). Not yet evaluated on test data |
+| `pathways.tsv` | Human-GEM subsystems over-represented among the top 100 reactions (`--pathway-top`), with hypergeometric p and q |
+| `transporters.tsv` | transport proteins, scored by the metabolites they carry; kept out of the enzyme ranking |
+| `source_target_metabolites.tsv`, `intermediate_metabolites.tsv` | scores for the significant metabolites and for the unmeasured or unchanged metabolites the walkers pass through |
+| `daa_mapping.tsv`, `daa_unmapped.tsv` | how each input row mapped onto the model, and the rows that didn't |
+| `excluded_pairs.tsv` | increased–decreased pairs no walker connects |
+| `cytoscape/` | network files for Cytoscape (see below) |
+| `summary.json` | every setting and count for the run, for the record |
+| `currency_metabolites.tsv` | the currency-metabolite rules of the earlier network. In `--mode boost` these describe the role-based rules, not the network used (see [The network](#the-network)) |
+
+## How MetaboCatalyst ranks genes
+
+The full method, with definitions and worked examples, is in
+[docs/metabocatalyst.workflow.pdf](docs/metabocatalyst.workflow.pdf). In brief:
+
+1. **Network.** Human-GEM with currency metabolites (water, ATP, NAD(H) and
+   similar) removed by three carbon-based rules, so that routes follow carbon
+   through real pathways ([docs/3_rule_pruning_methods.md](docs/3_rule_pruning_methods.md)).
+   Compartments are merged, because a DAA measures total abundance.
+2. **Enzyme Function Score (EFS).** Every measured metabolite gets a value x:
+   +|log2FC| if significantly increased, −|log2FC| if significantly decreased,
+   0 if measured but unchanged. Unmeasured metabolites are left out. A
+   reaction's EFS is the mean x of its measured substrates minus the mean x of
+   its measured products, so it is high when the substrates rose and the
+   products fell. For reversible reactions the absolute value is used. A gene
+   takes its best reaction's EFS.
+3. **Steered walk.** Walkers start at the increased metabolites, in proportion
+   to |log2FC|, and follow reaction directions until a decreased metabolite
+   absorbs them. Walks longer than 12 reactions and walks that hit a dead end
+   are not counted. At each step a walker chooses among the available
+   reactions with weight e^(−β × EFS), β = 2, so reactions that look blocked
+   are passed less often. A gene's walk rank comes from the walker traffic
+   through its reactions.
+4. **Combine.** Final score = position × (1 + λ × EFS), λ = 0.3, where
+   position is the walk rank on a 0–1 scale. Near the top of the walk, where
+   positions are close, the EFS decides the order. Further down, the walk
+   dominates.
+
+Settings: `--walk-cap` (12), `--avoid-beta` (β, 2), `--boost-lambda` (λ, 0.3).
+Every methodological decision, with its evidence, is in
+[docs/decisions.md](docs/decisions.md) (D44–D46 for this workflow).
+
+## How well it works
+
+There are 75 test comparisons, drawn from 52 published studies, with a known
+causal gene: 18 inherited metabolic disorders, and 57 other perturbations
+(30 gene losses, 23 chemical inhibitions, 4 gene additions or alterations). The table counts how often each method
+placed the causal gene at a given rank, among the same 1,060 candidate genes.
+
+| method | top 1 | top 10 | top 50 | median rank |
+|---|---|---|---|---|
+| **MetaboCatalyst** | 9 | 21 | 36 | 65 |
+| Reafect (Bongaerts et al. 2022) | 3 | 22 | 34 | 107 |
+| Reporter features (piano) | 2 | 16 | 25 | 209 |
+| MetaboRank (MetExplore) | 0 | 8 | 23 | 151 |
+| Pathway enrichment | 0 | 1 | 17 | 249 |
+| Current flow (earlier version) | 3 | 10 | 23 | 270 |
+
+Study by study, MetaboCatalyst beats every method except Reafect (two-sided sign
+test, p ≤ 0.011). Against Reafect it is ahead in 29 studies and behind in 20,
+which is not significant (p = 0.25).
+
+β and λ were chosen on these same comparisons. With the settings for each study
+chosen on the other studies only, MetaboCatalyst has 19 in the top 10 and a
+median rank of 84. The full report, with scripts, is in
+[benchmarks/rival_methods/](benchmarks/rival_methods/).
+
+## Other modes: current flow and the plain walk
+
+The earlier methods are still available. They use the role-based network
+described below, not the 3-rule network.
+
+| option | effect |
+|---|---|
+| *(no `--mode`)* | **current flow**: Kirchhoff–Ohm current between every significant pair; reactions ranked by how much current they carry (*conductivity*) and how much they constrain it (*bottleneck*) |
+| `--mode directed` | current flow, keeping only pairs joined by a directed path |
+| `--mode walk` | the absorbing walk without the EFS steering or combination |
+| `--sources increased` / `decreased` | which significant metabolites are the starting side. `--mode boost` uses increased; the other modes default to decreased (decision D20). Current flow gives the same result either way |
+| `--walk-kappa K` | walk: decreased metabolites absorb with probability 1 − exp(−K·\|log2FC\|) instead of always |
+| `--pair-weight fc` | current flow: weight each pair by (\|log2FC_s\| + \|log2FC_t\|) / 2 |
+| `--scoring loo` | current flow: rank on leave-one-out scores (the lowest value after leaving out any one significant metabolite), which stops one metabolite with a single route from dominating |
+| `--currency MAM01261 ...` | remove extra metabolites from every reaction |
+| `--currency-mode remove` | remove every currency metabolite everywhere |
+| `--reaction-edits FILE` / `none` | use a different reaction-edits table, or none |
+
+In these modes, the score columns in `genes.tsv` and `reactions.tsv` are:
+
+| column | meaning |
+|---|---|
+| `conductivity` | mean throughput over all pairs (throughput = the fraction of one pair's current, or walkers, passing through) |
+| `bottleneck` | largest throughput for any single pair (1 = the only route between some pair) |
+| `conductivity_loo`, `bottleneck_loo` | the same after leaving out the worst-case single metabolite |
+| `final_score` | mean percentile rank of the two ranking columns |
+| `accumulated_current` | summed throughput over pairs |
+
+The method behind current flow is in
+[docs/metaboenrich.ohms_law_current_flow.pdf](docs/metaboenrich.ohms_law_current_flow.pdf),
+and the plain walk in
+[docs/metaboenrich.directed_absorbing_random_walk.pdf](docs/metaboenrich.directed_absorbing_random_walk.pdf).
+`python -m metaboenrich --help` lists every option.
 
 ## Viewing results in Cytoscape
 
 Each run writes two GraphML files to `<out>/cytoscape/`:
 
-- **`current_subnetwork.graphml`** holds every edge that carries at least 10%
-  of the current for at least one source–target pair, plus all sources and
-  targets. This is usually 100–300 nodes: the routes the analysis is using.
+- **`current_subnetwork.graphml`** holds every edge carrying at least 10% of the
+  traffic (walkers or current) for at least one pair, plus all significant
+  metabolites. This is usually at most a few hundred nodes: the routes the
+  analysis is using.
   Change the cutoff with `--cytoscape-min-current`.
-- **`full_network.graphml`** is the whole network (about 10,000 nodes) with
-  the same attributes, for finding a node's neighbourhood.
+- **`full_network.graphml`** is the whole network with the same attributes, for
+  finding a node's neighbourhood.
 
-To open one: **File → Import → Network from File…**, then choose the
-`.graphml` file. Apply a layout, e.g. **Layout → Prefuse Force Directed**.
+To open one: **File → Import → Network from File…**, choose the `.graphml` file,
+then apply a layout, e.g. **Layout → Prefuse Force Directed**. Edges point
+substrate → reaction → product; check the `reversible` attribute before reading
+direction into them.
 
-Edges point substrate → reaction → product; check the `reversible`
-attribute before reading direction into them. Useful mappings in the
-**Style** panel:
+Useful mappings in the **Style** panel:
 
 | visual property | column | mapping |
 |---|---|---|
-| Node fill colour | `role` | discrete: source = blue, target = red, reaction = grey, intermediate = white (red = increased; swap the two after `--sources increased`) |
-| Node shape | `type` | discrete: metabolite = ellipse, reaction = rectangle |
+| Node fill colour | `role` | discrete: source, target, reaction, intermediate |
+| Node shape | `type` | metabolite = ellipse, reaction = rectangle |
 | Node size | `final_score` | continuous, e.g. 20 → 80 |
 | Node label | `label` (metabolites) or `genes` (reactions) | passthrough |
 | Edge width | `max_current` | continuous, e.g. 1 → 8 |
 
-Node attributes: `label`, `type`, `role`, `log2fc`, `p`, `genes`, `rank`,
-`final_score`, `conductivity(_loo)`, `bottleneck(_loo)`,
-`accumulated_current`, `only_reaction_of`. Edge attributes: `mean_current`,
-`max_current`, `side`, `reversible`.
+## The network
 
-### Pruning-stage diagrams
-
-`python -m metaboenrich.stage_diagrams` (after `python -m metaboenrich.structure`)
-writes one Cytoscape file per pruning stage to `results/stage_diagrams/`,
-all on **the same layout**, so a node sits in the same place at every
-stage. It draws the nodes the structural check is about: nodes that alone cut
-off 5+ metabolites and their pockets, the busiest hubs, and islands of 4+
-metabolites (about 1,300 nodes). Regions: nodes removed by pruning on the left
-(grouped by the stage that removed them), the main network in the centre,
-islands on the right.
-
-To open: **File → Import → Network from File** and pick a `.cyjs` file (the
-layout comes with it; don't re-run a layout). Then **File → Import → Styles
-from File**, pick `metaboenrich_pruning_style.xml`, and choose the
-"Metaboenrich pruning" style in the Style panel. Encodings match the Pruning
-Atlas: fill = pocket size (grey 0, blues 1 → 20+), size = structural current,
-circle = metabolite, square = reaction, thick dark border = cuts off a pocket,
-dashed border = inside a pocket, dotted border = island, faint = removed by
-this stage. Every value is also a column in the node table (`role`, `pocket`,
-`pocket_of`, `structural_current`, `removed_at`, …).
-
-## The locked network
-
-`network/` holds the exact network every analysis runs on, as built from
-Human-GEM v2.0.1 with the currency rules and reaction edits in this
-repository:
-
-| file | contents |
-|---|---|
-| `network_info.json` | provenance: model version, URL and SHA-256, and every currency, pool and reaction-edit setting |
-| `nodes.tsv` | 3,958 metabolites (with formula, HMDB/KEGG/ChEBI ids, cofactor family) and 6,377 reactions (with genes, reversibility) |
-| `edges.tsv` | 16,356 metabolite–reaction edges, marked substrate/product |
-| `network.graphml` | the same network for Cytoscape, without scores |
-| `currency_edges.tsv` | every cofactor–reaction decision |
-
-`tests/test_network_snapshot.py` rebuilds the network from the model and
-fails if it no longer matches `network/`. After an *intentional* change to
-the currency rules or reaction edits, regenerate the snapshot and commit it:
-
-```sh
-.venv\Scripts\python -m metaboenrich.export_network --out network
-```
-
-The Human-GEM SBML itself is not committed. It is fetched from the pinned
-release URL and verified by hash.
-
-## How it works
-
-1. **Graph (protocol §1.1).** One node per metabolite and one per reaction,
-   with an edge between a metabolite and each reaction it takes part in; all
-   edges have conductance 1. Compartments are collapsed, because a DAA
-   measures total abundance. Dropped: the biomass objective, blocked
-   reactions, reactions with more than 20 metabolites
-   (`--max-reaction-size`), and reactions left with fewer than 2 distinct
-   metabolites (transport, exchange).
-
-2. **Currency metabolites.** H⁺ is in 4,540 Human-GEM reactions and H₂O in
-   3,496. Left in, these and the cofactors would connect nearly every
-   metabolite in one or two steps, so current would bypass real pathways.
-   The defaults are in `metaboenrich/network.py`:
-   - **Inorganic** (H⁺, H₂O, Pi, PPi, O₂, CO₂, NH₃, ions) and **generic
-     carriers** (the generic `[protein]` node, ferredoxins, cytochrome b5,
-     thioredoxins) are removed from every reaction.
-   - **Cofactors stay in the network through their own synthesis and
-     breakdown, and are removed only where they act as exchangers in a
-     cycle**, i.e. where a partner form of the same cofactor is on the other
-     side of the reaction. The families (`COFACTOR_FAMILIES`) are
-     ATP/ADP/AMP, GTP/GDP/GMP, UTP/UDP/UMP, CTP/CDP/CMP, NAD⁺/NADH,
-     NADP⁺/NADPH, FAD/FADH₂, CoA, SAM/SAH, PAPS/PAP, ubiquinone/ubiquinol and
-     PLP/PMP. **Loaded carriers** also count as partners. A metabolite
-     qualifies if its name contains the carrier as a word (UDP-glucose,
-     udp-ribose, CDP-choline, CMP-sialic acid, acetyl-CoA; not dUDP) and its
-     formula contains the carrier's formula plus extra carbon. Members of
-     other cofactor groups never qualify; ATP's formula contains every atom
-     of CMP, but ATP is not a loaded CMP.
-
-     Partners are **paired one-to-one** within each group, closest formulas
-     first, and a cofactor left unpaired is kept. In adenosine kinase
-     (ATP + adenosine → ADP + AMP), ATP pairs with ADP, so the AMP made from
-     adenosine stays in the network as AMP synthesis. Loaded carriers may
-     partner more than one cofactor, because reactions are stored as sets
-     and lose stoichiometry (thiolase makes 2 acetyl-CoA).
-
-     Examples: hexokinase's ATP → ADP is removed, while
-     adenylosuccinate → AMP, adenosine → AMP, UTP → CTP, dephospho-CoA → CoA
-     and NAD⁺ → nicotinamide + ADP-ribose are kept. In Human-GEM this keeps
-     168 cofactor–reaction links and removes 6,808.
-   - Reactions feeding **lumped pools** (biomass pools, "cofactors and
-     vitamins", "xenobiotics", "steroids", "vitamin A/D/E derivatives") are
-     dropped entirely.
-
-3. **Reaction edits.** `metaboenrich/reaction_edits.tsv` removes specific
-   metabolites from specific reactions to correct annotation problems. Each
-   row gives its reason. There is currently one: SCLY (MAR07133) is written
-   with PLP → pyridoxine-phosphate as reactant and product. That made it the
-   vitamin B6 pool's only link to the rest of the network, so it ranked
-   first whenever B6 vitamers changed. Without it, the B6 vitamers form their
-   own island. Pairs within B6 still run; pairs between B6 and other
-   metabolites are listed in `excluded_pairs.tsv`.
-
-4. **Sources and targets (§1.2–1.3).** Significant DAA metabolites with
-   log2FC < 0 are sources and those with log2FC > 0 are targets. φ =
-   |log2FC| is recorded. Protocol §1.3 has it the other way round, and
-   `--sources increased` follows it (D20). Swapping sources and targets
-   negates every current, and every score uses |current|, so current-flow
-   results don't depend on this choice. Directed mode and the walk do.
-
-5. **Current flow (§1.4).** For every pair (s, t), solve L x = b with
-   b_s = +1 and b_t = −1. Instead of forming the pseudoinverse, each
-   connected component's Laplacian is grounded and LU-factorised once. By
-   linearity x_st = y_s − y_t, so |S| + |T| sparse solves cover all |S| × |T|
-   pairs. Edge currents follow from Ohm's law, I = B x, and a node's
-   throughput is ½ Σ|I| over its edges.
-
-6. **Scoring (§1.5).** Conductivity and bottleneck are defined as in the
-   score table above. **Leave-one-out** scoring handles a specific artifact.
-   A measured metabolite with only one route into the network forces all of
-   its current through that route. That would give the route the top
-   bottleneck score from that one metabolite alone, however small its fold
-   change. Taking the lowest score after leaving out each source or target
-   in turn means a reaction ranks highly only if its score doesn't depend on
-   any single metabolite.
-
-7. **Directed mode (§2.2).** Reaction direction comes from the flux bounds:
-   irreversible reactions go substrate → reaction → product only, and
-   reversible reactions go both ways. Pairs with no directed s → t path are
-   excluded; the remaining pairs use the undirected calculation.
-
-8. **Absorbing random walk (`--mode walk`, experimental).** Instead of
-   current, walkers start at the sources, in proportion to |log2FC|, and step
-   along reaction directions until a target absorbs them. Reversible reactions
-   become a forward and a backward state, and a walker may not undo its last
-   step, so it cannot hop between co-substrates. Walkers that reach a dead end
-   are lost, and only walks that reach a target are scored. Scores keep the
-   same columns: throughput is net walker traffic, `bottleneck` is the
-   largest share for any single source, and `net_forward` in `reactions.tsv`
-   says which direction a reaction is used in. For a source,
-   `source_target_metabolites.tsv`'s `conductivity` is the probability that
-   its walkers reach a target; for a target, the share of walkers it absorbs.
-   Leave-one-out scoring isn't available. Directed cycles can circulate
-   walkers, so throughput can exceed 1. See D17 in
-   [docs/decisions.md](docs/decisions.md) for the benchmark. The walk is
-   reported under both orientations: "sources = up" (significantly increased
-   metabolites are the sources, decreased are the targets; `--sources
-   increased`, as in D17) and "sources = down" (decreased are the sources,
-   increased are the targets; `--sources decreased`, the default). On the
-   inborn-error benchmark, over the 20 primary disorders, the causal gene's
-   median group rank among 2,302 genes is 48 with sources = up and 284 with
-   sources = down (over the 19 it can score); current flow is 88.5 either
-   way. A likely reason, not tested: with sources = down, walkers start on
-   the product side of the enzyme block. See D20, D21 and
-   [docs/_out_of_date/rw_report.html](docs/_out_of_date/rw_report.html).
-
-## Decisions still open
-
-These are placeholders for the three of us to settle, not settled methodology:
-
-- **Conductivity and bottleneck** are not defined in the protocol; the
-  definitions above are the prototype's.
-- **Final score**: the mean of percentile ranks is a placeholder.
-- **Fold-change magnitude** doesn't enter L x = b as the protocol is written,
-  so by default it has no effect. `--pair-weight fc` is one way to include it.
-- **Directed current (§2.3)** is not implemented. The protocol doesn't
-  specify the directed Laplacian, and a linear solve can't by itself enforce
-  one-way current.
-- **Genes** take the best score among their reactions; GPR and/or logic is
-  ignored.
-- **More cofactors?** Glutathione (GSH/GSSG, 174 reactions), THF,
-  acetyl-CoA, glutamate/AKG and carnitine are treated as ordinary
-  metabolites. Each is one line to add to `COFACTOR_FAMILIES`.
+- **`--mode boost`** runs on the **3-rule network**: 3,808 metabolites, 6,066
+  reactions and 12,688 edges. It is built at run time from Human-GEM and the
+  atom mappings in `data/` (RDKit needed). The rules are in
+  [docs/3_rule_pruning_methods.md](docs/3_rule_pruning_methods.md).
+  `summary.json` records the edge count and an edge hash, so a run can be
+  matched to its network.
+- **The other modes** use the role-based network locked in `network/`:
+  Human-GEM v2.0.1 with inorganic currency (H⁺, H₂O, Pi, CO₂ and others)
+  removed, cofactors (ATP/ADP, NAD(P)H, CoA and others) removed only where they
+  act as exchangers, and the model corrections in
+  `metaboenrich/reaction_edits.tsv`. `tests/test_network_snapshot.py` fails if
+  the rebuilt network no longer matches `network/`. After an intentional
+  change, regenerate it with
+  `.venv\Scripts\python -m metaboenrich.export_network --out network`.
 
 ## Known limitations
 
-- **Dead-end reactions are never scored.** A reaction left with one
-  metabolite after currency handling is dropped, because current that enters
-  it has no second edge to leave by: it would always carry zero current. In
-  Human-GEM, 26 reactions fall in this group, including carbamoyl-phosphate
-  synthetase (CPS1: ATP + CO₂ + NH₃ → carbamoyl-phosphate), superoxide
-  dismutase, the peroxidases, sulfite oxidase and formate dehydrogenase.
-  Their genes can never appear in `genes.tsv`, whatever the data. The other
-  dropped reactions are transport (4,129), exchange/sink/demand (1,656) and
-  reactions made only of currency (577, mostly ATPases, ATP-driven transport
-  and catalase).
+- **Tuned on the test set.** β and λ were chosen on the 75 test comparisons.
+  The leave-one-study-out estimate above is the fairer number until new
+  comparisons confirm them.
+- **Loss of function only.** The ranking looks for a blocked enzyme. The
+  gain-of-function mirror (`gof_genes.tsv`) is written but not yet evaluated.
+- **The causal gene's metabolites must be in the model.** If none of an
+  enzyme's substrates or products is measured or reachable, it has no EFS, and
+  the walk alone has to find it.
+- **Unscorable reactions.** Reactions left with a single metabolite after
+  currency removal are dropped, so their genes never appear in `genes.tsv`.
+  Transport reactions are scored separately (`transporters.tsv`).
+- **Gene–reaction rules are simplified.** A gene takes its best reaction; the
+  and/or logic of protein complexes and isozymes is ignored.
+- **Mapping coverage.** About half of Human-GEM metabolites have an HMDB id.
+  Check `daa_unmapped.tsv`.
+- **No per-run p-value.** Ranks are not yet accompanied by a significance test
+  for the individual comparison.
 
-- **Forced routes shared by several metabolites.** Leave-one-out handles a
-  route forced by one metabolite, but not a single-exit pocket holding two or
-  more significant metabolites. The one case found so far (vitamin B6 via
-  SCLY) is corrected by a reaction edit; others would need their own edits.
-- **Nucleotide shortcuts.** Ribonucleotide reductase (ADP → dADP, …) and
-  RNA/DNA synthesis and breakdown are kept, so the nucleotide families
-  connect through dNTPs and an RNA node. The exodeoxyribonuclease reactions
-  (RAD1/TREX1) rank highly in every comparison so far and may reflect this.
-- **Mapping coverage.** Only about half of Human-GEM metabolites carry an
-  HMDB id, and drugs, food compounds and predicted HMDB entries have no
-  reactions. Check `daa_unmapped.tsv`.
-- **Dead ends.** Some metabolites are only produced or only consumed in
-  Human-GEM. Directed mode excludes all pairs of an only-produced source or
-  an only-consumed target. (R)-2-hydroxyglutarate is only produced, so its
-  pairs are all excluded when it is decreased (or, with `--sources
-  increased`, when it is increased).
-- **No statistics on scores yet**, e.g. permutation of DAA labels.
+## Documents
+
+| document | what it is |
+|---|---|
+| [docs/metabocatalyst.workflow.pdf](docs/metabocatalyst.workflow.pdf) | **The current method** (EFS, steered walk, combination) with worked examples |
+| [benchmarks/rival_methods/](benchmarks/rival_methods/) | Benchmark against Reafect, piano, MetaboRank and pathway enrichment, with report and scripts |
+| [docs/decisions.md](docs/decisions.md) | Every methodological decision, with evidence and who decided |
+| [CHANGELOG.md](CHANGELOG.md) | Versions and what changed |
+| [docs/3_rule_pruning_methods.md](docs/3_rule_pruning_methods.md) | How the network is built |
+| [docs/benchmark.md](docs/benchmark.md) | The original inborn-error benchmark |
+| [predictions/](predictions/) | Sealed blind predictions on published datasets (current-flow era) |
+| [docs/_out_of_date/](docs/_out_of_date/) | Earlier reports and atlases (HTML; download and open in a browser) |
 
 ## Development
 
@@ -395,14 +332,16 @@ These are placeholders for the three of us to settle, not settled methodology:
 
 | path | contents |
 |---|---|
-| `metaboenrich/gem.py` | SBML parser and pinned Human-GEM download |
-| `metaboenrich/network.py` | graph construction, currency rules, reaction edits |
-| `metaboenrich/daa.py` | DAA loading and identifier mapping |
+| `metaboenrich/__main__.py` | command-line entry point |
+| `metaboenrich/blend.py` | EFS, steering and the combination (`--mode boost`) |
+| `metaboenrich/walk.py` | absorbing walk |
 | `metaboenrich/flow.py` | current flow and leave-one-out scores |
-| `metaboenrich/walk.py` | absorbing random walk (`--mode walk`, experimental) |
+| `metaboenrich/scoring.py` | node, reaction, gene, pathway and transporter tables |
+| `metaboenrich/structure.py`, `metaboenrich/atoms.py` | 3-rule network and atom mappings |
+| `metaboenrich/network.py` | graph construction, role-based currency rules, reaction edits |
+| `metaboenrich/daa.py` | DAA loading and identifier mapping |
+| `metaboenrich/gem.py` | SBML parser and pinned Human-GEM download |
 | `metaboenrich/cytoscape.py` | GraphML writer |
-| `metaboenrich/__main__.py` | command-line entry point and scoring |
 | `metaboenrich/export_network.py` | writes `network/` |
-| `metaboenrich/structure.py` | data-free structural check across pruning stages: per-node degree, structural current (random sources/targets) and pocket size; `python -m metaboenrich.structure --out results/structure` |
-| `metaboenrich/reaction_edits.tsv` | model corrections |
-| `tests/` | toy-network checks of the solver, the leave-one-out scores (against brute force), the currency rule, and the network snapshot |
+| `tools/` | evaluation and figure scripts behind the decisions log |
+| `tests/` | checks of the solver, walk, scores, currency rules and network snapshot |
