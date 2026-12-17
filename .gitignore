@@ -7,3 +7,6 @@ results/
 # Generated outputs and vendored libraries, not committed
 data/omim_simulations/
 data/vendor/
+
+# Sphinx build output
+docs/_build/

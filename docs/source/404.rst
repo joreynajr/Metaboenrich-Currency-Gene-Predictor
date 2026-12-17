@@ -1,0 +1,11 @@
+:orphan:
+
+Page not found
+==============
+
+This page doesn't exist in this version of the documentation. It may have moved, or exist only in
+another version: try the version menu at the bottom left.
+
+- :doc:`index`
+- :doc:`get_started/index`
+- :doc:`user_guide/index`

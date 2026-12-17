@@ -1,0 +1,11 @@
+# Documentation build (Sphinx). The package itself is imported for autodoc and the CLI page;
+# RDKit is mocked in conf.py, so only the numeric stack is needed here.
+sphinx==8.1.3
+sphinx-rtd-theme==3.0.2
+sphinx-copybutton==0.5.2
+sphinx-design==0.6.1
+sphinx-argparse==0.5.2
+sphinx-notfound-page==1.1.0
+numpy>=1.24
+scipy>=1.10
+pandas>=2.0

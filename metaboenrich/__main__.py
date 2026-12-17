@@ -33,7 +33,8 @@ from .walk import ANY, absorbing_walk
 DEFAULT_MODEL = "data/Human-GEM.xml"
 
 
-def parse_args(argv=None):
+def build_parser():
+    """The command-line parser (also used by the docs' CLI reference)."""
     p = argparse.ArgumentParser(prog="metaboenrich", description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--model", default=DEFAULT_MODEL,
@@ -112,7 +113,11 @@ def parse_args(argv=None):
     p.add_argument("--bottleneck-tau", type=float, default=0.5,
                    help="threshold for the bottleneck_frac column: fraction of pairs in which a node "
                         "carries >= tau of the current (default: %(default)s)")
-    return p.parse_args(argv)
+    return p
+
+
+def parse_args(argv=None):
+    return build_parser().parse_args(argv)
 
 
 def write_cytoscape(out, graph, model, flow, rxn, inter, ep, on, sources, targets, min_current):
