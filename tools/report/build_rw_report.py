@@ -222,18 +222,42 @@ def marker(kind, x, y):
             f'{x:.1f},{y + d:.1f} {x - d:.1f},{y:.1f}"/>')
 
 
-def rank_chart(grp, U, what="disorder"):
-    """Per disorder (or published unit): current flow, walk (sources = up) and walk (sources = down) on one log axis."""
-    rows = grp.sort_values(["flow", "disorder"])
-    W, row_h, top, bottom = 900, 30, 26, 42
+def rank_chart(grp, U, what="disorder", groups=None):
+    """Per disorder (or published unit): current flow, walk (sources = up) and walk (sources = down) on one log axis.
+
+    groups: optional [(key, title), ...]; rows are then banded by grp.group in that order (each band sorted by
+    current-flow rank) under a header that gives the band's median ranks. Keys with no rows are left out."""
+    W, row_h, head_h, top, bottom = 900, 30, 34, 26, 42
     lab_w, x0, w = 280, 296, 440
     vx = x0 + w + 16
-    n = len(rows)
-    H = top + row_h * n + bottom
-    parts = [x_ticks(x0, w, U, top, top + row_h * n, top + row_h * n + 18),
+    items = []                                     # ("head", key, title, rows) or ("row", r)
+    if groups:
+        for key, title in groups:
+            g = grp[grp.group == key].sort_values(["flow", "disorder"])
+            if len(g):
+                items.append(("head", key, title, g))
+                items += [("row", r) for _, r in g.iterrows()]
+    else:
+        items = [("row", r) for _, r in grp.sort_values(["flow", "disorder"]).iterrows()]
+    body_h = sum(head_h if it[0] == "head" else row_h for it in items)
+    H = top + body_h + bottom
+    parts = [x_ticks(x0, w, U, top, top + body_h, top + body_h + 18),
              f'<text class="tick" x="{vx}" y="{top - 10}">flow / up / down</text>']
-    for i, (_, r) in enumerate(rows.iterrows()):
-        yc = top + row_h * i + row_h / 2
+    y = top
+    for it in items:
+        if it[0] == "head":
+            _, key, title, g = it
+            med = " / ".join(fr(g[c].median()) for c in ("flow", "w_up", "w_down"))
+            parts.append(f'<rect class="band-bg" x="0" y="{y + 4}" width="{W}" height="{head_h - 6}" rx="4"/>'
+                         f'<text class="band-label" x="10" y="{y + head_h / 2 + 5:.1f}">{esc(title)} · '
+                         f'{plural(len(g), "unit")}</text>'
+                         f'<text class="band-value" x="{W - 8}" y="{y + head_h / 2 + 5:.1f}" '
+                         f'text-anchor="end">median {med}</text>')
+            y += head_h
+            continue
+        r = it[1]
+        yc = y + row_h / 2
+        y += row_h
         xs = {"flow": log_x(r.flow, x0, w, U)}
         for tag in RUNS:
             if not isnan(r[f"w_{tag}"]):
@@ -243,7 +267,8 @@ def rank_chart(grp, U, what="disorder"):
             f"<br>walk, {LABEL[tag]}: "
             + ("not scorable (no walker reached a target)" if isnan(r[f"w_{tag}"]) else f"rank {fr(r[f'w_{tag}'])}")
             + f", {share(r[f's_{tag}'])} of walkers reach a target" for tag in RUNS)
-        tip = (f"<b>{esc(r.disorder)}</b><br>causal: {esc(r.causal_in_network)}<br>"
+        route = f"<br>route {esc(r.group)}" if groups else ""
+        tip = (f"<b>{esc(r.disorder)}</b>{route}<br>causal: {esc(r.causal_in_network)}<br>"
                f"{int(r.up)} increased, {int(r.down)} decreased<br>current flow: rank {fr(r.flow)}{walk_tip}"
                f"<br>neighbour baseline: rank {fr(r.nb)}")
         parts.append(f'<g class="row" data-tip="{esc(tip)}">'
@@ -318,6 +343,7 @@ svg text{font-family:var(--sans)}
 .row-label{font-size:12.5px;fill:var(--ink)}
 .row-value{font:12px var(--mono);fill:var(--ink-2)}
 .row-bg{fill:transparent}.row:hover .row-bg{fill:var(--page)}
+.band-bg{fill:var(--page)}.band-label{font-size:12.5px;font-weight:600;fill:var(--ink)}.band-value{font:12px var(--mono);fill:var(--muted)}
 .span{stroke:var(--axis);stroke-width:2}
 .m-walk{fill:var(--walk);stroke:var(--surface);stroke-width:2}
 .m-down{fill:var(--walk-down);stroke:var(--surface);stroke-width:2}
@@ -380,6 +406,13 @@ def unit_gene(r):
     return (genes_code(r.gene) or "–") + (f'<br><span class="added">{note}</span>' if note else "")
 
 
+def published_chart_frame(rk):
+    """rank_chart's input for ranked published units (rows of load_published with ranked = True)."""
+    return pd.DataFrame({"disorder": rk.label, "causal_in_network": rk.causal_in_network, "up": rk.targets_up,
+                         "down": rk.sources_down, "nb": rk.rank_neighbour, "flow": rk.rank_flow, "w_up": rk.rank_walk_up,
+                         "w_down": rk.rank_walk_down, "s_up": rk.walk_success_walk_up, "s_down": rk.walk_success_walk_down})
+
+
 def published_section(p, U):
     """The published-datasets section and its line for the summary."""
     assert p.universe.dropna().eq(U).all(), "the published evaluation ranks among a different gene universe"
@@ -437,9 +470,7 @@ def published_section(p, U):
 </details>""")
 
     # chart of every ranked unit, in the benchmark chart's form
-    cd = pd.DataFrame({"disorder": rk.label, "causal_in_network": rk.causal_in_network, "up": rk.targets_up,
-                       "down": rk.sources_down, "nb": rk.rank_neighbour, "flow": rk.rank_flow, "w_up": rk.rank_walk_up,
-                       "w_down": rk.rank_walk_down, "s_up": rk.walk_success_walk_up, "s_down": rk.walk_success_walk_down})
+    cd = published_chart_frame(rk)
 
     # numbers for the prose
     n_ev = int(p.eval_status.eq("ok").sum())
