@@ -1,0 +1,347 @@
+<title>Disease Zoom</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<!-- Template for tools/report/build_disease_zoom.py: the builder fills the two placeholder
+     comments (the data JSON and the cytoscape.js library). -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: header, one control row, then the graph beside a side panel (stacked on narrow screens),
+   then the hallmark table. Tokens match the Network Explorer: the up/down colours are its
+   diverging z-score stops, the causal colour its causal-reaction purple. */
+:root{--page:#f3f5f7;--surface:#fbfcfd;--ink:#12161b;--ink-2:#4a5360;--muted:#6b7480;--rule:#dfe4ea;--axis:#c5ccd4;
+--accent:#1f63b5;--note:#eef3fa;--note-ink:#1c3e66;
+--up:#e34948;--up-ink:#932a26;--down:#3987e5;--down-ink:#184f95;
+--edge:#7c8794;--edge-hl:#2e353e;--rxn:#6b7480;--node-line:#8d96a1;--met:#f4f5f7;--causal:#4a3aa7;--found:#eda100;
+--sans:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--page:#0f1216;--surface:#161a1f;
+--ink:#eef1f5;--ink-2:#b3bcc7;--muted:#8d96a1;--rule:#262c33;--axis:#38414b;--accent:#6ea6ec;--note:#18222e;--note-ink:#bcd4f2;
+--up:#d03b3b;--up-ink:#f29b94;--down:#2a78d6;--down-ink:#86b6ef;
+--edge:#6b7480;--edge-hl:#c5ccd4;--rxn:#9aa3ae;--node-line:#6b7480;--met:#1d2228;--causal:#9085e9;--found:#c98500}}
+:root[data-theme="dark"]{color-scheme:dark;--page:#0f1216;--surface:#161a1f;--ink:#eef1f5;--ink-2:#b3bcc7;--muted:#8d96a1;
+--rule:#262c33;--axis:#38414b;--accent:#6ea6ec;--note:#18222e;--note-ink:#bcd4f2;
+--up:#d03b3b;--up-ink:#f29b94;--down:#2a78d6;--down-ink:#86b6ef;
+--edge:#6b7480;--edge-hl:#c5ccd4;--rxn:#9aa3ae;--node-line:#6b7480;--met:#1d2228;--causal:#9085e9;--found:#c98500}
+*{box-sizing:border-box}
+body{background:var(--page);color:var(--ink);font:16px/1.6 var(--sans);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
+main{max-width:1440px;margin-inline:auto;display:grid;gap:22px}
+main>*,section>*{min-width:0}
+h1,h2,h3{text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:clamp(28px,3.4vw,36px);font-weight:700;letter-spacing:-.015em}
+h2{font-size:20px;font-weight:650}
+h3{font-size:15px;font-weight:650}
+p{margin:0}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lede{font-size:17px;color:var(--ink-2);max-width:80ch}
+code,.mono{font-family:var(--mono);font-size:.88em}
+a{color:var(--accent)}
+header{display:grid;gap:10px}
+.small{font-size:13.5px;color:var(--ink-2)}
+
+.controls{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:flex-end;background:var(--surface);border:1px solid var(--rule);
+  border-radius:8px;padding:12px 14px}
+.ctl{display:grid;gap:4px;min-width:0}
+.ctl>span{font:500 11px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--axis);border-radius:6px;overflow:hidden;background:var(--page)}
+.seg button{font:inherit;font-size:14px;border:0;border-radius:0;background:transparent;min-height:34px;padding:4px 12px;
+  white-space:nowrap;color:var(--ink-2);cursor:pointer}
+.seg button+button{border-left:1px solid var(--axis)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--surface);font-weight:600}
+.seg button small{font:11px var(--mono);opacity:.8;margin-left:5px}
+input[type=search]{font:inherit;font-size:14px;color:var(--ink);background:var(--page);border:1px solid var(--axis);border-radius:6px;
+  min-height:34px;padding:4px 9px;width:220px;max-width:100%}
+.ctl.find{flex:1 1 200px;max-width:300px}
+.ctl.find input{width:100%}
+#find-msg{font-size:12.5px;color:var(--ink-2);min-height:1.2em}
+:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:14px;align-items:start}
+@media (max-width:980px){.stage{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--rule);border-radius:8px;overflow:hidden;position:relative}
+.ptitle{font-size:13px;color:var(--ink-2);padding:8px 230px 8px 12px;border-bottom:1px solid var(--rule);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ptitle b{color:var(--ink);font-weight:650}
+.fitbtn{position:absolute;top:5px;right:8px;}
+.fitbtn#reset{right:92px}
+.fitbtn{font:inherit;font-size:12.5px;min-height:26px;padding:1px 10px;color:var(--ink);
+  background:var(--page);border:1px solid var(--axis);border-radius:6px;cursor:pointer;z-index:2}
+#cy{height:clamp(420px,70vh,800px);width:100%}
+.hint{position:absolute;right:10px;bottom:8px;font-size:11.5px;color:var(--muted);background:var(--surface);padding:1px 6px;
+  border-radius:4px;pointer-events:none}
+.side{background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:14px 16px;display:grid;gap:14px;
+  align-content:start;max-height:calc(clamp(420px,70vh,800px) + 38px);overflow:auto}
+.side h2{font-size:18px}
+.side .sub{font-size:12.5px;color:var(--ink-2);overflow-wrap:anywhere}
+.why{background:var(--note);color:var(--note-ink);border-radius:6px;padding:10px 12px;font-size:13.5px}
+dl.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 12px;margin:0;font-size:13.5px}
+dl.kv dt{color:var(--muted)}dl.kv dd{margin:0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.k{font:500 11px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.legend{display:grid;gap:6px;font-size:12.5px;color:var(--ink-2)}
+.legend span{display:flex;align-items:center;gap:8px}
+.sw{width:13px;height:13px;border-radius:50%;flex:none;border:1.5px solid var(--node-line);background:var(--met)}
+.sw.up{background:var(--up);border-color:var(--up)}.sw.down{background:var(--down);border-color:var(--down)}
+.sw.rxn{border-radius:3px;width:11px;height:11px;background:var(--rxn);border-color:var(--rxn)}
+.sw.causal{border-radius:3px;background:var(--causal);border-color:var(--causal)}
+.sw.hub{border-style:dashed}
+.detail{border-top:1px solid var(--rule);padding-top:12px;display:grid;gap:8px}
+.detail .empty{font-size:13.5px;color:var(--muted)}
+.linkbtn{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;text-underline-offset:2px;font:inherit;
+  cursor:pointer;text-align:left}
+
+.tbl{overflow-x:auto;background:var(--surface);border:1px solid var(--rule);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:640px}
+th,td{text-align:left;padding:8px 11px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:500 11px/1.3 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+.dir{font:600 12px var(--mono);white-space:nowrap}
+.dir.up{color:var(--up-ink)}.dir.down{color:var(--down-ink)}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+footer{font-size:12.5px;color:var(--muted);border-top:1px solid var(--rule);padding-top:14px}
+</style>
+
+<main>
+<header>
+  <div class="eyebrow">Metabocatalyst · simulation showcase</div>
+  <h1>Disease Zoom</h1>
+  <p class="lede">The pruned analysis network around the three showcase diseases, from the enzyme outwards. Red and blue
+  metabolites are the hallmark signature a simulation should produce: expected up or down from each disease's standard
+  biochemistry. Purple reactions are the causal gene's.</p>
+</header>
+
+<section class="controls" aria-label="View controls">
+  <div class="ctl"><span>Disease</span><div class="seg" id="dis" role="group" aria-label="Disease"></div></div>
+  <div class="ctl"><span>Zoom</span><div class="seg" id="zoom" role="group" aria-label="Zoom level"></div></div>
+  <form class="ctl find" id="find"><span>Find</span><input type="search" id="q" placeholder="Metabolite or gene" aria-label="Find a metabolite or gene">
+    <div id="find-msg" aria-live="polite"></div></form>
+</section>
+
+<section class="stage">
+  <div class="panel">
+    <div class="ptitle" id="ptitle"></div>
+    <button class="fitbtn" id="reset" type="button">Reset layout</button>
+    <button class="fitbtn" id="fit" type="button">Fit view</button>
+    <div id="cy" role="img" aria-label="Network diagram"></div>
+    <div class="hint">Scroll to zoom · drag a node to move it · drag the background to pan</div>
+  </div>
+  <aside class="side" id="side">
+    <div id="card"></div>
+    <div class="legend" aria-label="Legend">
+      <div class="k">Key</div>
+      <span><i class="sw up"></i>Hallmark metabolite, expected up</span>
+      <span><i class="sw down"></i>Hallmark metabolite, expected down</span>
+      <span><i class="sw"></i>Other metabolite</span>
+      <span><i class="sw hub"></i>Hub metabolite (more than <b id="hubn"></b> links; not expanded)</span>
+      <span><i class="sw causal"></i>Reaction of the causal gene</span>
+      <span><i class="sw rxn"></i>Other reaction (label: its genes)</span>
+      <span>Arrows follow the reaction's direction; no arrow means reversible.</span>
+    </div>
+    <div class="detail" id="detail"><p class="empty">Click a node for its details.</p></div>
+  </aside>
+</section>
+
+<section>
+  <h2 id="htitle">Hallmark signature</h2>
+  <div class="tbl"><table><thead><tr><th>Metabolite</th><th>Expected</th><th>Why</th><th>On network</th>
+    <th class="num">Links</th><th>In view</th></tr></thead><tbody id="hbody"></tbody></table></div>
+</section>
+
+<footer id="foot"></footer>
+</main>
+
+<script type="application/json" id="data">/*__DATA__*/</script>
+<script>/*__CYTOSCAPE__*/</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById("data").textContent);
+const N = D.nodes, E = D.edges, HUB = D.meta.hub;
+const VIEWS = [["enzyme", "Enzyme"], ["neighbourhood", "Neighbourhood"], ["pathway", "Pathway"]];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const short = (s, n = 24) => s.length > n ? s.slice(0, n - 1) + "…" : s;
+const state = {c: 0, v: 0, sel: null};
+const FIT_MAX = 1.6;                             // small views would otherwise fill the canvas at huge zoom
+function fitView(animate) {
+  if (animate) cy.animate({fit: {padding: 30}}, {duration: 250, complete: capZoom}); else { cy.fit(undefined, 30); capZoom(); }
+}
+function capZoom() { if (cy.zoom() > FIT_MAX) { cy.zoom(FIT_MAX); cy.center(); } }
+
+function tokens() {
+  const cs = getComputedStyle(document.documentElement), t = {};
+  for (const k of ["surface", "ink", "ink-2", "muted", "up", "down", "edge", "edge-hl", "rxn", "node-line", "met", "causal", "found"])
+    t[k] = cs.getPropertyValue("--" + k).trim();
+  return t;
+}
+function rxnLabel(i) {
+  const g = N.genes[i] ? N.genes[i].split(";") : [];
+  if (!g.length) return N.id[i].replace(/^R_/, "");
+  return g.length > 2 ? `${g[0]}, ${g[1]} +${g.length - 2}` : g.join(", ");
+}
+
+function styles(T) {
+  return [
+    {selector: "node", style: {"label": "data(label)", "font-family": "Public Sans, system-ui, sans-serif", "font-size": 10,
+      "color": T["ink-2"], "text-valign": "bottom", "text-margin-y": 3, "min-zoomed-font-size": 7,
+      "text-background-color": T.surface, "text-background-opacity": 0.75, "text-background-padding": 1}},
+    {selector: "node.met", style: {"shape": "ellipse", "width": 16, "height": 16, "background-color": T.met,
+      "border-width": 1.5, "border-color": T["node-line"]}},
+    {selector: "node.met.hub", style: {"border-style": "dashed", "width": 20, "height": 20}},
+    {selector: "node.met.up", style: {"background-color": T.up, "border-color": T.up, "width": 24, "height": 24,
+      "font-size": 11.5, "font-weight": 600, "color": T.ink, "min-zoomed-font-size": 0}},
+    {selector: "node.met.down", style: {"background-color": T.down, "border-color": T.down, "width": 24, "height": 24,
+      "font-size": 11.5, "font-weight": 600, "color": T.ink, "min-zoomed-font-size": 0}},
+    {selector: "node.rxn", style: {"shape": "round-rectangle", "width": 10, "height": 10, "background-color": T.rxn,
+      "border-width": 0, "font-family": "IBM Plex Mono, ui-monospace, monospace", "font-size": 9}},
+    {selector: "node.rxn.causal", style: {"background-color": T.causal, "width": 16, "height": 16, "font-size": 11,
+      "font-weight": 600, "color": T.causal, "min-zoomed-font-size": 0}},
+    {selector: "edge", style: {"width": 1.2, "line-color": T.edge, "curve-style": "straight", "opacity": 0.55,
+      "target-arrow-shape": "triangle", "target-arrow-color": T.edge, "arrow-scale": 0.6}},
+    {selector: "edge.rev", style: {"target-arrow-shape": "none"}},
+    {selector: "edge.causal", style: {"line-color": T.causal, "target-arrow-color": T.causal, "opacity": 0.9, "width": 1.8}},
+    {selector: "node.faded, edge.faded", style: {"opacity": 0.15}},
+    {selector: "edge.hl", style: {"line-color": T["edge-hl"], "target-arrow-color": T["edge-hl"], "opacity": 1, "width": 2}},
+    {selector: "node.sel", style: {"underlay-color": T.ink, "underlay-opacity": 0.25, "underlay-padding": 8, "underlay-shape": "ellipse"}},
+    {selector: "node.found", style: {"underlay-color": T.found, "underlay-opacity": 0.6, "underlay-padding": 9, "underlay-shape": "ellipse"}},
+  ];
+}
+
+const cy = cytoscape({container: $("cy"), elements: [], style: styles(tokens()), minZoom: 0.05, maxZoom: 4,
+  wheelSensitivity: 0.25, boxSelectionEnabled: false});
+
+function caseOf() { return D.cases[state.c]; }
+function render(fit = true) {
+  const c = caseOf(), v = c.views[state.v];
+  const causal = new Set(c.causal), hall = new Map(c.hallmarks.filter(h => h.node != null).map(h => [h.node, h]));
+  const inView = new Set(v.nodes);
+  const els = [];
+  v.nodes.forEach((i, k) => {
+    const rxn = N.kind[i] === 1, h = hall.get(i);
+    const cls = rxn ? ["rxn", causal.has(i) ? "causal" : ""] : ["met", N.deg[i] > HUB ? "hub" : "", h ? h.dir : ""];
+    els.push({group: "nodes", data: {id: "n" + i, i, label: rxn ? rxnLabel(i) : short(N.name[i])},
+      position: {x: v.pos[2 * k], y: v.pos[2 * k + 1]}, classes: cls.filter(Boolean).join(" ")});
+  });
+  for (const e of v.edges) {
+    const m = E.m[e], r = E.r[e], d = E.dir[e];
+    const [s, t] = d === -1 ? [r, m] : [m, r];
+    els.push({group: "edges", data: {id: "e" + e, source: "n" + s, target: "n" + t},
+      classes: [d === 0 ? "rev" : "", causal.has(r) ? "causal" : ""].filter(Boolean).join(" ")});
+  }
+  cy.elements().remove();
+  cy.add(els);
+  if (fit) fitView(false);
+  const nr = v.nodes.filter(i => N.kind[i] === 1).length;
+  $("ptitle").innerHTML = `<b>${esc(c.short)}</b> · ${esc(VIEWS[state.v][1])} · ${nr} reactions, ${v.nodes.length - nr} metabolites`;
+  state.sel = null;
+  card(); table(inView); detail(null);
+}
+
+function card() {
+  const c = caseOf(), f = c.facts;
+  const num = x => x == null ? "–" : x.toLocaleString("en");
+  $("card").innerHTML = `<div style="display:grid;gap:8px">
+    <h2>${esc(c.name)}</h2>
+    <div class="sub"><a href="https://omim.org/entry/${esc(c.omim.replace("OMIM:", ""))}" target="_blank" rel="noopener">${esc(c.omim)}</a>
+      · causal gene <code>${esc(c.gene)}</code></div>
+    <p class="why">${esc(c.why)}</p>
+    <dl class="kv">
+      <dt>Causal reactions</dt><dd>${c.causal.length} on the network</dd>
+      <dt>Shared with</dt><dd>${c.sharing.length ? esc(c.sharing.join(", ")) : "no other gene"}</dd>
+      <dt>Pathway view</dt><dd>${esc(c.pw_subs.join("; "))}</dd>
+      <dt>HPO</dt><dd>${f.metabolic_hpo} biochemical, ${f.lipid_hpo} lipid features</dd>
+      <dt>PubMed</dt><dd>${num(f.pubmed_metabolomics)} metabolomics, ${num(f.pubmed_lipidomics)} lipidomics papers</dd>
+    </dl></div>`;
+}
+
+function table(inView) {
+  const c = caseOf();
+  $("htitle").textContent = `Hallmark signature · ${c.short}`;
+  $("hbody").innerHTML = c.hallmarks.map(h => `<tr>
+    <td>${h.node != null ? `<button class="linkbtn" data-n="${h.node}">${esc(h.name)}</button>` : esc(h.name)}</td>
+    <td><span class="dir ${h.dir}">${h.dir === "up" ? "▲ up" : "▼ down"}</span></td>
+    <td>${esc(h.note)}</td>
+    <td>${h.node != null ? "yes" : "not on the network"}</td>
+    <td class="num">${h.node != null ? N.deg[h.node] : "–"}</td>
+    <td>${h.node != null && inView.has(h.node) ? "yes" : "–"}</td></tr>`).join("");
+}
+
+function detail(i) {
+  if (i == null) { $("detail").innerHTML = '<p class="empty">Click a node for its details.</p>'; return; }
+  const c = caseOf(), rxn = N.kind[i] === 1, h = c.hallmarks.find(x => x.node === i);
+  const nb = cy.$id("n" + i).neighborhood("node").map(n => n.data("i"));
+  const list = nb.slice(0, 40).map(j => `<button class="linkbtn" data-n="${j}">${esc(N.kind[j] ? rxnLabel(j) : short(N.name[j], 40))}</button>`).join(", ");
+  $("detail").innerHTML = `<div class="k">${rxn ? "Reaction" : "Metabolite"}</div>
+    <h3>${esc(N.name[i])}</h3>
+    <dl class="kv">
+      <dt>Id</dt><dd><code>${esc(N.id[i])}</code></dd>
+      ${rxn ? `<dt>Genes</dt><dd>${esc(N.genes[i].replace(/;/g, ", ")) || "none"}</dd><dt>Subsystem</dt><dd>${esc(N.sub[i])}</dd>` : ""}
+      <dt>Links</dt><dd>${N.deg[i]} on the network${!rxn && N.deg[i] > HUB ? " (hub)" : ""}</dd>
+      ${h ? `<dt>Hallmark</dt><dd><span class="dir ${h.dir}">${h.dir === "up" ? "▲ up" : "▼ down"}</span> ${esc(h.note)}</dd>` : ""}
+      ${rxn && c.causal.includes(i) ? `<dt>Causal</dt><dd>a reaction of ${esc(c.gene)}</dd>` : ""}
+    </dl>
+    <div class="sub">Neighbours in this view (${nb.length}): ${list}${nb.length > 40 ? " …" : ""}</div>`;
+}
+
+function select(i, center) {
+  cy.elements().removeClass("sel hl faded");
+  state.sel = i;
+  if (i == null) { detail(null); return; }
+  const n = cy.$id("n" + i);
+  if (!n.length) { detail(null); return; }
+  n.addClass("sel");
+  const nh = n.closedNeighborhood();
+  cy.elements().not(nh).addClass("faded");
+  n.connectedEdges().addClass("hl");
+  if (center) cy.animate({center: {eles: n}, zoom: Math.max(cy.zoom(), 1.2)}, {duration: 250});
+  detail(i);
+}
+cy.on("tap", "node", e => select(e.target.data("i") === state.sel ? null : e.target.data("i")));
+cy.on("tap", e => { if (e.target === cy) select(null); });
+document.addEventListener("click", e => {
+  const b = e.target.closest(".linkbtn[data-n]");
+  if (!b) return;
+  const i = +b.dataset.n;
+  if (!cy.$id("n" + i).length) {               // not in this zoom level: step out until it is
+    const c = caseOf(), k = c.views.findIndex(v => v.nodes.includes(i));
+    if (k >= 0) { state.v = k; buttons(); render(); }
+  }
+  select(i, true);
+});
+
+$("find").addEventListener("submit", e => {
+  e.preventDefault();
+  const q = $("q").value.trim().toLowerCase();
+  cy.nodes().removeClass("found");
+  if (!q) { $("find-msg").textContent = ""; return; }
+  const hits = cy.nodes().filter(n => { const i = n.data("i");
+    return N.name[i].toLowerCase().includes(q) || N.genes[i].toLowerCase().split(";").includes(q) || N.id[i].toLowerCase() === q; });
+  hits.addClass("found");
+  $("find-msg").textContent = hits.length ? `${hits.length} found in this view` : "Not in this view; try a wider zoom";
+  if (hits.length) cy.animate({fit: {eles: hits, padding: 80}}, {duration: 250});
+});
+
+function buttons() {
+  $("dis").innerHTML = D.cases.map((c, k) => `<button type="button" data-c="${k}" aria-pressed="${k === state.c}">${esc(c.short)}<small>${esc(c.gene)}</small></button>`).join("");
+  $("zoom").innerHTML = VIEWS.map(([key, label], k) => `<button type="button" data-v="${k}" aria-pressed="${k === state.v}">${label}<small>${caseOf().views[k].nodes.length}</small></button>`).join("");
+}
+function showCase(k) { state.c = k; state.v = 0; buttons(); render(); $("q").value = ""; $("find-msg").textContent = ""; }
+$("dis").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+  showCase(+b.dataset.c); try { history.replaceState(null, "", "#" + D.cases[state.c].id); } catch (err) {} });
+window.addEventListener("hashchange", () => { const k = D.cases.findIndex(c => "#" + c.id === location.hash); if (k >= 0 && k !== state.c) showCase(k); });
+$("zoom").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+  state.v = +b.dataset.v; buttons(); render(); });
+$("fit").addEventListener("click", () => fitView(true));
+$("reset").addEventListener("click", () => { const i = state.sel; render(true); if (i != null) select(i); });
+
+function restyle() { cy.style(styles(tokens())); }
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", restyle);
+new MutationObserver(restyle).observe(document.documentElement, {attributes: true, attributeFilter: ["data-theme"]});
+
+$("hubn").textContent = HUB;
+$("foot").innerHTML = `Built by <code>tools/report/build_disease_zoom.py</code> from the analysis network
+  (Human-GEM v2.0.1 with the benchmark's currency rules and reaction edits: ${D.meta.network_nodes.toLocaleString("en")} nodes,
+  ${D.meta.network_genes.toLocaleString("en")} genes), the OMIM table (HPO 2026-09-01) and cytoscape.js ${esc(D.meta.cytoscape)}.
+  Layouts are the Network Explorer's deterministic force layout. Hallmark directions are written by hand from each disease's
+  standard biochemistry.`;
+state.c = Math.max(0, D.cases.findIndex(c => "#" + c.id === location.hash));
+buttons();
+render();
+</script>
