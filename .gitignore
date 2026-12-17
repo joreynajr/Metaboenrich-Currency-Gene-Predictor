@@ -3,3 +3,7 @@ __pycache__/
 *.pyc
 results/
 !/archive/*/results/
+
+# Generated outputs and vendored libraries, not committed
+data/omim_simulations/
+data/vendor/

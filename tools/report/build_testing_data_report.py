@@ -205,6 +205,28 @@ def eval_summary(e):
     return rows
 
 
+# The differential-analysis routes (how a unit's values become its increased / decreased sets), as on the
+# "Differential analysis pipelines" page (https://claude.ai/artifact/Wrm4ti5eAKBoHFBBgCpWgC).
+ROUTES = [("A", "A · authors' log2FC and p"),
+          ("B", "B · group z-test on patient z-scores"),
+          ("C", "C · one subject's z-score"),
+          ("D", "D · Welch t-test on raw intensities")]
+
+
+def diff_route(rule, paper):
+    """Route of one published unit, from its significance rule. Reisz 2023 is the one log2FC + p source whose
+    statistic was computed from raw peak intensities when the master table was built (its Stat_test column says
+    so; the master table is not in the repository), so it is told apart by name."""
+    rule = str(rule)
+    if rule.startswith("mean z over"):
+        return "B"
+    if rule.startswith("|z| >= 2"):
+        return "C"
+    if rule == "p < 0.05":
+        return "D" if str(paper).startswith("Reisz") else "A"
+    raise ValueError(f"unknown significance rule: {rule!r}")
+
+
 # ---- charts -------------------------------------------------------------------------
 def patients_chart(bench):
     """Horizontal bars: patients per disorder, primary and secondary only, largest first."""
@@ -345,6 +367,32 @@ details > :not(summary){margin-inline:18px}
 details .tbl{margin-top:4px}
 footer{font-size:13px;color:var(--muted);border-top:1px solid var(--rule);padding-top:16px;display:grid;gap:6px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* rank charts (same marks as the walk report) */
+:root{--walk:#2a78d6;--walk-down:#1baf7a;--flow:#eb6834}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--walk:#3987e5;--walk-down:#199e70;--flow:#d95926}}
+:root[data-theme="dark"]{--walk:#3987e5;--walk-down:#199e70;--flow:#d95926}
+.scroll svg.rank{min-width:760px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.mk{display:inline-block;width:11px;height:11px}
+.mk-flow{background:var(--flow);border-radius:50%}.mk-walk{background:var(--walk);border-radius:2px}
+.mk-down{background:var(--walk-down);width:9px;height:9px;transform:rotate(45deg);margin-inline:1px}
+svg .grid.minor{opacity:.5}
+svg .axis-label{font-size:12px;fill:var(--ink-2)}
+svg .row-label{font-size:12.5px;fill:var(--ink)}
+svg .row-value{font:12px var(--mono);fill:var(--ink-2)}
+svg .row-bg{fill:transparent}svg .row:hover .row-bg{fill:var(--page)}
+svg .band-bg{fill:var(--page)}svg .band-label{font-size:12.5px;font-weight:600;fill:var(--ink)}
+svg .band-value{font:12px var(--mono);fill:var(--muted)}
+svg .span{stroke:var(--axis);stroke-width:2}
+svg .m-walk{fill:var(--walk);stroke:var(--surface);stroke-width:2}
+svg .m-down{fill:var(--walk-down);stroke:var(--surface);stroke-width:2}
+svg .m-flow{fill:var(--flow);stroke:var(--surface);stroke-width:2}
+.routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.route{background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:12px 14px;display:grid;gap:4px;font-size:13.5px;align-content:start}
+.route b{font-size:14px}.route span{color:var(--ink-2)}
+.tip{position:fixed;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--axis);
+border-radius:6px;padding:8px 10px;font-size:13px;line-height:1.45;box-shadow:0 4px 14px rgba(0,0,0,.12);max-width:320px;z-index:10}
+.tip[hidden]{display:none}
 """
 
 
@@ -477,6 +525,35 @@ def build(out):
     n_nonet = int((e.causal_in_network == "").sum())
     n_single = int((u.ok & (u.Subject_ID != "")).sum())
 
+    # ---- published datasets: rank charts, plain and banded by differential-analysis route
+    import build_rw_report as rw          # here, not at the top: build_rw_report imports this module
+    p = rw.load_published()
+    p["route"] = [diff_route(a, b) for a, b in zip(p.rule, p.paper)]
+    rk = p[p.ranked]
+    U = int(e.universe.dropna().iloc[0])
+    cd = rw.published_chart_frame(rk).assign(group=rk.route.values)
+    rank_svg = lambda **kw: rw.rank_chart(cd, U, what="published unit", **kw).replace("<svg ", '<svg class="rank" ', 1)
+    plain_chart, route_chart = rank_svg(), rank_svg(groups=ROUTES)
+    route_text = {
+        "A": "The authors' log2 fold change and p, used as given (duplicate rows merged: mean log2FC, smallest p). "
+             "Call: p &lt; 0.05, no fold-change cutoff.",
+        "B": "Per-patient z-scores against a reference population. z̄ over the k patients, Z = z̄·√k, BH q. "
+             "Call: q &lt; 0.05 and |z̄| ≥ 1.",
+        "C": "One person's z-score (or one published group mean). Call: |z| ≥ 2.",
+        "D": "Raw peak intensities; Welch t-test and log2 mean ratio computed when the master table was built, "
+             "then called as route A (p &lt; 0.05).",
+    }
+    route_cards = []
+    for key, title in ROUTES:
+        g, r_ok = p[p.route == key], rk[rk.route == key]
+        papers_txt = ", ".join(sorted({re.sub(r" et al\.? ", " ", x) for x in g.paper}, key=lambda s: (s[-4:], s)))
+        route_cards.append(
+            f'<div class="route"><b>{esc(title)}</b><span>{route_text[key]}</span>'
+            f'<span>{len(g)} units, {int(g.eval_status.eq("ok").sum())} evaluated, <b>{len(r_ok)} ranked</b>. '
+            f'{esc(papers_txt)}.</span></div>')
+    route_cards = f'<div class="routes">{"".join(route_cards)}</div>'
+    n_route_c = int((p.route == "C").sum())
+
     # ---- published datasets, per paper
     paper_blocks = []
     for paper, g in sorted(u.groupby("paper"), key=lambda x: (x[1].year.iloc[0], x[0])):
@@ -557,7 +634,7 @@ def build(out):
   <nav class="toc"><a href="#overview">Overview</a><a href="#bench-papers">Benchmark: papers</a>
   <a href="#bench-diseases">Benchmark: diseases</a><a href="#bench-cohorts">Benchmark: cohorts</a>
   <a href="#published">Published: papers</a><a href="#published-eval">Published: evaluation</a>
-  <a href="#crosswalk">Disease crosswalk</a><a href="#overlap">Overlaps</a></nav>
+  <a href="#crosswalk">Disease crosswalk</a><a href="#routes">Rank by route</a><a href="#overlap">Overlaps</a></nav>
 </header>
 
 <section id="overview">
@@ -662,6 +739,33 @@ def build(out):
   {cross_table}
 </section>
 
+<section id="routes">
+  <h2>2 · Published datasets: rank by differential-analysis route</h2>
+  <p class="small">Every published unit with a ranked causal gene ({len(rk)} units), first as in the
+  <a href="rw_report.html#published">walk report</a>, then banded by the route that turned the paper's values into the
+  increased and decreased sets. The routes are described on the
+  <a href="https://claude.ai/artifact/Wrm4ti5eAKBoHFBBgCpWgC" target="_blank" rel="noopener">differential analysis
+  pipelines</a> page.</p>
+  {route_cards}
+  <figure>
+    <div class="legend"><span><i class="mk mk-flow"></i>Current flow (either orientation)</span>
+      <span><i class="mk mk-walk"></i>Walk, sources = up</span><span><i class="mk mk-down"></i>Walk, sources = down</span></div>
+    <div class="scroll">{plain_chart}</div>
+    <figcaption>One row per ranked unit (paper · disease group or comparison), sorted by current-flow rank. Hover a row for
+    the causal gene and the share of walkers that reach a target.</figcaption>
+  </figure>
+  <figure>
+    <div class="legend"><span><i class="mk mk-flow"></i>Current flow (either orientation)</span>
+      <span><i class="mk mk-walk"></i>Walk, sources = up</span><span><i class="mk mk-down"></i>Walk, sources = down</span></div>
+    <div class="scroll">{route_chart}</div>
+    <figcaption>The same units, banded by differential-analysis route and sorted by current-flow rank within each band; the
+    band header gives the median rank per method (flow / up / down). Route C has no band: its {n_route_c} units are
+    single patients left out under D21 or skipped, or (the Cappuccio 2017 group-mean row) have a causal gene off the
+    network. Route and paper go together (route D is one paper, Reisz 2023; route A is mostly Adam 2013), so a difference
+    between bands is not by itself an effect of the route.</figcaption>
+  </figure>
+</section>
+
 <section id="overlap">
   <h2>Possible patient overlap</h2>
   <div class="warn">
@@ -688,6 +792,8 @@ def build(out):
   <a href="decisions.md">decisions.md</a> (D9, D17, D21) · <a href="../predictions/published_v2/PREDICTIONS.md">PREDICTIONS.md</a></span>
 </footer>
 </main>
+<div class="tip" id="tip" hidden></div>
+<script>{rw.JS}</script>
 """
     doc = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
            '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
