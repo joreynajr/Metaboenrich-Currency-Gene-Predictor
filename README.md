@@ -289,7 +289,8 @@ Useful mappings in the **Style** panel:
   `metaboenrich/reaction_edits.tsv`. `tests/test_network_snapshot.py` fails if
   the rebuilt network no longer matches `network/`. After an intentional
   change, regenerate it with
-  `.venv\Scripts\python -m metaboenrich.export_network --out network`.
+  `.venv\Scripts\python -m metaboenrich.export_network --out network`. To export the 3-rule
+  network `--mode boost` runs on, add `--network three-rule`.
 
 ## Known limitations
 
@@ -342,6 +343,6 @@ Useful mappings in the **Style** panel:
 | `metaboenrich/daa.py` | DAA loading and identifier mapping |
 | `metaboenrich/gem.py` | SBML parser and pinned Human-GEM download |
 | `metaboenrich/cytoscape.py` | GraphML writer |
-| `metaboenrich/export_network.py` | writes `network/` |
-| `tools/` | evaluation and figure scripts behind the decisions log |
+| `metaboenrich/export_network.py` | writes `network/`; `--network three-rule` writes the 3-rule network |
+| `research_not_package/` | research material the package doesn't use (evaluation and figure scripts, predictions, internal notes); kept until release |
 | `tests/` | checks of the solver, walk, scores, currency rules and network snapshot |

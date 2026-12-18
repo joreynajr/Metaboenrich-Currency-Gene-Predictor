@@ -14,6 +14,17 @@ pathways. It is built at run time from Human-GEM and the atom mappings in ``data
 
 ``summary.json`` records the edge count and an edge hash, so a run can be matched to its network.
 
+To save this network as tables and GraphML:
+
+.. code-block:: bash
+
+   python -m metaboenrich.export_network --network three-rule --out network_three_rule
+
+This writes ``nodes.tsv``, ``edges.tsv``, ``network.graphml`` and ``network_info.json``. A reaction
+split into carbon links has one node per link (``R_MAR03827#1``, ``#2``); the ``human_gem_reaction``
+column names the reaction behind it. ``edges_sha256`` in ``network_info.json`` equals
+``network_edges_sha256`` in the ``summary.json`` of a boost run on the same network.
+
 The role-based network (other modes)
 ------------------------------------
 
@@ -25,3 +36,4 @@ Locked in ``network/``. Human-GEM with:
   :doc:`../developer_guide/data_files`).
 
 ``tests/test_network_snapshot.py`` fails if the rebuilt network no longer matches ``network/``.
+Regenerate it with ``python -m metaboenrich.export_network --out network``.

@@ -4,6 +4,15 @@ Network counts are for the analysis network (stage 5): metabolite nodes /
 reaction nodes / edges. The reasons behind each change are in
 [research_not_package/docs/decisions.md](research_not_package/docs/decisions.md).
 
+## Unreleased
+
+- **Export the 3-rule network**: `python -m metaboenrich.export_network --network three-rule`
+  writes the network `--mode boost` runs on (nodes, edges, GraphML, `network_info.json`
+  with inputs' hashes and the edge hash a boost run's `summary.json` records). Replaces
+  `tools/export_three_rule.py`.
+- Research material the package doesn't use (scripts in `tools/`, predictions, archive,
+  handoff notes, internal docs) moved to `research_not_package/`.
+
 ## null-calibration branch (2026-12-04)
 
 - **Block score per side is a mean** (D46): mean x over the measured
