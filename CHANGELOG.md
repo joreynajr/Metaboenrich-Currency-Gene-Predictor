@@ -2,7 +2,20 @@
 
 Network counts are for the analysis network (stage 5): metabolite nodes /
 reaction nodes / edges. The reasons behind each change are in
-[docs/decisions.md](docs/decisions.md).
+[research_not_package/docs/decisions.md](research_not_package/docs/decisions.md).
+
+## Unreleased
+
+- **Export the 3-rule network**: `python -m metaboenrich.export_network --network three-rule`
+  writes the network `--mode boost` runs on (nodes, edges, GraphML, `network_info.json`
+  with inputs' hashes and the edge hash a boost run's `summary.json` records). Replaces
+  `tools/export_three_rule.py`.
+- **Benchmark data ships with the package**, xz-compressed without loss, in
+  `metaboenrich/benchmark_data/` (2.4 MB instead of 8.5 MB; the CTD source and
+  the uncompressed copies moved to `research_not_package/data/benchmark/`).
+  `benchmarks/get_benchmark_data.py` now writes the compressed copies.
+- Research material the package doesn't use (scripts in `tools/`, predictions, archive,
+  handoff notes, internal docs) moved to `research_not_package/`.
 
 ## null-calibration branch (2026-12-04)
 

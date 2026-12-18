@@ -159,11 +159,11 @@ Other files:
 ## How MetaboCatalyst ranks genes
 
 The full method, with definitions and worked examples, is in
-[docs/metabocatalyst.workflow.pdf](docs/metabocatalyst.workflow.pdf). In brief:
+[research_not_package/docs/metabocatalyst.workflow.pdf](research_not_package/docs/metabocatalyst.workflow.pdf). In brief:
 
 1. **Network.** Human-GEM with currency metabolites (water, ATP, NAD(H) and
    similar) removed by three carbon-based rules, so that routes follow carbon
-   through real pathways ([docs/3_rule_pruning_methods.md](docs/3_rule_pruning_methods.md)).
+   through real pathways ([research_not_package/docs/3_rule_pruning_methods.md](research_not_package/docs/3_rule_pruning_methods.md)).
    Compartments are merged, because a DAA measures total abundance.
 2. **Enzyme Function Score (EFS).** Every measured metabolite gets a value x:
    +|log2FC| if significantly increased, −|log2FC| if significantly decreased,
@@ -186,7 +186,7 @@ The full method, with definitions and worked examples, is in
 
 Settings: `--walk-cap` (12), `--avoid-beta` (β, 2), `--boost-lambda` (λ, 0.3).
 Every methodological decision, with its evidence, is in
-[docs/decisions.md](docs/decisions.md) (D44–D46 for this workflow).
+[research_not_package/docs/decisions.md](research_not_package/docs/decisions.md) (D44–D46 for this workflow).
 
 ## How well it works
 
@@ -211,7 +211,7 @@ which is not significant (p = 0.25).
 β and λ were chosen on these same comparisons. With the settings for each study
 chosen on the other studies only, MetaboCatalyst has 19 in the top 10 and a
 median rank of 84. The full report, with scripts, is in
-[benchmarks/rival_methods/](benchmarks/rival_methods/).
+[research_not_package/benchmarks/rival_methods/](research_not_package/benchmarks/rival_methods/).
 
 ## Other modes: current flow and the plain walk
 
@@ -242,9 +242,9 @@ In these modes, the score columns in `genes.tsv` and `reactions.tsv` are:
 | `accumulated_current` | summed throughput over pairs |
 
 The method behind current flow is in
-[docs/metaboenrich.ohms_law_current_flow.pdf](docs/metaboenrich.ohms_law_current_flow.pdf),
+[research_not_package/docs/metaboenrich.ohms_law_current_flow.pdf](research_not_package/docs/metaboenrich.ohms_law_current_flow.pdf),
 and the plain walk in
-[docs/metaboenrich.directed_absorbing_random_walk.pdf](docs/metaboenrich.directed_absorbing_random_walk.pdf).
+[research_not_package/docs/metaboenrich.directed_absorbing_random_walk.pdf](research_not_package/docs/metaboenrich.directed_absorbing_random_walk.pdf).
 `python -m metaboenrich --help` lists every option.
 
 ## Viewing results in Cytoscape
@@ -279,7 +279,7 @@ Useful mappings in the **Style** panel:
 - **`--mode boost`** runs on the **3-rule network**: 3,808 metabolites, 6,066
   reactions and 12,688 edges. It is built at run time from Human-GEM and the
   atom mappings in `data/` (RDKit needed). The rules are in
-  [docs/3_rule_pruning_methods.md](docs/3_rule_pruning_methods.md).
+  [research_not_package/docs/3_rule_pruning_methods.md](research_not_package/docs/3_rule_pruning_methods.md).
   `summary.json` records the edge count and an edge hash, so a run can be
   matched to its network.
 - **The other modes** use the role-based network locked in `network/`:
@@ -289,7 +289,8 @@ Useful mappings in the **Style** panel:
   `metaboenrich/reaction_edits.tsv`. `tests/test_network_snapshot.py` fails if
   the rebuilt network no longer matches `network/`. After an intentional
   change, regenerate it with
-  `.venv\Scripts\python -m metaboenrich.export_network --out network`.
+  `.venv\Scripts\python -m metaboenrich.export_network --out network`. To export the 3-rule
+  network `--mode boost` runs on, add `--network three-rule`.
 
 ## Known limitations
 
@@ -315,14 +316,14 @@ Useful mappings in the **Style** panel:
 
 | document | what it is |
 |---|---|
-| [docs/metabocatalyst.workflow.pdf](docs/metabocatalyst.workflow.pdf) | **The current method** (EFS, steered walk, combination) with worked examples |
-| [benchmarks/rival_methods/](benchmarks/rival_methods/) | Benchmark against Reafect, piano, MetaboRank and pathway enrichment, with report and scripts |
-| [docs/decisions.md](docs/decisions.md) | Every methodological decision, with evidence and who decided |
+| [research_not_package/docs/metabocatalyst.workflow.pdf](research_not_package/docs/metabocatalyst.workflow.pdf) | **The current method** (EFS, steered walk, combination) with worked examples |
+| [research_not_package/benchmarks/rival_methods/](research_not_package/benchmarks/rival_methods/) | Benchmark against Reafect, piano, MetaboRank and pathway enrichment, with report and scripts |
+| [research_not_package/docs/decisions.md](research_not_package/docs/decisions.md) | Every methodological decision, with evidence and who decided |
 | [CHANGELOG.md](CHANGELOG.md) | Versions and what changed |
-| [docs/3_rule_pruning_methods.md](docs/3_rule_pruning_methods.md) | How the network is built |
-| [docs/benchmark.md](docs/benchmark.md) | The original inborn-error benchmark |
-| [predictions/](predictions/) | Sealed blind predictions on published datasets (current-flow era) |
-| [docs/_out_of_date/](docs/_out_of_date/) | Earlier reports and atlases (HTML; download and open in a browser) |
+| [research_not_package/docs/3_rule_pruning_methods.md](research_not_package/docs/3_rule_pruning_methods.md) | How the network is built |
+| [research_not_package/docs/benchmark.md](research_not_package/docs/benchmark.md) | The original inborn-error benchmark |
+| [research_not_package/predictions/](research_not_package/predictions/) | Sealed blind predictions on published datasets (current-flow era) |
+| [research_not_package/docs/_out_of_date/](research_not_package/docs/_out_of_date/) | Earlier reports and atlases (HTML; download and open in a browser) |
 
 ## Development
 
@@ -342,6 +343,6 @@ Useful mappings in the **Style** panel:
 | `metaboenrich/daa.py` | DAA loading and identifier mapping |
 | `metaboenrich/gem.py` | SBML parser and pinned Human-GEM download |
 | `metaboenrich/cytoscape.py` | GraphML writer |
-| `metaboenrich/export_network.py` | writes `network/` |
-| `tools/` | evaluation and figure scripts behind the decisions log |
+| `metaboenrich/export_network.py` | writes `network/`; `--network three-rule` writes the 3-rule network |
+| `research_not_package/` | research material the package doesn't use (evaluation and figure scripts, predictions, internal notes); kept until release |
 | `tests/` | checks of the solver, walk, scores, currency rules and network snapshot |

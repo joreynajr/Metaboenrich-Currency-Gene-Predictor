@@ -2,7 +2,7 @@
 __pycache__/
 *.pyc
 results/
-!/archive/*/results/
+!/research_not_package/archive/*/results/
 
 # Generated outputs and vendored libraries, not committed
 data/omim_simulations/
@@ -10,3 +10,6 @@ data/vendor/
 
 # Sphinx build output
 docs/_build/
+
+# Working folder of benchmarks/get_benchmark_data.py (the package ships metaboenrich/benchmark_data/)
+data/benchmark/

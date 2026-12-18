@@ -2,8 +2,10 @@
 errors of metabolism from untargeted plasma metabolomics?
 
 Data: per-sample metabolite z-scores (vs reference populations) from
-Thistlethwaite et al. 2020 and Miller et al. 2015 (Baylor), fetched with
-benchmarks/get_benchmark_data.py. Cases and causal genes: benchmarks/cases.tsv.
+Thistlethwaite et al. 2020 and Miller et al. 2015 (Baylor), from the CTD R
+package (MIT licence). They ship with the package, xz-compressed, in
+metaboenrich/benchmark_data/; benchmarks/get_benchmark_data.py rebuilds them.
+Cases and causal genes: benchmarks/cases.tsv.
 
 Two levels:
   group    all patients with a disorder: mean z per metabolite, z-test on the
@@ -33,24 +35,31 @@ from .network import DEFAULT_REACTION_EDITS, build_graph, load_reaction_edits, r
 from .scoring import gene_table, node_table, reaction_table
 from .walk import absorbing_walk
 
-DATA = Path("data/benchmark")
+DATA = Path(__file__).resolve().parent / "benchmark_data"
 CASES = Path("benchmarks/cases.tsv")
 T2020_ANN = ["SUPER_PATHWAY", "SUB_PATHWAY", "PLATFORM", "KEGG", "CAS", "RI", "MASS", "HMDB_ID"]
 
 
 # ---- data ---------------------------------------------------------------------
+def data_file(name, data=None):
+    """Path of a benchmark data file: name.xz if present (as shipped), else name."""
+    data = Path(data) if data is not None else DATA
+    xz = data / f"{name}.xz"
+    return xz if xz.exists() else data / name
+
+
 def load_t2020():
-    t = pd.read_csv(DATA / "thistlethwaite2020.csv", index_col=0, low_memory=False)
+    t = pd.read_csv(data_file("thistlethwaite2020.csv"), index_col=0, low_memory=False)
     samples = [c for c in t.columns if c not in T2020_ANN]
     z = t[samples].apply(pd.to_numeric, errors="coerce")
     ann = pd.DataFrame({"name": t.index, "HMDB": t["HMDB_ID"].fillna(""), "KEGG": t["KEGG"].fillna("")},
                        index=t.index)
-    cohorts = pd.read_csv(DATA / "cohorts_coded.tsv", sep="\t").groupby("cohort")["sample"].apply(list).to_dict()
+    cohorts = pd.read_csv(data_file("cohorts_coded.tsv"), sep="\t").groupby("cohort")["sample"].apply(list).to_dict()
     return z, ann, cohorts
 
 
 def load_miller():
-    m = pd.read_csv(DATA / "miller2015.csv", index_col=0, low_memory=False)
+    m = pd.read_csv(data_file("miller2015.csv"), index_col=0, low_memory=False)
     samples = [c for c in m.columns if c.startswith("IEM_")]
     dx = m.loc["diagnosis", samples]
     m = m.drop(index="diagnosis")

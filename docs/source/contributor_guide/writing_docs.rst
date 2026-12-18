@@ -53,8 +53,8 @@ Conventions
   (see :doc:`../get_started/installation`).
 - Link pages with ``:doc:`` and Python objects with ``:func:`` / ``:class:`` so that ``-W`` catches
   broken links.
-- Internal notes (the decisions log, benchmarks, methods drafts) stay in ``docs/*.md`` and are not
-  part of the published site.
+- Internal notes (the decisions log, benchmarks, methods drafts) stay in
+  ``research_not_package/docs/`` and are not part of the published site.
 
 How publishing works
 --------------------
