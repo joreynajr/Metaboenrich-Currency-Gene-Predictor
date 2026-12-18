@@ -12,7 +12,7 @@ Two collections:
      causal gene's rank per unit and method from benchmarks/published_eval.py.
 
 Inputs (data/ and results/ are not committed):
-    data/benchmark/{thistlethwaite2020.csv, miller2015.csv, cohorts_coded.tsv}   python benchmarks/get_benchmark_data.py
+    metaboenrich/benchmark_data/{thistlethwaite2020.csv, miller2015.csv, cohorts_coded.tsv}.xz   python benchmarks/get_benchmark_data.py
     benchmarks/cases.tsv
     results/bench_rw/flow/group_results.tsv        python -m metaboenrich.benchmark --levels group --out results/bench_rw/flow
     predictions/published_v2/units.tsv
@@ -36,7 +36,7 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "benchmarks"))
 
-from metaboenrich.benchmark import load_miller, load_t2020   # noqa: E402
+from metaboenrich.benchmark import data_file, load_miller, load_t2020   # noqa: E402
 from published_eval import KEY, METHODS, causal_genes        # noqa: E402
 
 GROUP = ROOT / "results" / "bench_rw" / "flow" / "group_results.tsv"
@@ -119,7 +119,7 @@ def benchmark_data():
     zm, annm, cm = load_miller()
     cases = pd.read_csv(CASES, sep="\t").fillna("")
     grp = pd.read_csv(GROUP, sep="\t").set_index("case")
-    t_raw = pd.read_csv(ROOT / "data" / "benchmark" / "thistlethwaite2020.csv", index_col=0, low_memory=False)
+    t_raw = pd.read_csv(data_file("thistlethwaite2020.csv"), index_col=0, low_memory=False)
 
     datasets = {
         "t2020": {"z": zt, "ann": annt, "cohorts": ct},

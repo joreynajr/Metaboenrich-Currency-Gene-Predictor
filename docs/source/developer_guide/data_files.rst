@@ -21,6 +21,30 @@ Data files
      - Precomputed atom mappings behind the 3-rule network. Regenerate with
        ``python -m metaboenrich.atoms`` (needs ``requirements-atoms.txt``).
 
+``metaboenrich/benchmark_data/``: benchmark data (ships with the package)
+-------------------------------------------------------------------------
+
+Untargeted plasma metabolomics z-scores with confirmed diagnoses, used by
+``metaboenrich.benchmark`` (inborn errors of metabolism). They come from the datasets of the CTD R
+package (v1.3, MIT licence, included as ``LICENSE_CTD``) and are xz-compressed without loss.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 35 65
+
+   * - File
+     - Contents
+   * - ``thistlethwaite2020.csv.xz``
+     - Thistlethwaite et al. 2020: metabolites x samples, with annotations
+   * - ``miller2015.csv.xz``
+     - Miller et al. 2015: metabolites x samples, with annotations and a diagnosis row
+   * - ``cohorts_coded.tsv.xz``
+     - Cohort to sample id for Thistlethwaite 2020
+
+pandas reads them directly, for example ``pd.read_csv("miller2015.csv.xz", index_col=0)``.
+``tests/test_benchmark_data.py`` checks that they decompress to the exported files. To rebuild them
+from CRAN, run ``python benchmarks/get_benchmark_data.py`` (needs R).
+
 ``network/``: the locked role-based network
 -------------------------------------------
 

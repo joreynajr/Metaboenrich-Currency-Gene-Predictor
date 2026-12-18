@@ -10,7 +10,7 @@ orientations, so it is shown once (run under sources = down).
 Everything is recomputed from the model and the benchmark data (data/ and
 results/ are not committed):
     data/Human-GEM.xml, data/Human-GEM.yml         network and subsystems (pathways)
-    data/benchmark/{thistlethwaite2020.csv, miller2015.csv, cohorts_coded.tsv}
+    metaboenrich/benchmark_data/{thistlethwaite2020.csv, miller2015.csv, cohorts_coded.tsv}.xz
     benchmarks/cases.tsv                            cases (status primary + secondary) and causal genes
     results/bench_rw/{flow,walk_full}/group_results.tsv      sources = down
     results/bench_rw_up/{flow,walk_full}/group_results.tsv   sources = up

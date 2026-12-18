@@ -3,17 +3,22 @@
 The untargeted plasma metabolomics z-scores of Miller et al. (2015) and
 Thistlethwaite et al. (2020, Baylor), with each sample's confirmed diagnosis,
 are distributed as datasets in the CTD R package on CRAN (MIT licence). This
-script downloads the pinned package source, and uses R to export:
+script downloads the pinned package source into data/benchmark/ (a working
+folder, not committed), uses R to export
 
-    data/benchmark/thistlethwaite2020.csv   metabolites x samples (+ annotations)
-    data/benchmark/miller2015.csv           metabolites x samples (+ annotations, diagnosis row)
-    data/benchmark/cohorts_coded.tsv        cohort -> sample id (Thistlethwaite2020)
+    thistlethwaite2020.csv   metabolites x samples (+ annotations)
+    miller2015.csv           metabolites x samples (+ annotations, diagnosis row)
+    cohorts_coded.tsv        cohort -> sample id (Thistlethwaite2020)
+
+and writes each, xz-compressed, to metaboenrich/benchmark_data/ (the copies the
+package ships and reads), reporting whether it matches the shipped bytes.
 
 Requires R (Rscript) on this machine; no R packages are needed.
 
     python benchmarks/get_benchmark_data.py
 """
 import hashlib
+import lzma
 import shutil
 import subprocess
 import tarfile
@@ -23,6 +28,8 @@ from pathlib import Path
 CTD_URL = "https://cran.r-project.org/src/contrib/Archive/CTD/CTD_1.3.tar.gz"
 CTD_URL_CURRENT = "https://cran.r-project.org/src/contrib/CTD_1.3.tar.gz"
 OUT = Path("data/benchmark")
+PACKAGE_DATA = Path(__file__).resolve().parents[1] / "metaboenrich" / "benchmark_data"
+FILES = ("thistlethwaite2020.csv", "miller2015.csv", "cohorts_coded.tsv")
 
 EXPORT_R = r"""
 args <- commandArgs(trailingOnly = TRUE)
@@ -69,8 +76,14 @@ def main():
     script = OUT / "export_ctd.R"
     script.write_text(EXPORT_R, encoding="ascii")
     subprocess.run([find_rscript(), str(script), str(OUT / "CTD_pkg" / "CTD"), str(OUT)], check=True)
-    for f in ("thistlethwaite2020.csv", "miller2015.csv", "cohorts_coded.tsv"):
-        print(f"wrote {OUT / f} ({(OUT / f).stat().st_size / 1e6:.1f} MB)")
+    for f in FILES:
+        raw = (OUT / f).read_bytes().replace(b"\r\n", b"\n")   # the shipped copies use LF
+        dest = PACKAGE_DATA / f"{f}.xz"
+        same = dest.exists() and lzma.decompress(dest.read_bytes()) == raw
+        if not same:
+            dest.write_bytes(lzma.compress(raw, preset=9 | lzma.PRESET_EXTREME))
+        print(f"{dest} ({len(raw) / 1e6:.1f} MB uncompressed): "
+              + ("matches the shipped copy" if same else "WRITTEN, differs from the shipped copy"))
 
 
 if __name__ == "__main__":

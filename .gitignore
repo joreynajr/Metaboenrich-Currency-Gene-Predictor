@@ -10,3 +10,6 @@ data/vendor/
 
 # Sphinx build output
 docs/_build/
+
+# Working folder of benchmarks/get_benchmark_data.py (the package ships metaboenrich/benchmark_data/)
+data/benchmark/
