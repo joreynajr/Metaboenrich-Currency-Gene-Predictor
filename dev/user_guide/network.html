@@ -147,6 +147,7 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../developer_guide/data_files.html">Data files</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../developer_guide/data_files.html#data-included-in-the-repository"><code class="docutils literal notranslate"><span class="pre">data/</span></code> (included in the repository)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer_guide/data_files.html#metaboenrich-benchmark-data-benchmark-data-ships-with-the-package"><code class="docutils literal notranslate"><span class="pre">metaboenrich/benchmark_data/</span></code>: benchmark data (ships with the package)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../developer_guide/data_files.html#network-the-locked-role-based-network"><code class="docutils literal notranslate"><span class="pre">network/</span></code>: the locked role-based network</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../developer_guide/data_files.html#metaboenrich-reaction-edits-tsv-model-corrections"><code class="docutils literal notranslate"><span class="pre">metaboenrich/reaction_edits.tsv</span></code>: model corrections</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../developer_guide/data_files.html#currency-lists">Currency lists</a></li>
@@ -214,6 +215,14 @@ Which network a run uses depends on the mode.</p>
 similar) are removed by three carbon-based rules, so that routes follow carbon through real
 pathways. It is built at run time from Human-GEM and the atom mappings in <code class="docutils literal notranslate"><span class="pre">data/</span></code> (RDKit needed).</p>
 <p><code class="docutils literal notranslate"><span class="pre">summary.json</span></code> records the edge count and an edge hash, so a run can be matched to its network.</p>
+<p>To save this network as tables and GraphML:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>metaboenrich.export_network<span class="w"> </span>--network<span class="w"> </span>three-rule<span class="w"> </span>--out<span class="w"> </span>network_three_rule
+</pre></div>
+</div>
+<p>This writes <code class="docutils literal notranslate"><span class="pre">nodes.tsv</span></code>, <code class="docutils literal notranslate"><span class="pre">edges.tsv</span></code>, <code class="docutils literal notranslate"><span class="pre">network.graphml</span></code> and <code class="docutils literal notranslate"><span class="pre">network_info.json</span></code>. A reaction
+split into carbon links has one node per link (<code class="docutils literal notranslate"><span class="pre">R_MAR03827#1</span></code>, <code class="docutils literal notranslate"><span class="pre">#2</span></code>); the <code class="docutils literal notranslate"><span class="pre">human_gem_reaction</span></code>
+column names the reaction behind it. <code class="docutils literal notranslate"><span class="pre">edges_sha256</span></code> in <code class="docutils literal notranslate"><span class="pre">network_info.json</span></code> equals
+<code class="docutils literal notranslate"><span class="pre">network_edges_sha256</span></code> in the <code class="docutils literal notranslate"><span class="pre">summary.json</span></code> of a boost run on the same network.</p>
 </section>
 <section id="the-role-based-network-other-modes">
 <h2>The role-based network (other modes)<a class="headerlink" href="#the-role-based-network-other-modes" title="Link to this heading"></a></h2>
@@ -224,7 +233,8 @@ pathways. It is built at run time from Human-GEM and the atom mappings in <code 
 <li><p>the model corrections in <code class="docutils literal notranslate"><span class="pre">metaboenrich/reaction_edits.tsv</span></code> (see
 <a class="reference internal" href="../developer_guide/data_files.html"><span class="doc">Data files</span></a>).</p></li>
 </ul>
-<p><code class="docutils literal notranslate"><span class="pre">tests/test_network_snapshot.py</span></code> fails if the rebuilt network no longer matches <code class="docutils literal notranslate"><span class="pre">network/</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">tests/test_network_snapshot.py</span></code> fails if the rebuilt network no longer matches <code class="docutils literal notranslate"><span class="pre">network/</span></code>.
+Regenerate it with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">metaboenrich.export_network</span> <span class="pre">--out</span> <span class="pre">network</span></code>.</p>
 </section>
 </section>
 

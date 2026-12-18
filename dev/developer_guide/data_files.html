@@ -147,6 +147,7 @@
 </li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Data files</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#data-included-in-the-repository"><code class="docutils literal notranslate"><span class="pre">data/</span></code> (included in the repository)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#metaboenrich-benchmark-data-benchmark-data-ships-with-the-package"><code class="docutils literal notranslate"><span class="pre">metaboenrich/benchmark_data/</span></code>: benchmark data (ships with the package)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#network-the-locked-role-based-network"><code class="docutils literal notranslate"><span class="pre">network/</span></code>: the locked role-based network</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#metaboenrich-reaction-edits-tsv-model-corrections"><code class="docutils literal notranslate"><span class="pre">metaboenrich/reaction_edits.tsv</span></code>: model corrections</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#currency-lists">Currency lists</a></li>
@@ -234,6 +235,37 @@ RDKit when the 3-rule network is built.</p></td>
 </tr>
 </tbody>
 </table>
+</section>
+<section id="metaboenrich-benchmark-data-benchmark-data-ships-with-the-package">
+<h2><code class="docutils literal notranslate"><span class="pre">metaboenrich/benchmark_data/</span></code>: benchmark data (ships with the package)<a class="headerlink" href="#metaboenrich-benchmark-data-benchmark-data-ships-with-the-package" title="Link to this heading"></a></h2>
+<p>Untargeted plasma metabolomics z-scores with confirmed diagnoses, used by
+<code class="docutils literal notranslate"><span class="pre">metaboenrich.benchmark</span></code> (inborn errors of metabolism). They come from the datasets of the CTD R
+package (v1.3, MIT licence, included as <code class="docutils literal notranslate"><span class="pre">LICENSE_CTD</span></code>) and are xz-compressed without loss.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>File</p></th>
+<th class="head"><p>Contents</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">thistlethwaite2020.csv.xz</span></code></p></td>
+<td><p>Thistlethwaite et al. 2020: metabolites x samples, with annotations</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">miller2015.csv.xz</span></code></p></td>
+<td><p>Miller et al. 2015: metabolites x samples, with annotations and a diagnosis row</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cohorts_coded.tsv.xz</span></code></p></td>
+<td><p>Cohort to sample id for Thistlethwaite 2020</p></td>
+</tr>
+</tbody>
+</table>
+<p>pandas reads them directly, for example <code class="docutils literal notranslate"><span class="pre">pd.read_csv(&quot;miller2015.csv.xz&quot;,</span> <span class="pre">index_col=0)</span></code>.
+<code class="docutils literal notranslate"><span class="pre">tests/test_benchmark_data.py</span></code> checks that they decompress to the exported files. To rebuild them
+from CRAN, run <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">benchmarks/get_benchmark_data.py</span></code> (needs R).</p>
 </section>
 <section id="network-the-locked-role-based-network">
 <h2><code class="docutils literal notranslate"><span class="pre">network/</span></code>: the locked role-based network<a class="headerlink" href="#network-the-locked-role-based-network" title="Link to this heading"></a></h2>
