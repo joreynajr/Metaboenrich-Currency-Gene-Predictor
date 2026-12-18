@@ -4,8 +4,9 @@
 
 The user documentation is a Sphinx site in `docs/source/` (reStructuredText, RTD theme with
 `_static/css/godot_like.css`). It is published to GitHub Pages from the `gh-pages` branch by
-`.github/workflows/docs.yml`. The Markdown files directly in `docs/` (decisions, benchmarks,
-methods, `_out_of_date/`) are internal and are never published.
+`.github/workflows/docs.yml`. Internal notes (decisions, benchmarks, methods PDFs/.tex,
+`_out_of_date/`) live in `research_not_package/docs/` and are never published.
+`research_not_package/` holds research material the package doesn't use; it is kept until release.
 
 When a code change affects users, update the docs in the same change.
 

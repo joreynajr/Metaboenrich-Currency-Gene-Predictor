@@ -2,7 +2,7 @@
 __pycache__/
 *.pyc
 results/
-!/archive/*/results/
+!/research_not_package/archive/*/results/
 
 # Generated outputs and vendored libraries, not committed
 data/omim_simulations/

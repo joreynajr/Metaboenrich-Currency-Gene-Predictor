@@ -2,7 +2,7 @@
 
 Network counts are for the analysis network (stage 5): metabolite nodes /
 reaction nodes / edges. The reasons behind each change are in
-[docs/decisions.md](docs/decisions.md).
+[research_not_package/docs/decisions.md](research_not_package/docs/decisions.md).
 
 ## null-calibration branch (2026-12-04)
 
