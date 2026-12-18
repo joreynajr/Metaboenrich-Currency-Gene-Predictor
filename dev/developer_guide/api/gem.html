@@ -1,0 +1,401 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>metaboenrich.gem: Human-GEM: SBML parser and pinned download &mdash; MetaboCatalyst documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/godot_like.css?v=5d4fd522" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.svg"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=130a53a1"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=fecb921e"></script>
+      <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+      <script src="../../_static/js/version_switcher.js?v=e8226c80"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="author" title="About these documents" href="../../about.html" />
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="metaboenrich.network: Network construction and currency rules" href="network.html" />
+    <link rel="prev" title="metaboenrich.daa: DAA loading and identifier mapping" href="daa.html" />
+   
+  <meta name="docs-version" content="dev">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Open+Sans:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+  <script>
+    /* Apply the saved light/dark choice before the page paints, so there is no flash. */
+    (function () {
+      try {
+        var t = localStorage.getItem("mc-theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html">
+            
+              <img src="../../_static/logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Get Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../get_started/index.html">Get Started</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/installation.html">Installation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../get_started/installation.html#requirements">Requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../get_started/installation.html#install">Install</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../get_started/installation.html#what-is-included">What is included</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../get_started/installation.html#check-the-installation">Check the installation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/quickstart.html">Quick start</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../get_started/quickstart.html#run-the-bundled-example">Run the bundled example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../get_started/quickstart.html#run-your-own-comparison">Run your own comparison</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../user_guide/index.html">User Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../user_guide/index.html#what-do-you-want-to-accomplish">What do you want to accomplish?</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/input_daa_table.html">Input: the DAA table</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/running.html">Running an analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/how_it_works.html">How MetaboCatalyst ranks genes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/modes.html">Other modes: current flow and the plain walk</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/outputs.html">Outputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/cytoscape.html">Viewing results in Cytoscape</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/network.html">The network</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/limitations.html">Known limitations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/versioning_and_upgrading.html">Versioning and upgrading</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Contributor Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contributor_guide/index.html">Contributor Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../contributor_guide/dev_setup.html">Development setup</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../contributor_guide/dev_setup.html#repository-layout">Repository layout</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../contributor_guide/testing.html">Testing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../contributor_guide/testing.html#the-network-snapshot">The network snapshot</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../contributor_guide/writing_docs.html">Writing documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../contributor_guide/writing_docs.html#build-it-locally">Build it locally</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../contributor_guide/writing_docs.html#where-things-are">Where things are</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../contributor_guide/writing_docs.html#conventions">Conventions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../contributor_guide/writing_docs.html#how-publishing-works">How publishing works</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../contributor_guide/release_process.html">Release process</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Developer Guide</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Developer Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../cli.html">Command-line reference</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../cli.html#metaboenrich.__main__-build_parser-named-arguments">Named Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../python_usage.html">Running from Python</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Python API</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="daa.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.daa</span></code>: DAA loading and identifier mapping</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#"><code class="docutils literal notranslate"><span class="pre">metaboenrich.gem</span></code>: Human-GEM: SBML parser and pinned download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="network.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.network</span></code>: Network construction and currency rules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="blend.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.blend</span></code>: Enzyme Function Score, steering and combination (–mode boost)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="walk.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.walk</span></code>: Absorbing random walk</a></li>
+<li class="toctree-l3"><a class="reference internal" href="flow.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.flow</span></code>: Kirchhoff–Ohm current flow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scoring.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.scoring</span></code>: Result tables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cytoscape.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.cytoscape</span></code>: GraphML export for Cytoscape</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../data_files.html">Data files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../data_files.html#data-included-in-the-repository"><code class="docutils literal notranslate"><span class="pre">data/</span></code> (included in the repository)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../data_files.html#network-the-locked-role-based-network"><code class="docutils literal notranslate"><span class="pre">network/</span></code>: the locked role-based network</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../data_files.html#metaboenrich-reaction-edits-tsv-model-corrections"><code class="docutils literal notranslate"><span class="pre">metaboenrich/reaction_edits.tsv</span></code>: model corrections</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../data_files.html#currency-lists">Currency lists</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Project</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../roadmap.html">Roadmap</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../roadmap.html#next">Next</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../roadmap.html#later">Later</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../roadmap.html#completed">Completed</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../releases.html">Releases</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../releases.html#in-development">0.2.0 (in development)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../releases.html#id1">0.1.1 (2026-09-28)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../releases.html#id2">0.1.0 (2026-09-28)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../about.html">About Us</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../about.html#team">Team</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../about.html#how-to-cite">How to cite</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../about.html#license">License</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../about.html#contact">Contact</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">MetaboCatalyst</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Developer Guide</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Python API</a></li>
+      <li class="breadcrumb-item active"><code class="docutils literal notranslate"><span class="pre">metaboenrich.gem</span></code>: Human-GEM: SBML parser and pinned download</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/joreynajr/Metaboenrich-Currency-Gene-Predictor/blob/main/docs/source/developer_guide/api/gem.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-metaboenrich.gem">
+<span id="metaboenrich-gem-human-gem-sbml-parser-and-pinned-download"></span><h1><code class="docutils literal notranslate"><span class="pre">metaboenrich.gem</span></code>: Human-GEM: SBML parser and pinned download<a class="headerlink" href="#module-metaboenrich.gem" title="Link to this heading"></a></h1>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Parse</span> <span class="n">a</span> <span class="n">genome</span><span class="o">-</span><span class="n">scale</span> <span class="n">metabolic</span> <span class="n">model</span> <span class="p">(</span><span class="n">SBML</span> <span class="n">L3</span> <span class="o">+</span> <span class="n">FBC</span> <span class="n">v2</span><span class="p">,</span> <span class="n">e</span><span class="o">.</span><span class="n">g</span><span class="o">.</span> <span class="n">Human</span><span class="o">-</span><span class="n">GEM</span><span class="o">.</span><span class="n">xml</span><span class="p">)</span><span class="o">.</span>
+
+<span class="n">Only</span> <span class="n">the</span> <span class="n">pieces</span> <span class="n">the</span> <span class="n">current</span><span class="o">-</span><span class="n">flow</span> <span class="n">algorithm</span> <span class="n">needs</span> <span class="n">are</span> <span class="n">kept</span><span class="p">:</span> <span class="n">metabolites</span> <span class="p">(</span><span class="k">with</span>
+<span class="n">cross</span><span class="o">-</span><span class="n">references</span> <span class="k">for</span> <span class="n">mapping</span> <span class="n">DAA</span> <span class="n">tables</span><span class="p">),</span> <span class="n">reactions</span> <span class="p">(</span><span class="n">participants</span><span class="p">,</span>
+<span class="n">reversibility</span><span class="p">)</span> <span class="ow">and</span> <span class="n">gene</span><span class="o">-</span><span class="n">reaction</span> <span class="n">associations</span><span class="o">.</span>
+</pre></div>
+</div>
+<dl class="py function">
+<dt class="sig sig-object py" id="metaboenrich.gem.load_subsystems">
+<span class="sig-prename descclassname"><span class="pre">metaboenrich.gem.</span></span><span class="sig-name descname"><span class="pre">load_subsystems</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/metaboenrich/gem.html#load_subsystems"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#metaboenrich.gem.load_subsystems" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>{SBML reaction id (R_MAR...): [subsystem, ...]} from Human-GEM.yml.
+Downloads the pinned release to `path` if it is missing.
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="metaboenrich.gem.Species">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">metaboenrich.gem.</span></span><span class="sig-name descname"><span class="pre">Species</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">id:</span> <span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">met_id:</span> <span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name:</span> <span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">compartment:</span> <span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">xrefs:</span> <span class="pre">dict</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">formula:</span> <span class="pre">str</span> <span class="pre">=</span> <span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/metaboenrich/gem.html#Species"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#metaboenrich.gem.Species" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.gem.Species.id">
+<span class="sig-name descname"><span class="pre">id</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#metaboenrich.gem.Species.id" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.gem.Species.met_id">
+<span class="sig-name descname"><span class="pre">met_id</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#metaboenrich.gem.Species.met_id" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.gem.Species.name">
+<span class="sig-name descname"><span class="pre">name</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#metaboenrich.gem.Species.name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.gem.Species.compartment">
+<span class="sig-name descname"><span class="pre">compartment</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#metaboenrich.gem.Species.compartment" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.gem.Species.xrefs">
+<span class="sig-name descname"><span class="pre">xrefs</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span></em><a class="headerlink" href="#metaboenrich.gem.Species.xrefs" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.gem.Species.formula">
+<span class="sig-name descname"><span class="pre">formula</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">''</span></em><a class="headerlink" href="#metaboenrich.gem.Species.formula" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="metaboenrich.gem.Reaction">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">metaboenrich.gem.</span></span><span class="sig-name descname"><span class="pre">Reaction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">substrates</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">products</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">forward</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">backward</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">genes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_objective</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/metaboenrich/gem.html#Reaction"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#metaboenrich.gem.Reaction" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.gem.Reaction.id">
+<span class="sig-name descname"><span class="pre">id</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#metaboenrich.gem.Reaction.id" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.gem.Reaction.name">
+<span class="sig-name descname"><span class="pre">name</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#metaboenrich.gem.Reaction.name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.gem.Reaction.substrates">
+<span class="sig-name descname"><span class="pre">substrates</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span></em><a class="headerlink" href="#metaboenrich.gem.Reaction.substrates" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.gem.Reaction.products">
+<span class="sig-name descname"><span class="pre">products</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span></em><a class="headerlink" href="#metaboenrich.gem.Reaction.products" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.gem.Reaction.forward">
+<span class="sig-name descname"><span class="pre">forward</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></em><a class="headerlink" href="#metaboenrich.gem.Reaction.forward" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.gem.Reaction.backward">
+<span class="sig-name descname"><span class="pre">backward</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></em><a class="headerlink" href="#metaboenrich.gem.Reaction.backward" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.gem.Reaction.genes">
+<span class="sig-name descname"><span class="pre">genes</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span></em><a class="headerlink" href="#metaboenrich.gem.Reaction.genes" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.gem.Reaction.is_objective">
+<span class="sig-name descname"><span class="pre">is_objective</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></em><a class="headerlink" href="#metaboenrich.gem.Reaction.is_objective" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="metaboenrich.gem.Model">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">metaboenrich.gem.</span></span><span class="sig-name descname"><span class="pre">Model</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">version</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">species</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reactions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">genes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/metaboenrich/gem.html#Model"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#metaboenrich.gem.Model" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.gem.Model.id">
+<span class="sig-name descname"><span class="pre">id</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#metaboenrich.gem.Model.id" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.gem.Model.version">
+<span class="sig-name descname"><span class="pre">version</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#metaboenrich.gem.Model.version" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.gem.Model.species">
+<span class="sig-name descname"><span class="pre">species</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span></em><a class="headerlink" href="#metaboenrich.gem.Model.species" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.gem.Model.reactions">
+<span class="sig-name descname"><span class="pre">reactions</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span></em><a class="headerlink" href="#metaboenrich.gem.Model.reactions" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.gem.Model.genes">
+<span class="sig-name descname"><span class="pre">genes</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span></em><a class="headerlink" href="#metaboenrich.gem.Model.genes" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="metaboenrich.gem.download_human_gem">
+<span class="sig-prename descclassname"><span class="pre">metaboenrich.gem.</span></span><span class="sig-name descname"><span class="pre">download_human_gem</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/metaboenrich/gem.html#download_human_gem"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#metaboenrich.gem.download_human_gem" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>Fetch the pinned Human-GEM SBML release to `path` and verify its hash.
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="metaboenrich.gem.load_sbml">
+<span class="sig-prename descclassname"><span class="pre">metaboenrich.gem.</span></span><span class="sig-name descname"><span class="pre">load_sbml</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/metaboenrich/gem.html#load_sbml"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#metaboenrich.gem.load_sbml" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="daa.html" class="btn btn-neutral float-left" title="metaboenrich.daa: DAA loading and identifier mapping" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="network.html" class="btn btn-neutral float-right" title="metaboenrich.network: Network construction and currency rules" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, The MetaboCatalyst team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+<div class="rst-versions mc-versions" data-toggle="rst-versions" role="note" aria-label="Versions" hidden>
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    <span class="mc-versions-label">MetaboCatalyst</span>
+    <span class="mc-versions-current">v: dev</span>
+    <span class="fa fa-caret-down"></span>
+  </span>
+  <div class="rst-other-versions">
+    <dl class="mc-versions-list">
+      <dt>Versions</dt>
+    </dl>
+    <dl>
+      <dt>On GitHub</dt>
+      <dd><a href="https://github.com/joreynajr/Metaboenrich-Currency-Gene-Predictor">Repository</a></dd>
+      <dd><a href="https://github.com/joreynajr/Metaboenrich-Currency-Gene-Predictor/issues">Issues</a></dd>
+    </dl>
+  </div>
+</div><script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

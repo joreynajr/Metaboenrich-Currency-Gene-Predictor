@@ -1,0 +1,470 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>metaboenrich.gem &mdash; MetaboCatalyst documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/godot_like.css?v=5d4fd522" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.svg"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=130a53a1"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=fecb921e"></script>
+      <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+      <script src="../../_static/js/version_switcher.js?v=e8226c80"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="author" title="About these documents" href="../../about.html" />
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+   
+  <meta name="docs-version" content="dev">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Open+Sans:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+  <script>
+    /* Apply the saved light/dark choice before the page paints, so there is no flash. */
+    (function () {
+      try {
+        var t = localStorage.getItem("mc-theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html">
+            
+              <img src="../../_static/logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Get Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../get_started/index.html">Get Started</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/installation.html">Installation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../get_started/installation.html#requirements">Requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../get_started/installation.html#install">Install</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../get_started/installation.html#what-is-included">What is included</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../get_started/installation.html#check-the-installation">Check the installation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/quickstart.html">Quick start</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../get_started/quickstart.html#run-the-bundled-example">Run the bundled example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../get_started/quickstart.html#run-your-own-comparison">Run your own comparison</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../user_guide/index.html">User Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../user_guide/index.html#what-do-you-want-to-accomplish">What do you want to accomplish?</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/input_daa_table.html">Input: the DAA table</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/running.html">Running an analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/how_it_works.html">How MetaboCatalyst ranks genes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/modes.html">Other modes: current flow and the plain walk</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/outputs.html">Outputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/cytoscape.html">Viewing results in Cytoscape</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/network.html">The network</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/limitations.html">Known limitations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/versioning_and_upgrading.html">Versioning and upgrading</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Contributor Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contributor_guide/index.html">Contributor Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../contributor_guide/dev_setup.html">Development setup</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../contributor_guide/dev_setup.html#repository-layout">Repository layout</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../contributor_guide/testing.html">Testing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../contributor_guide/testing.html#the-network-snapshot">The network snapshot</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../contributor_guide/writing_docs.html">Writing documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../contributor_guide/writing_docs.html#build-it-locally">Build it locally</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../contributor_guide/writing_docs.html#where-things-are">Where things are</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../contributor_guide/writing_docs.html#conventions">Conventions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../contributor_guide/writing_docs.html#how-publishing-works">How publishing works</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../contributor_guide/release_process.html">Release process</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Developer Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../developer_guide/index.html">Developer Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../developer_guide/cli.html">Command-line reference</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/cli.html#metaboenrich.__main__-build_parser-named-arguments">Named Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer_guide/python_usage.html">Running from Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer_guide/api/index.html">Python API</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/api/daa.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.daa</span></code>: DAA loading and identifier mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/api/gem.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.gem</span></code>: Human-GEM: SBML parser and pinned download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/api/network.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.network</span></code>: Network construction and currency rules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/api/blend.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.blend</span></code>: Enzyme Function Score, steering and combination (–mode boost)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/api/walk.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.walk</span></code>: Absorbing random walk</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/api/flow.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.flow</span></code>: Kirchhoff–Ohm current flow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/api/scoring.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.scoring</span></code>: Result tables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/api/cytoscape.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.cytoscape</span></code>: GraphML export for Cytoscape</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer_guide/data_files.html">Data files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/data_files.html#data-included-in-the-repository"><code class="docutils literal notranslate"><span class="pre">data/</span></code> (included in the repository)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/data_files.html#network-the-locked-role-based-network"><code class="docutils literal notranslate"><span class="pre">network/</span></code>: the locked role-based network</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/data_files.html#metaboenrich-reaction-edits-tsv-model-corrections"><code class="docutils literal notranslate"><span class="pre">metaboenrich/reaction_edits.tsv</span></code>: model corrections</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/data_files.html#currency-lists">Currency lists</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Project</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../roadmap.html">Roadmap</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../roadmap.html#next">Next</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../roadmap.html#later">Later</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../roadmap.html#completed">Completed</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../releases.html">Releases</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../releases.html#in-development">0.2.0 (in development)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../releases.html#id1">0.1.1 (2026-09-28)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../releases.html#id2">0.1.0 (2026-09-28)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../about.html">About Us</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../about.html#team">Team</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../about.html#how-to-cite">How to cite</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../about.html#license">License</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../about.html#contact">Contact</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">MetaboCatalyst</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">metaboenrich.gem</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for metaboenrich.gem</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Parse a genome-scale metabolic model (SBML L3 + FBC v2, e.g. Human-GEM.xml).</span>
+
+<span class="sd">Only the pieces the current-flow algorithm needs are kept: metabolites (with</span>
+<span class="sd">cross-references for mapping DAA tables), reactions (participants,</span>
+<span class="sd">reversibility) and gene-reaction associations.</span>
+<span class="sd">"""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">hashlib</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">urllib.request</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">xml.etree.ElementTree</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ET</span>
+
+<span class="n">HUMAN_GEM_VERSION</span> <span class="o">=</span> <span class="s2">"v2.0.1"</span>
+<span class="n">HUMAN_GEM_URL</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"https://raw.githubusercontent.com/SysBioChalmers/Human-GEM/</span><span class="si">{</span><span class="n">HUMAN_GEM_VERSION</span><span class="si">}</span><span class="s2">/model/Human-GEM.xml"</span>
+<span class="n">HUMAN_GEM_SHA256</span> <span class="o">=</span> <span class="s2">"6ce49b620391f0ad76be24fdbdfc884fa376ff534dd3813c95abbe9d8c66fa5e"</span>
+<span class="c1"># The SBML release carries no subsystem (pathway) assignments; the YAML of the</span>
+<span class="c1"># same release does.</span>
+<span class="n">HUMAN_GEM_YML_URL</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"https://raw.githubusercontent.com/SysBioChalmers/Human-GEM/</span><span class="si">{</span><span class="n">HUMAN_GEM_VERSION</span><span class="si">}</span><span class="s2">/model/Human-GEM.yml"</span>
+<span class="n">HUMAN_GEM_YML_SHA256</span> <span class="o">=</span> <span class="s2">"3b944902a44f5f0e9dfcf23f8b9b4a54891bfb85ae711f8540e72ffbfcfa1f9a"</span>
+
+
+<div class="viewcode-block" id="load_subsystems">
+<a class="viewcode-back" href="../../developer_guide/api/gem.html#metaboenrich.gem.load_subsystems">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">load_subsystems</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""{SBML reaction id (R_MAR...): [subsystem, ...]} from Human-GEM.yml.</span>
+<span class="sd">    Downloads the pinned release to `path` if it is missing."""</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+        <span class="n">path</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Downloading Human-GEM </span><span class="si">{</span><span class="n">HUMAN_GEM_VERSION</span><span class="si">}</span><span class="s2"> YAML (subsystems) to </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2"> ..."</span><span class="p">)</span>
+        <span class="n">tmp</span> <span class="o">=</span> <span class="n">path</span><span class="o">.</span><span class="n">with_suffix</span><span class="p">(</span><span class="s2">".part"</span><span class="p">)</span>
+        <span class="n">urllib</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">urlretrieve</span><span class="p">(</span><span class="n">HUMAN_GEM_YML_URL</span><span class="p">,</span> <span class="n">tmp</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">(</span><span class="n">tmp</span><span class="o">.</span><span class="n">read_bytes</span><span class="p">())</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()</span> <span class="o">!=</span> <span class="n">HUMAN_GEM_YML_SHA256</span><span class="p">:</span>
+            <span class="n">tmp</span><span class="o">.</span><span class="n">unlink</span><span class="p">()</span>
+            <span class="k">raise</span> <span class="ne">SystemExit</span><span class="p">(</span><span class="s2">"Downloaded Human-GEM.yml has an unexpected SHA-256"</span><span class="p">)</span>
+        <span class="n">tmp</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+    <span class="n">subsystems</span><span class="p">,</span> <span class="n">rid</span><span class="p">,</span> <span class="n">in_sub</span> <span class="o">=</span> <span class="p">{},</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">False</span>
+    <span class="n">in_reactions</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">path</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span><span class="o">.</span><span class="n">splitlines</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"- reactions:"</span><span class="p">):</span>
+            <span class="n">in_reactions</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="k">continue</span>
+        <span class="k">if</span> <span class="n">in_reactions</span> <span class="ow">and</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"- "</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"- reactions"</span><span class="p">):</span>
+            <span class="k">break</span>                                     <span class="c1"># next top-level section (genes, compartments)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">in_reactions</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">s</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">s</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"- id: "</span><span class="p">):</span>
+            <span class="n">rid</span><span class="p">,</span> <span class="n">in_sub</span> <span class="o">=</span> <span class="s2">"R_"</span> <span class="o">+</span> <span class="n">s</span><span class="p">[</span><span class="mi">6</span><span class="p">:]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s1">'"'</span><span class="p">),</span> <span class="kc">False</span>
+        <span class="k">elif</span> <span class="n">s</span> <span class="o">==</span> <span class="s2">"- subsystem:"</span><span class="p">:</span>
+            <span class="n">in_sub</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">elif</span> <span class="n">s</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"- subsystem: "</span><span class="p">):</span>          <span class="c1"># single value on one line</span>
+            <span class="n">subsystems</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">rid</span><span class="p">,</span> <span class="p">[])</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="mi">13</span><span class="p">:]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s1">'"'</span><span class="p">))</span>
+            <span class="n">in_sub</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="k">elif</span> <span class="n">in_sub</span> <span class="ow">and</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"      - "</span><span class="p">):</span>
+            <span class="n">subsystems</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">rid</span><span class="p">,</span> <span class="p">[])</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="mi">2</span><span class="p">:]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s1">'"'</span><span class="p">))</span>
+        <span class="k">elif</span> <span class="n">in_sub</span><span class="p">:</span>
+            <span class="n">in_sub</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="k">return</span> <span class="n">subsystems</span></div>
+
+
+<span class="n">NS</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"sbml"</span><span class="p">:</span> <span class="s2">"http://www.sbml.org/sbml/level3/version1/core"</span><span class="p">,</span>
+    <span class="s2">"fbc"</span><span class="p">:</span> <span class="s2">"http://www.sbml.org/sbml/level3/version1/fbc/version2"</span><span class="p">,</span>
+    <span class="s2">"rdf"</span><span class="p">:</span> <span class="s2">"http://www.w3.org/1999/02/22-rdf-syntax-ns#"</span><span class="p">,</span>
+    <span class="s2">"bqbiol"</span><span class="p">:</span> <span class="s2">"http://biomodels.net/biology-qualifiers/"</span><span class="p">,</span>
+<span class="p">}</span>
+<span class="n">FBC</span> <span class="o">=</span> <span class="s2">"{</span><span class="si">%s</span><span class="s2">}"</span> <span class="o">%</span> <span class="n">NS</span><span class="p">[</span><span class="s2">"fbc"</span><span class="p">]</span>
+<span class="n">RDF</span> <span class="o">=</span> <span class="s2">"{</span><span class="si">%s</span><span class="s2">}"</span> <span class="o">%</span> <span class="n">NS</span><span class="p">[</span><span class="s2">"rdf"</span><span class="p">]</span>
+
+<span class="c1"># identifiers.org namespaces worth keeping for mapping user metabolite IDs.</span>
+<span class="n">XREF_PREFIXES</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"hmdb"</span><span class="p">:</span> <span class="s2">"hmdb"</span><span class="p">,</span>
+    <span class="s2">"kegg.compound"</span><span class="p">:</span> <span class="s2">"kegg"</span><span class="p">,</span>
+    <span class="s2">"chebi"</span><span class="p">:</span> <span class="s2">"chebi"</span><span class="p">,</span>
+    <span class="s2">"bigg.metabolite"</span><span class="p">:</span> <span class="s2">"bigg"</span><span class="p">,</span>
+    <span class="s2">"metanetx.chemical"</span><span class="p">:</span> <span class="s2">"metanetx"</span><span class="p">,</span>
+<span class="p">}</span>
+
+
+<div class="viewcode-block" id="Species">
+<a class="viewcode-back" href="../../developer_guide/api/gem.html#metaboenrich.gem.Species">[docs]</a>
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Species</span><span class="p">:</span>
+    <span class="nb">id</span><span class="p">:</span> <span class="nb">str</span>            <span class="c1"># SBML species id, e.g. M_MAM01570c</span>
+    <span class="n">met_id</span><span class="p">:</span> <span class="nb">str</span>        <span class="c1"># compartment-free id, e.g. MAM01570</span>
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">compartment</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">xrefs</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">dict</span><span class="p">)</span>   <span class="c1"># {"hmdb": [...], "kegg": [...], ...}</span>
+    <span class="n">formula</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span></div>
+
+
+
+<div class="viewcode-block" id="Reaction">
+<a class="viewcode-back" href="../../developer_guide/api/gem.html#metaboenrich.gem.Reaction">[docs]</a>
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Reaction</span><span class="p">:</span>
+    <span class="nb">id</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">substrates</span><span class="p">:</span> <span class="nb">dict</span>   <span class="c1"># species id -&gt; stoichiometry</span>
+    <span class="n">products</span><span class="p">:</span> <span class="nb">dict</span>
+    <span class="n">forward</span><span class="p">:</span> <span class="nb">bool</span>      <span class="c1"># flux may be &gt; 0</span>
+    <span class="n">backward</span><span class="p">:</span> <span class="nb">bool</span>     <span class="c1"># flux may be &lt; 0</span>
+    <span class="n">genes</span><span class="p">:</span> <span class="nb">list</span>        <span class="c1"># Ensembl ids (without the G_ prefix)</span>
+    <span class="n">is_objective</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span></div>
+
+
+
+<div class="viewcode-block" id="Model">
+<a class="viewcode-back" href="../../developer_guide/api/gem.html#metaboenrich.gem.Model">[docs]</a>
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Model</span><span class="p">:</span>
+    <span class="nb">id</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">version</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">species</span><span class="p">:</span> <span class="nb">dict</span>      <span class="c1"># species id -&gt; Species</span>
+    <span class="n">reactions</span><span class="p">:</span> <span class="nb">dict</span>    <span class="c1"># reaction id -&gt; Reaction</span>
+    <span class="n">genes</span><span class="p">:</span> <span class="nb">dict</span>        <span class="c1"># Ensembl id -&gt; gene symbol</span></div>
+
+
+
+<div class="viewcode-block" id="download_human_gem">
+<a class="viewcode-back" href="../../developer_guide/api/gem.html#metaboenrich.gem.download_human_gem">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">download_human_gem</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Fetch the pinned Human-GEM SBML release to `path` and verify its hash."""</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+    <span class="n">path</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Downloading Human-GEM </span><span class="si">{</span><span class="n">HUMAN_GEM_VERSION</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2"> ..."</span><span class="p">)</span>
+    <span class="n">tmp</span> <span class="o">=</span> <span class="n">path</span><span class="o">.</span><span class="n">with_suffix</span><span class="p">(</span><span class="s2">".part"</span><span class="p">)</span>
+    <span class="n">urllib</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">urlretrieve</span><span class="p">(</span><span class="n">HUMAN_GEM_URL</span><span class="p">,</span> <span class="n">tmp</span><span class="p">)</span>
+    <span class="n">digest</span> <span class="o">=</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">(</span><span class="n">tmp</span><span class="o">.</span><span class="n">read_bytes</span><span class="p">())</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">digest</span> <span class="o">!=</span> <span class="n">HUMAN_GEM_SHA256</span><span class="p">:</span>
+        <span class="n">tmp</span><span class="o">.</span><span class="n">unlink</span><span class="p">()</span>
+        <span class="k">raise</span> <span class="ne">SystemExit</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Downloaded Human-GEM has unexpected SHA-256 </span><span class="si">{</span><span class="n">digest</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">tmp</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">path</span><span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_strip</span><span class="p">(</span><span class="n">prefix</span><span class="p">,</span> <span class="n">s</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">s</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">prefix</span><span class="p">):]</span> <span class="k">if</span> <span class="n">s</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">prefix</span><span class="p">)</span> <span class="k">else</span> <span class="n">s</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_met_id</span><span class="p">(</span><span class="n">species_id</span><span class="p">,</span> <span class="n">compartment</span><span class="p">):</span>
+    <span class="n">base</span> <span class="o">=</span> <span class="n">_strip</span><span class="p">(</span><span class="s2">"M_"</span><span class="p">,</span> <span class="n">species_id</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">compartment</span> <span class="ow">and</span> <span class="n">base</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="n">compartment</span><span class="p">):</span>
+        <span class="n">base</span> <span class="o">=</span> <span class="n">base</span><span class="p">[:</span> <span class="o">-</span><span class="nb">len</span><span class="p">(</span><span class="n">compartment</span><span class="p">)]</span>
+    <span class="k">return</span> <span class="n">base</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_xrefs</span><span class="p">(</span><span class="n">species_el</span><span class="p">):</span>
+    <span class="n">refs</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">li</span> <span class="ow">in</span> <span class="n">species_el</span><span class="o">.</span><span class="n">iterfind</span><span class="p">(</span><span class="s2">".//bqbiol:is/rdf:Bag/rdf:li"</span><span class="p">,</span> <span class="n">NS</span><span class="p">):</span>
+        <span class="n">uri</span> <span class="o">=</span> <span class="n">li</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">RDF</span> <span class="o">+</span> <span class="s2">"resource"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
+        <span class="k">if</span> <span class="s2">"identifiers.org/"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">uri</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">ns</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">value</span> <span class="o">=</span> <span class="n">uri</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"identifiers.org/"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">"/"</span><span class="p">)</span>
+        <span class="n">key</span> <span class="o">=</span> <span class="n">XREF_PREFIXES</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">ns</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">key</span><span class="p">:</span>
+            <span class="n">refs</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="p">[])</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">refs</span>
+
+
+<div class="viewcode-block" id="load_sbml">
+<a class="viewcode-back" href="../../developer_guide/api/gem.html#metaboenrich.gem.load_sbml">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">load_sbml</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+    <span class="n">root</span> <span class="o">=</span> <span class="n">ET</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">getroot</span><span class="p">()</span>
+    <span class="n">model_el</span> <span class="o">=</span> <span class="n">root</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"sbml:model"</span><span class="p">,</span> <span class="n">NS</span><span class="p">)</span>
+
+    <span class="n">version</span> <span class="o">=</span> <span class="s2">""</span>
+    <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">model_el</span><span class="o">.</span><span class="n">iterfind</span><span class="p">(</span><span class="s2">"sbml:notes//{http://www.w3.org/1999/xhtml}p"</span><span class="p">,</span> <span class="n">NS</span><span class="p">):</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">text</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"version:"</span><span class="p">):</span>
+            <span class="n">version</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">":"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+
+    <span class="n">params</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="n">p</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"id"</span><span class="p">):</span> <span class="nb">float</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"value"</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">model_el</span><span class="o">.</span><span class="n">iterfind</span><span class="p">(</span><span class="s2">"sbml:listOfParameters/sbml:parameter"</span><span class="p">,</span> <span class="n">NS</span><span class="p">)</span>
+    <span class="p">}</span>
+
+    <span class="n">species</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">el</span> <span class="ow">in</span> <span class="n">model_el</span><span class="o">.</span><span class="n">iterfind</span><span class="p">(</span><span class="s2">"sbml:listOfSpecies/sbml:species"</span><span class="p">,</span> <span class="n">NS</span><span class="p">):</span>
+        <span class="n">sid</span><span class="p">,</span> <span class="n">comp</span> <span class="o">=</span> <span class="n">el</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"id"</span><span class="p">),</span> <span class="n">el</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"compartment"</span><span class="p">)</span>
+        <span class="n">species</span><span class="p">[</span><span class="n">sid</span><span class="p">]</span> <span class="o">=</span> <span class="n">Species</span><span class="p">(</span><span class="n">sid</span><span class="p">,</span> <span class="n">_met_id</span><span class="p">(</span><span class="n">sid</span><span class="p">,</span> <span class="n">comp</span><span class="p">),</span> <span class="n">el</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"name"</span><span class="p">,</span> <span class="s2">""</span><span class="p">),</span> <span class="n">comp</span><span class="p">,</span> <span class="n">_xrefs</span><span class="p">(</span><span class="n">el</span><span class="p">),</span>
+                               <span class="n">el</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">FBC</span> <span class="o">+</span> <span class="s2">"chemicalFormula"</span><span class="p">,</span> <span class="s2">""</span><span class="p">))</span>
+
+    <span class="n">genes</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">el</span> <span class="ow">in</span> <span class="n">model_el</span><span class="o">.</span><span class="n">iterfind</span><span class="p">(</span><span class="s2">"fbc:listOfGeneProducts/fbc:geneProduct"</span><span class="p">,</span> <span class="n">NS</span><span class="p">):</span>
+        <span class="n">genes</span><span class="p">[</span><span class="n">_strip</span><span class="p">(</span><span class="s2">"G_"</span><span class="p">,</span> <span class="n">el</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">FBC</span> <span class="o">+</span> <span class="s2">"id"</span><span class="p">))]</span> <span class="o">=</span> <span class="n">el</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">FBC</span> <span class="o">+</span> <span class="s2">"name"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
+
+    <span class="n">objectives</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="n">el</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">FBC</span> <span class="o">+</span> <span class="s2">"reaction"</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">el</span> <span class="ow">in</span> <span class="n">model_el</span><span class="o">.</span><span class="n">iterfind</span><span class="p">(</span><span class="s2">".//fbc:fluxObjective"</span><span class="p">,</span> <span class="n">NS</span><span class="p">)</span>
+    <span class="p">}</span>
+
+    <span class="n">reactions</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">el</span> <span class="ow">in</span> <span class="n">model_el</span><span class="o">.</span><span class="n">iterfind</span><span class="p">(</span><span class="s2">"sbml:listOfReactions/sbml:reaction"</span><span class="p">,</span> <span class="n">NS</span><span class="p">):</span>
+        <span class="n">rid</span> <span class="o">=</span> <span class="n">el</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"id"</span><span class="p">)</span>
+        <span class="n">lb</span> <span class="o">=</span> <span class="n">params</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">el</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">FBC</span> <span class="o">+</span> <span class="s2">"lowerFluxBound"</span><span class="p">),</span> <span class="o">-</span><span class="mf">1000.0</span><span class="p">)</span>
+        <span class="n">ub</span> <span class="o">=</span> <span class="n">params</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">el</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">FBC</span> <span class="o">+</span> <span class="s2">"upperFluxBound"</span><span class="p">),</span> <span class="mf">1000.0</span><span class="p">)</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">refs</span><span class="p">(</span><span class="n">tag</span><span class="p">):</span>
+            <span class="k">return</span> <span class="p">{</span>
+                <span class="n">sr</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"species"</span><span class="p">):</span> <span class="nb">float</span><span class="p">(</span><span class="n">sr</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"stoichiometry"</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+                <span class="k">for</span> <span class="n">sr</span> <span class="ow">in</span> <span class="n">el</span><span class="o">.</span><span class="n">iterfind</span><span class="p">(</span><span class="sa">f</span><span class="s2">"sbml:</span><span class="si">{</span><span class="n">tag</span><span class="si">}</span><span class="s2">/sbml:speciesReference"</span><span class="p">,</span> <span class="n">NS</span><span class="p">)</span>
+            <span class="p">}</span>
+
+        <span class="n">gene_ids</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">({</span>
+            <span class="n">_strip</span><span class="p">(</span><span class="s2">"G_"</span><span class="p">,</span> <span class="n">g</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">FBC</span> <span class="o">+</span> <span class="s2">"geneProduct"</span><span class="p">))</span>
+            <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">el</span><span class="o">.</span><span class="n">iterfind</span><span class="p">(</span><span class="s2">".//fbc:geneProductRef"</span><span class="p">,</span> <span class="n">NS</span><span class="p">)</span>
+        <span class="p">})</span>
+        <span class="n">reactions</span><span class="p">[</span><span class="n">rid</span><span class="p">]</span> <span class="o">=</span> <span class="n">Reaction</span><span class="p">(</span>
+            <span class="nb">id</span><span class="o">=</span><span class="n">rid</span><span class="p">,</span>
+            <span class="n">name</span><span class="o">=</span><span class="n">el</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"name"</span><span class="p">,</span> <span class="s2">""</span><span class="p">),</span>
+            <span class="n">substrates</span><span class="o">=</span><span class="n">refs</span><span class="p">(</span><span class="s2">"listOfReactants"</span><span class="p">),</span>
+            <span class="n">products</span><span class="o">=</span><span class="n">refs</span><span class="p">(</span><span class="s2">"listOfProducts"</span><span class="p">),</span>
+            <span class="n">forward</span><span class="o">=</span><span class="n">ub</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span>
+            <span class="n">backward</span><span class="o">=</span><span class="n">lb</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">,</span>
+            <span class="n">genes</span><span class="o">=</span><span class="n">gene_ids</span><span class="p">,</span>
+            <span class="n">is_objective</span><span class="o">=</span><span class="n">rid</span> <span class="ow">in</span> <span class="n">objectives</span><span class="p">,</span>
+        <span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">Model</span><span class="p">(</span><span class="n">model_el</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"id"</span><span class="p">),</span> <span class="n">version</span><span class="p">,</span> <span class="n">species</span><span class="p">,</span> <span class="n">reactions</span><span class="p">,</span> <span class="n">genes</span><span class="p">)</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, The MetaboCatalyst team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+<div class="rst-versions mc-versions" data-toggle="rst-versions" role="note" aria-label="Versions" hidden>
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    <span class="mc-versions-label">MetaboCatalyst</span>
+    <span class="mc-versions-current">v: dev</span>
+    <span class="fa fa-caret-down"></span>
+  </span>
+  <div class="rst-other-versions">
+    <dl class="mc-versions-list">
+      <dt>Versions</dt>
+    </dl>
+    <dl>
+      <dt>On GitHub</dt>
+      <dd><a href="https://github.com/joreynajr/Metaboenrich-Currency-Gene-Predictor">Repository</a></dd>
+      <dd><a href="https://github.com/joreynajr/Metaboenrich-Currency-Gene-Predictor/issues">Issues</a></dd>
+    </dl>
+  </div>
+</div><script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

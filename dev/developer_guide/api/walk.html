@@ -1,0 +1,510 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>metaboenrich.walk: Absorbing random walk &mdash; MetaboCatalyst documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/godot_like.css?v=5d4fd522" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.svg"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=130a53a1"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=fecb921e"></script>
+      <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+      <script src="../../_static/js/version_switcher.js?v=e8226c80"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="author" title="About these documents" href="../../about.html" />
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="metaboenrich.flow: Kirchhoff–Ohm current flow" href="flow.html" />
+    <link rel="prev" title="metaboenrich.blend: Enzyme Function Score, steering and combination (–mode boost)" href="blend.html" />
+   
+  <meta name="docs-version" content="dev">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Open+Sans:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+  <script>
+    /* Apply the saved light/dark choice before the page paints, so there is no flash. */
+    (function () {
+      try {
+        var t = localStorage.getItem("mc-theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html">
+            
+              <img src="../../_static/logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Get Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../get_started/index.html">Get Started</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/installation.html">Installation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../get_started/installation.html#requirements">Requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../get_started/installation.html#install">Install</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../get_started/installation.html#what-is-included">What is included</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../get_started/installation.html#check-the-installation">Check the installation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/quickstart.html">Quick start</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../get_started/quickstart.html#run-the-bundled-example">Run the bundled example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../get_started/quickstart.html#run-your-own-comparison">Run your own comparison</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../user_guide/index.html">User Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../user_guide/index.html#what-do-you-want-to-accomplish">What do you want to accomplish?</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/input_daa_table.html">Input: the DAA table</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/running.html">Running an analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/how_it_works.html">How MetaboCatalyst ranks genes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/modes.html">Other modes: current flow and the plain walk</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/outputs.html">Outputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/cytoscape.html">Viewing results in Cytoscape</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/network.html">The network</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/limitations.html">Known limitations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/versioning_and_upgrading.html">Versioning and upgrading</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Contributor Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contributor_guide/index.html">Contributor Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../contributor_guide/dev_setup.html">Development setup</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../contributor_guide/dev_setup.html#repository-layout">Repository layout</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../contributor_guide/testing.html">Testing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../contributor_guide/testing.html#the-network-snapshot">The network snapshot</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../contributor_guide/writing_docs.html">Writing documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../contributor_guide/writing_docs.html#build-it-locally">Build it locally</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../contributor_guide/writing_docs.html#where-things-are">Where things are</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../contributor_guide/writing_docs.html#conventions">Conventions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../contributor_guide/writing_docs.html#how-publishing-works">How publishing works</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../contributor_guide/release_process.html">Release process</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Developer Guide</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Developer Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../cli.html">Command-line reference</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../cli.html#metaboenrich.__main__-build_parser-named-arguments">Named Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../python_usage.html">Running from Python</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Python API</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="daa.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.daa</span></code>: DAA loading and identifier mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gem.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.gem</span></code>: Human-GEM: SBML parser and pinned download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="network.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.network</span></code>: Network construction and currency rules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="blend.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.blend</span></code>: Enzyme Function Score, steering and combination (–mode boost)</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#"><code class="docutils literal notranslate"><span class="pre">metaboenrich.walk</span></code>: Absorbing random walk</a></li>
+<li class="toctree-l3"><a class="reference internal" href="flow.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.flow</span></code>: Kirchhoff–Ohm current flow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scoring.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.scoring</span></code>: Result tables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cytoscape.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.cytoscape</span></code>: GraphML export for Cytoscape</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../data_files.html">Data files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../data_files.html#data-included-in-the-repository"><code class="docutils literal notranslate"><span class="pre">data/</span></code> (included in the repository)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../data_files.html#network-the-locked-role-based-network"><code class="docutils literal notranslate"><span class="pre">network/</span></code>: the locked role-based network</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../data_files.html#metaboenrich-reaction-edits-tsv-model-corrections"><code class="docutils literal notranslate"><span class="pre">metaboenrich/reaction_edits.tsv</span></code>: model corrections</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../data_files.html#currency-lists">Currency lists</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Project</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../roadmap.html">Roadmap</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../roadmap.html#next">Next</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../roadmap.html#later">Later</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../roadmap.html#completed">Completed</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../releases.html">Releases</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../releases.html#in-development">0.2.0 (in development)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../releases.html#id1">0.1.1 (2026-09-28)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../releases.html#id2">0.1.0 (2026-09-28)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../about.html">About Us</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../about.html#team">Team</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../about.html#how-to-cite">How to cite</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../about.html#license">License</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../about.html#contact">Contact</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">MetaboCatalyst</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Developer Guide</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Python API</a></li>
+      <li class="breadcrumb-item active"><code class="docutils literal notranslate"><span class="pre">metaboenrich.walk</span></code>: Absorbing random walk</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/joreynajr/Metaboenrich-Currency-Gene-Predictor/blob/main/docs/source/developer_guide/api/walk.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-metaboenrich.walk">
+<span id="metaboenrich-walk-absorbing-random-walk"></span><h1><code class="docutils literal notranslate"><span class="pre">metaboenrich.walk</span></code>: Absorbing random walk<a class="headerlink" href="#module-metaboenrich.walk" title="Link to this heading"></a></h1>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>Absorbing random walk from sources to targets on the directed
+metabolite-reaction graph (experimental; an alternative to protocol §2.3).
+
+Walkers start at the sources and step along reaction directions only:
+substrate -&gt; reaction -&gt; product for a forward reaction, the reverse for a
+backward one. A reversible reaction is split into a forward and a backward
+state, so a walker that enters through a substrate can only leave through a
+product. A walker may not undo the step it just took (forward through a
+reaction, then straight back through its backward state), which would
+otherwise let it hop between co-substrates in two steps. To enforce that, a
+walker on a metabolite remembers which reaction state it arrived from.
+
+The targets absorb walkers. The DAA enters in two places:
+
+* hook 1, start weights: walkers are released at source s in proportion to
+  phi_s = |log2FC_s|
+* hook 2, partial absorption (optional, kappa): a walker arriving at target t
+  is absorbed with probability a_t = 1 - exp(-kappa * phi_t) and otherwise
+  walks on, so a large change catches nearly everything and a mild one lets
+  walkers through to targets further along. kappa=None absorbs every walker.
+
+A walker with no way out (a dead end) leaks: it is lost. Scores use only
+walks that reach a target. This is the Doob h-transform: with h(u) the
+probability that a walk from state u is absorbed at a target, the expected
+traffic of successful walks over the arc u -&gt; v, for walks from s, is
+
+    n_s(u) Q_uv h(v) / h(s),   where n_s = (I - Q)^-T e_s
+
+(Q: transitions between transient states, with the rows of target arrival
+states scaled by 1 - a_t). One sparse LU of I - Q gives h and every n_s. Arc
+traffic is folded back onto the original metabolite-reaction edges as net
+flow, and a node's throughput is half the summed |net flow| on its edges, as
+in flow.py.
+
+Per source s, the conditioned walk is one unit of flow from s to the targets.
+Scores average these per-source flows, weighting source s by phi_s * h(s):
+its share of all released walkers that reach a target. Bottleneck is the
+largest per-source throughput. Directed cycles (all-irreversible loops) can
+carry circulating flow, so throughput can exceed 1, unlike in current flow.
+</pre></div>
+</div>
+<dl class="py class">
+<dt class="sig sig-object py" id="metaboenrich.walk.WalkStates">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">metaboenrich.walk.</span></span><span class="sig-name descname"><span class="pre">WalkStates</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n_states</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">node</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">arrival</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">arc_u</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">arc_v</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">arc_edge</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">arc_sign</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/metaboenrich/walk.html#WalkStates"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#metaboenrich.walk.WalkStates" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">State</span> <span class="n">space</span> <span class="n">of</span> <span class="n">the</span> <span class="n">walk</span><span class="o">.</span> <span class="n">States</span> <span class="mf">0.</span><span class="o">.</span><span class="n">graph</span><span class="o">.</span><span class="n">n</span><span class="o">-</span><span class="mi">1</span> <span class="n">are</span> <span class="n">the</span> <span class="n">graph</span><span class="s1">'s nodes: a</span>
+<span class="n">metabolite</span><span class="s1">'s state is where walkers start, a reaction'</span><span class="n">s</span> <span class="n">state</span> <span class="ow">is</span> <span class="n">one</span> <span class="n">of</span>
+<span class="n">its</span> <span class="n">directions</span><span class="o">.</span> <span class="n">Then</span> <span class="n">come</span> <span class="n">the</span> <span class="n">second</span> <span class="n">directions</span> <span class="n">of</span> <span class="n">reversible</span> <span class="n">reactions</span><span class="p">,</span>
+<span class="n">then</span> <span class="n">one</span> <span class="n">arrival</span> <span class="n">state</span> <span class="n">per</span> <span class="p">(</span><span class="n">reaction</span> <span class="n">direction</span> <span class="o">-&gt;</span> <span class="n">metabolite</span><span class="p">)</span> <span class="n">step</span><span class="o">.</span>
+</pre></div>
+</div>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.walk.WalkStates.n_states">
+<span class="sig-name descname"><span class="pre">n_states</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></em><a class="headerlink" href="#metaboenrich.walk.WalkStates.n_states" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.walk.WalkStates.node">
+<span class="sig-name descname"><span class="pre">node</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></em><a class="headerlink" href="#metaboenrich.walk.WalkStates.node" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.walk.WalkStates.arrival">
+<span class="sig-name descname"><span class="pre">arrival</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></em><a class="headerlink" href="#metaboenrich.walk.WalkStates.arrival" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.walk.WalkStates.arc_u">
+<span class="sig-name descname"><span class="pre">arc_u</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></em><a class="headerlink" href="#metaboenrich.walk.WalkStates.arc_u" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.walk.WalkStates.arc_v">
+<span class="sig-name descname"><span class="pre">arc_v</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></em><a class="headerlink" href="#metaboenrich.walk.WalkStates.arc_v" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.walk.WalkStates.arc_edge">
+<span class="sig-name descname"><span class="pre">arc_edge</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></em><a class="headerlink" href="#metaboenrich.walk.WalkStates.arc_edge" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.walk.WalkStates.arc_sign">
+<span class="sig-name descname"><span class="pre">arc_sign</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></em><a class="headerlink" href="#metaboenrich.walk.WalkStates.arc_sign" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="metaboenrich.walk.walk_states">
+<span class="sig-prename descclassname"><span class="pre">metaboenrich.walk.</span></span><span class="sig-name descname"><span class="pre">walk_states</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">graph</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/metaboenrich/walk.html#walk_states"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#metaboenrich.walk.walk_states" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Build</span> <span class="n">the</span> <span class="n">walk</span><span class="s1">'s state space. Reaction directions come from graph.arcs</span>
+<span class="n">read</span> <span class="n">against</span> <span class="n">graph</span><span class="o">.</span><span class="n">edge_side</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="metaboenrich.walk.WalkPrep">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">metaboenrich.walk.</span></span><span class="sig-name descname"><span class="pre">WalkPrep</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ws</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#metaboenrich.walk.WalkStates" title="metaboenrich.walk.WalkStates"><span class="pre">WalkStates</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">targets</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">absorb</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tgt_states</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">live_idx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">au</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">av</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ae</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">asg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">h</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lu</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">absB_T</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">M</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">S_fwd</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">G</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">k_of</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">leak</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shortest</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/metaboenrich/walk.html#WalkPrep"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#metaboenrich.walk.WalkPrep" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Everything</span> <span class="n">absorbing_walk</span> <span class="n">computes</span> <span class="kn">from</span><span class="w"> </span><span class="nn">the</span> <span class="n">graph</span> <span class="ow">and</span> <span class="n">the</span> <span class="n">targets</span> <span class="n">alone</span>
+<span class="p">(</span><span class="n">prepare_walk</span><span class="p">)</span><span class="o">.</span> <span class="n">One</span> <span class="n">LU</span> <span class="n">of</span> <span class="n">I</span> <span class="o">-</span> <span class="n">Q</span> <span class="n">per</span> <span class="n">target</span> <span class="nb">set</span><span class="p">;</span> <span class="nb">any</span> <span class="n">number</span> <span class="n">of</span> <span class="n">source</span> <span class="n">sets</span>
+<span class="n">can</span> <span class="n">then</span> <span class="n">reuse</span> <span class="n">it</span><span class="o">.</span>
+</pre></div>
+</div>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.walk.WalkPrep.ws">
+<span class="sig-name descname"><span class="pre">ws</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#metaboenrich.walk.WalkStates" title="metaboenrich.walk.WalkStates"><span class="pre">WalkStates</span></a></em><a class="headerlink" href="#metaboenrich.walk.WalkPrep.ws" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.walk.WalkPrep.targets">
+<span class="sig-name descname"><span class="pre">targets</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span></em><a class="headerlink" href="#metaboenrich.walk.WalkPrep.targets" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.walk.WalkPrep.absorb">
+<span class="sig-name descname"><span class="pre">absorb</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></em><a class="headerlink" href="#metaboenrich.walk.WalkPrep.absorb" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.walk.WalkPrep.tgt_states">
+<span class="sig-name descname"><span class="pre">tgt_states</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></em><a class="headerlink" href="#metaboenrich.walk.WalkPrep.tgt_states" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.walk.WalkPrep.live_idx">
+<span class="sig-name descname"><span class="pre">live_idx</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></em><a class="headerlink" href="#metaboenrich.walk.WalkPrep.live_idx" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.walk.WalkPrep.pos">
+<span class="sig-name descname"><span class="pre">pos</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></em><a class="headerlink" href="#metaboenrich.walk.WalkPrep.pos" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.walk.WalkPrep.au">
+<span class="sig-name descname"><span class="pre">au</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></em><a class="headerlink" href="#metaboenrich.walk.WalkPrep.au" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.walk.WalkPrep.av">
+<span class="sig-name descname"><span class="pre">av</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></em><a class="headerlink" href="#metaboenrich.walk.WalkPrep.av" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.walk.WalkPrep.ae">
+<span class="sig-name descname"><span class="pre">ae</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></em><a class="headerlink" href="#metaboenrich.walk.WalkPrep.ae" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.walk.WalkPrep.asg">
+<span class="sig-name descname"><span class="pre">asg</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></em><a class="headerlink" href="#metaboenrich.walk.WalkPrep.asg" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.walk.WalkPrep.q">
+<span class="sig-name descname"><span class="pre">q</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></em><a class="headerlink" href="#metaboenrich.walk.WalkPrep.q" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.walk.WalkPrep.h">
+<span class="sig-name descname"><span class="pre">h</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></em><a class="headerlink" href="#metaboenrich.walk.WalkPrep.h" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.walk.WalkPrep.lu">
+<span class="sig-name descname"><span class="pre">lu</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">object</span></em><a class="headerlink" href="#metaboenrich.walk.WalkPrep.lu" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.walk.WalkPrep.absB_T">
+<span class="sig-name descname"><span class="pre">absB_T</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">object</span></em><a class="headerlink" href="#metaboenrich.walk.WalkPrep.absB_T" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.walk.WalkPrep.M">
+<span class="sig-name descname"><span class="pre">M</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">object</span></em><a class="headerlink" href="#metaboenrich.walk.WalkPrep.M" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.walk.WalkPrep.S_fwd">
+<span class="sig-name descname"><span class="pre">S_fwd</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">object</span></em><a class="headerlink" href="#metaboenrich.walk.WalkPrep.S_fwd" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.walk.WalkPrep.G">
+<span class="sig-name descname"><span class="pre">G</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">object</span></em><a class="headerlink" href="#metaboenrich.walk.WalkPrep.G" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.walk.WalkPrep.k_of">
+<span class="sig-name descname"><span class="pre">k_of</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span></em><a class="headerlink" href="#metaboenrich.walk.WalkPrep.k_of" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.walk.WalkPrep.leak">
+<span class="sig-name descname"><span class="pre">leak</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.0</span></em><a class="headerlink" href="#metaboenrich.walk.WalkPrep.leak" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.walk.WalkPrep.shortest">
+<span class="sig-name descname"><span class="pre">shortest</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></em><a class="headerlink" href="#metaboenrich.walk.WalkPrep.shortest" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="metaboenrich.walk.prepare_walk">
+<span class="sig-prename descclassname"><span class="pre">metaboenrich.walk.</span></span><span class="sig-name descname"><span class="pre">prepare_walk</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">graph</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">targets</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">absorb_p</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ws</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">leak</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shortest</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/metaboenrich/walk.html#prepare_walk"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#metaboenrich.walk.prepare_walk" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">The</span> <span class="n">target</span> <span class="n">side</span> <span class="n">of</span> <span class="n">the</span> <span class="n">walk</span><span class="p">:</span> <span class="n">absorption</span><span class="p">,</span> <span class="n">live</span> <span class="n">states</span><span class="p">,</span> <span class="n">the</span> <span class="n">LU</span> <span class="n">of</span> <span class="n">I</span> <span class="o">-</span> <span class="n">Q</span>
+<span class="ow">and</span> <span class="n">h</span><span class="o">.</span> <span class="n">absorb_p</span><span class="p">:</span> <span class="p">{</span><span class="n">target</span><span class="p">:</span> <span class="n">absorption</span> <span class="n">probability</span><span class="p">}</span><span class="o">.</span> <span class="n">ws</span><span class="p">:</span> <span class="n">walk_states</span><span class="p">(</span><span class="n">graph</span><span class="p">),</span>
+<span class="n">passed</span> <span class="ow">in</span> <span class="n">to</span> <span class="n">reuse</span> <span class="n">it</span> <span class="n">across</span> <span class="n">target</span> <span class="n">sets</span><span class="o">.</span> <span class="n">leak</span><span class="p">:</span> <span class="n">probability</span> <span class="n">a</span> <span class="n">walker</span> <span class="ow">is</span>
+<span class="n">lost</span> <span class="n">at</span> <span class="n">each</span> <span class="n">step</span> <span class="p">(</span><span class="n">D36</span><span class="p">),</span> <span class="n">so</span> <span class="n">long</span> <span class="n">routes</span> <span class="n">carry</span> <span class="n">less</span> <span class="n">than</span> <span class="n">short</span> <span class="n">ones</span><span class="o">.</span>
+<span class="n">shortest</span><span class="p">:</span> <span class="n">walkers</span> <span class="n">only</span> <span class="n">take</span> <span class="n">steps</span> <span class="n">one</span> <span class="n">closer</span> <span class="n">to</span> <span class="n">the</span> <span class="n">nearest</span> <span class="n">absorbing</span>
+<span class="n">target</span> <span class="p">(</span><span class="n">D40</span><span class="p">);</span> <span class="n">a</span> <span class="n">walker</span> <span class="n">passing</span> <span class="n">a</span> <span class="n">partially</span> <span class="n">absorbing</span> <span class="n">target</span> <span class="ow">is</span> <span class="n">lost</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="metaboenrich.walk.absorbing_walk">
+<span class="sig-prename descclassname"><span class="pre">metaboenrich.walk.</span></span><span class="sig-name descname"><span class="pre">absorbing_walk</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">graph</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sources</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">targets</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">phi</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kappa</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tau</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ground</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">chunk</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">128</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prep</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">leak</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shortest</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">horizon</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/metaboenrich/walk.html#absorbing_walk"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#metaboenrich.walk.absorbing_walk" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Run</span> <span class="n">the</span> <span class="n">absorbing</span> <span class="n">walk</span><span class="o">.</span> <span class="n">Returns</span> <span class="n">a</span> <span class="n">FlowResult</span><span class="p">,</span> <span class="n">so</span> <span class="n">scoring</span> <span class="ow">is</span> <span class="n">shared</span> <span class="k">with</span>
+<span class="n">current_flow</span><span class="o">.</span>
+
+<span class="n">phi</span><span class="p">:</span>    <span class="p">{</span><span class="n">node</span><span class="p">:</span> <span class="o">|</span><span class="n">log2FC</span><span class="o">|</span><span class="p">}</span> <span class="k">for</span> <span class="n">sources</span> <span class="ow">and</span> <span class="n">targets</span> <span class="p">(</span><span class="n">hooks</span> <span class="mi">1</span> <span class="ow">and</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span>
+<span class="n">kappa</span><span class="p">:</span>  <span class="n">partial</span><span class="o">-</span><span class="n">absorption</span> <span class="n">strength</span><span class="p">;</span> <span class="kc">None</span> <span class="n">absorbs</span> <span class="n">every</span> <span class="n">walker</span> <span class="n">at</span> <span class="n">a</span> <span class="n">target</span><span class="o">.</span>
+<span class="n">ground</span><span class="p">:</span> <span class="n">optional</span> <span class="n">node</span> <span class="nb">list</span> <span class="k">for</span> <span class="n">one</span><span class="o">-</span><span class="n">sided</span> <span class="n">data</span><span class="o">.</span> <span class="n">With</span> <span class="n">no</span> <span class="n">targets</span><span class="p">,</span> <span class="n">the</span> <span class="n">ground</span>
+        <span class="n">nodes</span> <span class="n">absorb</span> <span class="n">every</span> <span class="n">walker</span><span class="p">;</span> <span class="k">with</span> <span class="n">no</span> <span class="n">sources</span><span class="p">,</span> <span class="n">walkers</span> <span class="n">start</span> <span class="n">evenly</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">the</span> <span class="n">ground</span> <span class="n">nodes</span><span class="o">.</span>
+<span class="n">leak</span><span class="p">:</span>   <span class="n">probability</span> <span class="n">a</span> <span class="n">walker</span> <span class="ow">is</span> <span class="n">lost</span> <span class="n">at</span> <span class="n">each</span> <span class="n">step</span> <span class="p">(</span><span class="n">D36</span><span class="p">);</span> <span class="mi">0</span> <span class="o">=</span> <span class="n">no</span> <span class="n">decay</span><span class="o">.</span>
+<span class="n">shortest</span><span class="p">:</span> <span class="n">walkers</span> <span class="n">keep</span> <span class="n">to</span> <span class="n">shortest</span> <span class="n">routes</span> <span class="n">to</span> <span class="n">the</span> <span class="n">targets</span> <span class="p">(</span><span class="n">D40</span><span class="p">)</span><span class="o">.</span>
+<span class="n">horizon</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="p">(</span><span class="s2">"steps"</span><span class="p">,</span> <span class="n">L</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span><span class="s2">"slack"</span><span class="p">,</span> <span class="n">s</span><span class="p">):</span> <span class="n">only</span> <span class="n">walks</span> <span class="n">absorbed</span> <span class="n">within</span> <span class="n">L</span>
+        <span class="n">reactions</span><span class="p">,</span> <span class="ow">or</span> <span class="n">within</span> <span class="n">the</span> <span class="n">source</span><span class="s1">'s shortest route plus s reactions,</span>
+        <span class="n">count</span> <span class="p">(</span><span class="n">D41</span><span class="p">)</span><span class="o">.</span> <span class="n">Computed</span> <span class="n">exactly</span><span class="p">,</span> <span class="n">step</span> <span class="n">by</span> <span class="n">step</span><span class="p">,</span> <span class="ow">not</span> <span class="n">by</span> <span class="n">sampling</span><span class="o">.</span>
+<span class="n">prep</span><span class="p">:</span>  <span class="n">prepare_walk</span><span class="p">(</span><span class="o">...</span><span class="p">)</span> <span class="k">for</span> <span class="n">these</span> <span class="n">targets</span> <span class="ow">and</span> <span class="n">the</span> <span class="n">same</span> <span class="n">absorption</span><span class="p">,</span> <span class="n">to</span>
+        <span class="n">reuse</span> <span class="n">its</span> <span class="n">LU</span> <span class="n">across</span> <span class="n">source</span> <span class="n">sets</span> <span class="p">(</span><span class="n">null</span> <span class="n">permutations</span><span class="p">);</span> <span class="n">rebuilt</span> <span class="k">if</span>
+        <span class="n">the</span> <span class="n">targets</span> <span class="n">differ</span><span class="o">.</span> <span class="n">The</span> <span class="n">caller</span> <span class="n">keeps</span> <span class="n">the</span> <span class="n">targets</span><span class="s1">' phi unchanged.</span>
+
+<span class="n">FlowResult</span> <span class="n">fields</span> <span class="k">as</span> <span class="ow">in</span> <span class="n">current_flow</span><span class="p">,</span> <span class="k">except</span><span class="p">:</span> <span class="n">the</span> <span class="n">leave</span><span class="o">-</span><span class="n">one</span><span class="o">-</span><span class="n">out</span> <span class="n">columns</span> <span class="n">are</span>
+<span class="n">NaN</span> <span class="p">(</span><span class="ow">not</span> <span class="n">defined</span> <span class="n">here</span><span class="p">);</span> <span class="n">endpoint</span><span class="p">[</span><span class="s2">"eff_conductance"</span><span class="p">]</span> <span class="ow">is</span><span class="p">,</span> <span class="k">for</span> <span class="n">a</span> <span class="n">source</span><span class="p">,</span> <span class="n">the</span>
+<span class="n">probability</span> <span class="n">that</span> <span class="n">its</span> <span class="n">walkers</span> <span class="n">reach</span> <span class="n">a</span> <span class="n">target</span> <span class="ow">and</span><span class="p">,</span> <span class="k">for</span> <span class="n">a</span> <span class="n">target</span><span class="p">,</span> <span class="n">the</span> <span class="n">share</span>
+<span class="n">of</span> <span class="n">successful</span> <span class="n">walkers</span> <span class="n">it</span> <span class="n">absorbs</span><span class="p">;</span> <span class="n">net_forward</span> <span class="ow">is</span> <span class="n">a</span> <span class="n">reaction</span><span class="s1">'s net traffic</span>
+<span class="ow">in</span> <span class="n">its</span> <span class="n">forward</span> <span class="n">direction</span> <span class="p">(</span><span class="n">negative</span> <span class="o">=</span> <span class="n">runs</span> <span class="n">backward</span><span class="p">);</span> <span class="n">walk_info</span> <span class="n">holds</span>
+<span class="n">run</span><span class="o">-</span><span class="n">level</span> <span class="n">numbers</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="blend.html" class="btn btn-neutral float-left" title="metaboenrich.blend: Enzyme Function Score, steering and combination (–mode boost)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="flow.html" class="btn btn-neutral float-right" title="metaboenrich.flow: Kirchhoff–Ohm current flow" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, The MetaboCatalyst team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+<div class="rst-versions mc-versions" data-toggle="rst-versions" role="note" aria-label="Versions" hidden>
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    <span class="mc-versions-label">MetaboCatalyst</span>
+    <span class="mc-versions-current">v: dev</span>
+    <span class="fa fa-caret-down"></span>
+  </span>
+  <div class="rst-other-versions">
+    <dl class="mc-versions-list">
+      <dt>Versions</dt>
+    </dl>
+    <dl>
+      <dt>On GitHub</dt>
+      <dd><a href="https://github.com/joreynajr/Metaboenrich-Currency-Gene-Predictor">Repository</a></dd>
+      <dd><a href="https://github.com/joreynajr/Metaboenrich-Currency-Gene-Predictor/issues">Issues</a></dd>
+    </dl>
+  </div>
+</div><script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

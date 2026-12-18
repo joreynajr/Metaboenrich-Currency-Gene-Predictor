@@ -1,0 +1,429 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>metaboenrich.blend &mdash; MetaboCatalyst documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/godot_like.css?v=5d4fd522" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.svg"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=130a53a1"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=fecb921e"></script>
+      <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+      <script src="../../_static/js/version_switcher.js?v=e8226c80"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="author" title="About these documents" href="../../about.html" />
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+   
+  <meta name="docs-version" content="dev">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Open+Sans:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+  <script>
+    /* Apply the saved light/dark choice before the page paints, so there is no flash. */
+    (function () {
+      try {
+        var t = localStorage.getItem("mc-theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html">
+            
+              <img src="../../_static/logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Get Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../get_started/index.html">Get Started</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/installation.html">Installation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../get_started/installation.html#requirements">Requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../get_started/installation.html#install">Install</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../get_started/installation.html#what-is-included">What is included</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../get_started/installation.html#check-the-installation">Check the installation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/quickstart.html">Quick start</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../get_started/quickstart.html#run-the-bundled-example">Run the bundled example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../get_started/quickstart.html#run-your-own-comparison">Run your own comparison</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../user_guide/index.html">User Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../user_guide/index.html#what-do-you-want-to-accomplish">What do you want to accomplish?</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/input_daa_table.html">Input: the DAA table</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/running.html">Running an analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/how_it_works.html">How MetaboCatalyst ranks genes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/modes.html">Other modes: current flow and the plain walk</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/outputs.html">Outputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/cytoscape.html">Viewing results in Cytoscape</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/network.html">The network</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/limitations.html">Known limitations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/versioning_and_upgrading.html">Versioning and upgrading</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Contributor Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contributor_guide/index.html">Contributor Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../contributor_guide/dev_setup.html">Development setup</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../contributor_guide/dev_setup.html#repository-layout">Repository layout</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../contributor_guide/testing.html">Testing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../contributor_guide/testing.html#the-network-snapshot">The network snapshot</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../contributor_guide/writing_docs.html">Writing documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../contributor_guide/writing_docs.html#build-it-locally">Build it locally</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../contributor_guide/writing_docs.html#where-things-are">Where things are</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../contributor_guide/writing_docs.html#conventions">Conventions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../contributor_guide/writing_docs.html#how-publishing-works">How publishing works</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../contributor_guide/release_process.html">Release process</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Developer Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../developer_guide/index.html">Developer Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../developer_guide/cli.html">Command-line reference</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/cli.html#metaboenrich.__main__-build_parser-named-arguments">Named Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer_guide/python_usage.html">Running from Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer_guide/api/index.html">Python API</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/api/daa.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.daa</span></code>: DAA loading and identifier mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/api/gem.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.gem</span></code>: Human-GEM: SBML parser and pinned download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/api/network.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.network</span></code>: Network construction and currency rules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/api/blend.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.blend</span></code>: Enzyme Function Score, steering and combination (–mode boost)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/api/walk.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.walk</span></code>: Absorbing random walk</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/api/flow.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.flow</span></code>: Kirchhoff–Ohm current flow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/api/scoring.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.scoring</span></code>: Result tables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/api/cytoscape.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.cytoscape</span></code>: GraphML export for Cytoscape</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer_guide/data_files.html">Data files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/data_files.html#data-included-in-the-repository"><code class="docutils literal notranslate"><span class="pre">data/</span></code> (included in the repository)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/data_files.html#network-the-locked-role-based-network"><code class="docutils literal notranslate"><span class="pre">network/</span></code>: the locked role-based network</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/data_files.html#metaboenrich-reaction-edits-tsv-model-corrections"><code class="docutils literal notranslate"><span class="pre">metaboenrich/reaction_edits.tsv</span></code>: model corrections</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/data_files.html#currency-lists">Currency lists</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Project</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../roadmap.html">Roadmap</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../roadmap.html#next">Next</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../roadmap.html#later">Later</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../roadmap.html#completed">Completed</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../releases.html">Releases</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../releases.html#in-development">0.2.0 (in development)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../releases.html#id1">0.1.1 (2026-09-28)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../releases.html#id2">0.1.0 (2026-09-28)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../about.html">About Us</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../about.html#team">Team</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../about.html#how-to-cite">How to cite</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../about.html#license">License</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../about.html#contact">Contact</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">MetaboCatalyst</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">metaboenrich.blend</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for metaboenrich.blend</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Block score and boost: local evidence folded into the walk's gene ranking (D44).</span>
+
+<span class="sd">Block score (D38 N1). Each significant metabolite gets x = +|log2FC| if it increased and -|log2FC| if it</span>
+<span class="sd">decreased; every other metabolite 0. A reaction node scores</span>
+
+<span class="sd">    block(r) = mean x over its measured substrates - mean x over its measured products</span>
+
+<span class="sd">(D46: a mean, not a sum, so a reaction with several products is not scored up for the count; an unmeasured</span>
+<span class="sd">metabolite is left out rather than counted as unchanged; a side with nothing measured counts 0), with substrates and products read in the direction the network allows (a backward-only reaction swaps them);</span>
+<span class="sd">a reversible reaction takes |block(r)|. A positive score is the footprint of a block at r: substrate up and/or</span>
+<span class="sd">product down. A gene takes its best reaction; genes with no positive reaction score 0.</span>
+
+<span class="sd">Boost. With the walk's gene ranks over a gene universe of n genes (unscored genes tied at the bottom),</span>
+
+<span class="sd">    position(g) = 1 - (walk rank(g) - 1) / n</span>
+<span class="sd">    boost(g)    = position(g) * (1 + lam * block(g)),   lam = 0.3</span>
+
+<span class="sd">and genes are ranked by boost, highest first. Block evidence only lifts a gene; a gene with evidence on both</span>
+<span class="sd">the walk and its own reaction rises above genes with only one.</span>
+
+<span class="sd">Avoid steering (under test, after D44). Before the walk, the block score also steers walkers: at a metabolite a</span>
+<span class="sd">walker picks the next reaction direction with weight exp(-beta * block score of that direction), so a blocked</span>
+<span class="sd">reaction passes fewer walkers. beta = 0 is the plain walk. Default AVOID_BETA = 2: with the boost, top-1 hits</span>
+<span class="sd">rise from 7 to 9-10 for any beta from 2 to 10 and the top 10 is flat (19-21); 2 is the smallest value giving the</span>
+<span class="sd">full effect (tools/beta_high.py). Not a sharply determined parameter.</span>
+
+<span class="sd">Polarity. Loss of function (LoF), the main list: sources = increased, block = substrate up / product down.</span>
+<span class="sd">Gain of function (GoF), the mirror list: sources = decreased, x negated (block = product up / substrate down),</span>
+<span class="sd">steering and boost the same. The GoF list is built in but not yet evaluated (only 3 gain-of-function studies).</span>
+<span class="sd">"""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">dataclasses</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">scipy.sparse</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sp</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.sparse.linalg</span><span class="w"> </span><span class="kn">import</span> <span class="n">splu</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">rankdata</span>
+
+<span class="n">LAMBDA</span> <span class="o">=</span> <span class="mf">0.3</span>
+<span class="n">AVOID_BETA</span> <span class="o">=</span> <span class="mf">2.0</span>
+
+
+<div class="viewcode-block" id="reaction_sides">
+<a class="viewcode-back" href="../../developer_guide/api/blend.html#metaboenrich.blend.reaction_sides">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">reaction_sides</span><span class="p">(</span><span class="n">graph</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Per reaction node: (substrates, products, reversible) in the direction the network allows."""</span>
+    <span class="n">arcset</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">tuple</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">graph</span><span class="o">.</span><span class="n">arcs</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">()))</span>
+    <span class="n">fwd</span><span class="p">,</span> <span class="n">bwd</span><span class="p">,</span> <span class="n">sub</span><span class="p">,</span> <span class="n">prod</span> <span class="o">=</span> <span class="p">{},</span> <span class="p">{},</span> <span class="p">{},</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">r</span><span class="p">),</span> <span class="n">side</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">graph</span><span class="o">.</span><span class="n">edges</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span> <span class="n">graph</span><span class="o">.</span><span class="n">edge_side</span><span class="p">):</span>
+        <span class="n">into</span><span class="p">,</span> <span class="n">out</span> <span class="o">=</span> <span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">r</span><span class="p">)</span> <span class="ow">in</span> <span class="n">arcset</span><span class="p">,</span> <span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">m</span><span class="p">)</span> <span class="ow">in</span> <span class="n">arcset</span>
+        <span class="k">if</span> <span class="n">side</span> <span class="o">==</span> <span class="s2">"product"</span><span class="p">:</span>
+            <span class="n">into</span><span class="p">,</span> <span class="n">out</span> <span class="o">=</span> <span class="n">out</span><span class="p">,</span> <span class="n">into</span>
+            <span class="n">prod</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="p">[])</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">sub</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="p">[])</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+        <span class="n">fwd</span><span class="p">[</span><span class="n">r</span><span class="p">]</span> <span class="o">=</span> <span class="n">fwd</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span> <span class="ow">or</span> <span class="n">into</span>
+        <span class="n">bwd</span><span class="p">[</span><span class="n">r</span><span class="p">]</span> <span class="o">=</span> <span class="n">bwd</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span> <span class="ow">or</span> <span class="n">out</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">set</span><span class="p">(</span><span class="n">sub</span><span class="p">)</span> <span class="o">|</span> <span class="nb">set</span><span class="p">(</span><span class="n">prod</span><span class="p">):</span>
+        <span class="n">s</span><span class="p">,</span> <span class="n">p</span> <span class="o">=</span> <span class="n">sub</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="p">[]),</span> <span class="n">prod</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="p">[])</span>
+        <span class="k">if</span> <span class="n">bwd</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">r</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">fwd</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">r</span><span class="p">):</span>                     <span class="c1"># runs backward only: products are consumed</span>
+            <span class="n">s</span><span class="p">,</span> <span class="n">p</span> <span class="o">=</span> <span class="n">p</span><span class="p">,</span> <span class="n">s</span>
+        <span class="n">out</span><span class="p">[</span><span class="n">r</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="nb">bool</span><span class="p">(</span><span class="n">fwd</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">r</span><span class="p">)</span> <span class="ow">and</span> <span class="n">bwd</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">r</span><span class="p">)))</span>
+    <span class="k">return</span> <span class="n">out</span></div>
+
+
+
+<div class="viewcode-block" id="block_x">
+<a class="viewcode-back" href="../../developer_guide/api/blend.html#metaboenrich.blend.block_x">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">block_x</span><span class="p">(</span><span class="n">sources</span><span class="p">,</span> <span class="n">targets</span><span class="p">,</span> <span class="n">phi</span><span class="p">,</span> <span class="n">sources_are</span><span class="o">=</span><span class="s2">"increased"</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""x per metabolite node: +|log2FC| for an increase, -|log2FC| for a decrease. phi: {node: |log2FC|}."""</span>
+    <span class="n">up</span><span class="p">,</span> <span class="n">down</span> <span class="o">=</span> <span class="p">(</span><span class="n">sources</span><span class="p">,</span> <span class="n">targets</span><span class="p">)</span> <span class="k">if</span> <span class="n">sources_are</span> <span class="o">==</span> <span class="s2">"increased"</span> <span class="k">else</span> <span class="p">(</span><span class="n">targets</span><span class="p">,</span> <span class="n">sources</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span><span class="o">**</span><span class="p">{</span><span class="n">m</span><span class="p">:</span> <span class="nb">abs</span><span class="p">(</span><span class="n">phi</span><span class="p">[</span><span class="n">m</span><span class="p">])</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">up</span><span class="p">},</span> <span class="o">**</span><span class="p">{</span><span class="n">m</span><span class="p">:</span> <span class="o">-</span><span class="nb">abs</span><span class="p">(</span><span class="n">phi</span><span class="p">[</span><span class="n">m</span><span class="p">])</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">down</span><span class="p">}}</span></div>
+
+
+
+<div class="viewcode-block" id="gof_x">
+<a class="viewcode-back" href="../../developer_guide/api/blend.html#metaboenrich.blend.gof_x">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">gof_x</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Gain-of-function polarity: x negated, so the block score reads product up / substrate down."""</span>
+    <span class="k">return</span> <span class="p">{</span><span class="n">m</span><span class="p">:</span> <span class="o">-</span><span class="n">v</span> <span class="k">for</span> <span class="n">m</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">x</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_measured</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">measured</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Measured metabolite nodes; without a list, the metabolites with a block value."""</span>
+    <span class="k">return</span> <span class="nb">set</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">if</span> <span class="n">measured</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">set</span><span class="p">(</span><span class="n">measured</span><span class="p">)</span> <span class="o">|</span> <span class="nb">set</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="side_mean">
+<a class="viewcode-back" href="../../developer_guide/api/blend.html#metaboenrich.blend.side_mean">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">side_mean</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">mets</span><span class="p">,</span> <span class="n">measured</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Mean block value over the measured metabolites in `mets` (0 if none is measured)."""</span>
+    <span class="n">vals</span> <span class="o">=</span> <span class="p">[</span><span class="n">x</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">mets</span> <span class="k">if</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">measured</span><span class="p">]</span>
+    <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">vals</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">vals</span><span class="p">)</span> <span class="k">if</span> <span class="n">vals</span> <span class="k">else</span> <span class="mf">0.0</span></div>
+
+
+
+<div class="viewcode-block" id="steered_prep">
+<a class="viewcode-back" href="../../developer_guide/api/blend.html#metaboenrich.blend.steered_prep">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">steered_prep</span><span class="p">(</span><span class="n">graph</span><span class="p">,</span> <span class="n">targets</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">beta</span><span class="p">,</span> <span class="n">ws</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">measured</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""prepare_walk for full absorption at `targets`, with a walker's choice of reaction direction at a metabolite</span>
+<span class="sd">    weighted by exp(-beta * block score of that direction) (mean x of the side entered minus mean x of the side left,</span>
+<span class="sd">    over measured metabolites; clipped at +-10). measured: measured metabolite nodes (default: those with a value).</span>
+<span class="sd">    Pass the result to absorbing_walk(..., prep=...) with the same targets (or ground, when the ground absorbs)."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.walk</span><span class="w"> </span><span class="kn">import</span> <span class="n">prepare_walk</span><span class="p">,</span> <span class="n">walk_states</span>
+    <span class="n">ws</span> <span class="o">=</span> <span class="n">walk_states</span><span class="p">(</span><span class="n">graph</span><span class="p">)</span> <span class="k">if</span> <span class="n">ws</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">ws</span>
+    <span class="n">targets</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">targets</span><span class="p">)</span>
+    <span class="n">prep</span> <span class="o">=</span> <span class="n">prepare_walk</span><span class="p">(</span><span class="n">graph</span><span class="p">,</span> <span class="n">targets</span><span class="p">,</span> <span class="p">{</span><span class="n">t</span><span class="p">:</span> <span class="mf">1.0</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">targets</span><span class="p">},</span> <span class="n">ws</span><span class="o">=</span><span class="n">ws</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">beta</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">prep</span>
+    <span class="n">side</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">s</span> <span class="o">!=</span> <span class="s2">"product"</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">graph</span><span class="o">.</span><span class="n">edge_side</span><span class="p">])</span>                 <span class="c1"># edge on the substrate side</span>
+    <span class="n">em</span><span class="p">,</span> <span class="n">er</span> <span class="o">=</span> <span class="n">graph</span><span class="o">.</span><span class="n">edges</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">graph</span><span class="o">.</span><span class="n">edges</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span>
+    <span class="n">meas</span> <span class="o">=</span> <span class="n">_measured</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">measured</span><span class="p">)</span>
+    <span class="n">xm</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">x</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">m</span><span class="p">),</span> <span class="mf">0.0</span><span class="p">)</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">em</span><span class="p">])</span>
+    <span class="n">mm</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="nb">int</span><span class="p">(</span><span class="n">m</span><span class="p">)</span> <span class="ow">in</span> <span class="n">meas</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">em</span><span class="p">],</span> <span class="nb">float</span><span class="p">)</span>
+    <span class="n">sx</span><span class="p">,</span> <span class="n">px_</span><span class="p">,</span> <span class="n">sn</span><span class="p">,</span> <span class="n">pn</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">graph</span><span class="o">.</span><span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
+    <span class="n">np</span><span class="o">.</span><span class="n">add</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">sx</span><span class="p">,</span> <span class="n">er</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">side</span><span class="p">,</span> <span class="n">xm</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">));</span> <span class="n">np</span><span class="o">.</span><span class="n">add</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">sn</span><span class="p">,</span> <span class="n">er</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">side</span><span class="p">,</span> <span class="n">mm</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">))</span>
+    <span class="n">np</span><span class="o">.</span><span class="n">add</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">px_</span><span class="p">,</span> <span class="n">er</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">side</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">xm</span><span class="p">));</span> <span class="n">np</span><span class="o">.</span><span class="n">add</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">pn</span><span class="p">,</span> <span class="n">er</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">side</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">mm</span><span class="p">))</span>
+    <span class="n">vf</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">divide</span><span class="p">(</span><span class="n">sx</span><span class="p">,</span> <span class="n">sn</span><span class="p">,</span> <span class="n">out</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">sx</span><span class="p">),</span> <span class="n">where</span><span class="o">=</span><span class="n">sn</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span>               <span class="c1"># forward block score per reaction</span>
+          <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">divide</span><span class="p">(</span><span class="n">px_</span><span class="p">,</span> <span class="n">pn</span><span class="p">,</span> <span class="n">out</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">px_</span><span class="p">),</span> <span class="n">where</span><span class="o">=</span><span class="n">pn</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">))</span>
+    <span class="n">entry</span> <span class="o">=</span> <span class="n">ws</span><span class="o">.</span><span class="n">arc_sign</span> <span class="o">&gt;</span> <span class="mi">0</span>                                                     <span class="c1"># metabolite -&gt; reaction direction</span>
+    <span class="n">score</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">side</span><span class="p">[</span><span class="n">ws</span><span class="o">.</span><span class="n">arc_edge</span><span class="p">],</span> <span class="n">vf</span><span class="p">[</span><span class="n">er</span><span class="p">[</span><span class="n">ws</span><span class="o">.</span><span class="n">arc_edge</span><span class="p">]],</span> <span class="o">-</span><span class="n">vf</span><span class="p">[</span><span class="n">er</span><span class="p">[</span><span class="n">ws</span><span class="o">.</span><span class="n">arc_edge</span><span class="p">]])</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">entry</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="o">-</span><span class="n">beta</span> <span class="o">*</span> <span class="n">score</span><span class="p">,</span> <span class="o">-</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)),</span> <span class="mf">1.0</span><span class="p">)</span>
+    <span class="n">W</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">bincount</span><span class="p">(</span><span class="n">ws</span><span class="o">.</span><span class="n">arc_u</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="n">w</span><span class="p">,</span> <span class="n">minlength</span><span class="o">=</span><span class="n">ws</span><span class="o">.</span><span class="n">n_states</span><span class="p">)</span>
+    <span class="n">live</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">ws</span><span class="o">.</span><span class="n">n_states</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span>
+    <span class="n">live</span><span class="p">[</span><span class="n">prep</span><span class="o">.</span><span class="n">live_idx</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">q</span> <span class="o">=</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">prep</span><span class="o">.</span><span class="n">absorb</span><span class="p">[</span><span class="n">prep</span><span class="o">.</span><span class="n">au</span><span class="p">])</span> <span class="o">*</span> <span class="n">w</span><span class="p">[</span><span class="n">live</span><span class="p">[</span><span class="n">ws</span><span class="o">.</span><span class="n">arc_u</span><span class="p">]</span> <span class="o">&amp;</span> <span class="n">live</span><span class="p">[</span><span class="n">ws</span><span class="o">.</span><span class="n">arc_v</span><span class="p">]]</span> <span class="o">/</span> <span class="n">W</span><span class="p">[</span><span class="n">prep</span><span class="o">.</span><span class="n">au</span><span class="p">]</span>
+    <span class="n">nl</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">prep</span><span class="o">.</span><span class="n">live_idx</span><span class="p">)</span>
+    <span class="n">h</span><span class="p">,</span> <span class="n">lu</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">ws</span><span class="o">.</span><span class="n">n_states</span><span class="p">),</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">nl</span><span class="p">:</span>
+        <span class="n">Q</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csc_matrix</span><span class="p">((</span><span class="n">q</span><span class="p">,</span> <span class="p">(</span><span class="n">prep</span><span class="o">.</span><span class="n">pos</span><span class="p">[</span><span class="n">prep</span><span class="o">.</span><span class="n">au</span><span class="p">],</span> <span class="n">prep</span><span class="o">.</span><span class="n">pos</span><span class="p">[</span><span class="n">prep</span><span class="o">.</span><span class="n">av</span><span class="p">])),</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">nl</span><span class="p">,</span> <span class="n">nl</span><span class="p">))</span>
+        <span class="n">lu</span> <span class="o">=</span> <span class="n">splu</span><span class="p">((</span><span class="n">sp</span><span class="o">.</span><span class="n">identity</span><span class="p">(</span><span class="n">nl</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"csc"</span><span class="p">)</span> <span class="o">-</span> <span class="n">Q</span><span class="p">)</span><span class="o">.</span><span class="n">tocsc</span><span class="p">())</span>
+        <span class="n">h</span><span class="p">[</span><span class="n">prep</span><span class="o">.</span><span class="n">live_idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">lu</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">prep</span><span class="o">.</span><span class="n">absorb</span><span class="p">[</span><span class="n">prep</span><span class="o">.</span><span class="n">live_idx</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">dataclasses</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">prep</span><span class="p">,</span> <span class="n">q</span><span class="o">=</span><span class="n">q</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="n">h</span><span class="p">,</span> <span class="n">lu</span><span class="o">=</span><span class="n">lu</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="reaction_block">
+<a class="viewcode-back" href="../../developer_guide/api/blend.html#metaboenrich.blend.reaction_block">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">reaction_block</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">sides</span><span class="p">,</span> <span class="n">measured</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""{reaction node: block score} for every reaction node with a positive score.</span>
+<span class="sd">    measured: measured metabolite nodes (default: those with a block value)."""</span>
+    <span class="n">meas</span> <span class="o">=</span> <span class="n">_measured</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">measured</span><span class="p">)</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">r</span><span class="p">,</span> <span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">rev</span><span class="p">)</span> <span class="ow">in</span> <span class="n">sides</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">v</span> <span class="o">=</span> <span class="n">side_mean</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">meas</span><span class="p">)</span> <span class="o">-</span> <span class="n">side_mean</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">meas</span><span class="p">)</span>
+        <span class="n">v</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">if</span> <span class="n">rev</span> <span class="k">else</span> <span class="n">v</span>
+        <span class="k">if</span> <span class="n">v</span> <span class="o">&gt;</span> <span class="mf">1e-12</span><span class="p">:</span>
+            <span class="n">out</span><span class="p">[</span><span class="n">r</span><span class="p">]</span> <span class="o">=</span> <span class="n">v</span>
+    <span class="k">return</span> <span class="n">out</span></div>
+
+
+
+<div class="viewcode-block" id="gene_block">
+<a class="viewcode-back" href="../../developer_guide/api/blend.html#metaboenrich.blend.gene_block">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">gene_block</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">sides</span><span class="p">,</span> <span class="n">graph</span><span class="p">,</span> <span class="n">universe</span><span class="p">,</span> <span class="n">measured</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""pd.Series over `universe`: each gene's best reaction block score (0 if none)."""</span>
+    <span class="n">best</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">r</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">reaction_block</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">sides</span><span class="p">,</span> <span class="n">measured</span><span class="p">)</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">graph</span><span class="o">.</span><span class="n">reaction_genes</span><span class="p">[</span><span class="n">r</span><span class="p">]:</span>
+            <span class="n">best</span><span class="p">[</span><span class="n">g</span><span class="p">]</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">best</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="n">v</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">({</span><span class="n">g</span><span class="p">:</span> <span class="n">best</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">universe</span><span class="p">},</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="boost">
+<a class="viewcode-back" href="../../developer_guide/api/blend.html#metaboenrich.blend.boost">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">boost</span><span class="p">(</span><span class="n">walk_rank</span><span class="p">,</span> <span class="n">block</span><span class="p">,</span> <span class="n">lam</span><span class="o">=</span><span class="n">LAMBDA</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Boost scores and ranks. walk_rank: pd.Series of the walk's gene ranks over the universe (1 = best,</span>
+<span class="sd">    unscored genes tied at the bottom); block: gene block scores on the same index.</span>
+<span class="sd">    Returns a DataFrame with position, block score, boost score and boost rank (1 = best, ties averaged)."""</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">walk_rank</span><span class="p">)</span>
+    <span class="n">block</span> <span class="o">=</span> <span class="n">block</span><span class="o">.</span><span class="n">reindex</span><span class="p">(</span><span class="n">walk_rank</span><span class="o">.</span><span class="n">index</span><span class="p">)</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+    <span class="n">position</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">-</span> <span class="p">(</span><span class="n">walk_rank</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span> <span class="o">-</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">/</span> <span class="n">n</span>
+    <span class="n">score</span> <span class="o">=</span> <span class="n">position</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">+</span> <span class="n">lam</span> <span class="o">*</span> <span class="n">block</span><span class="p">)</span>
+    <span class="n">rank</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">rankdata</span><span class="p">(</span><span class="o">-</span><span class="n">score</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"average"</span><span class="p">),</span> <span class="n">index</span><span class="o">=</span><span class="n">walk_rank</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"walk_rank"</span><span class="p">:</span> <span class="n">walk_rank</span><span class="p">,</span> <span class="s2">"position"</span><span class="p">:</span> <span class="n">position</span><span class="p">,</span> <span class="s2">"block_score"</span><span class="p">:</span> <span class="n">block</span><span class="p">,</span>
+                         <span class="s2">"boost_score"</span><span class="p">:</span> <span class="n">score</span><span class="p">,</span> <span class="s2">"boost_rank"</span><span class="p">:</span> <span class="n">rank</span><span class="p">})</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, The MetaboCatalyst team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+<div class="rst-versions mc-versions" data-toggle="rst-versions" role="note" aria-label="Versions" hidden>
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    <span class="mc-versions-label">MetaboCatalyst</span>
+    <span class="mc-versions-current">v: dev</span>
+    <span class="fa fa-caret-down"></span>
+  </span>
+  <div class="rst-other-versions">
+    <dl class="mc-versions-list">
+      <dt>Versions</dt>
+    </dl>
+    <dl>
+      <dt>On GitHub</dt>
+      <dd><a href="https://github.com/joreynajr/Metaboenrich-Currency-Gene-Predictor">Repository</a></dd>
+      <dd><a href="https://github.com/joreynajr/Metaboenrich-Currency-Gene-Predictor/issues">Issues</a></dd>
+    </dl>
+  </div>
+</div><script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

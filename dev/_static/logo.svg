@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="64" viewBox="0 0 240 64" role="img" aria-label="MetaboCatalyst">
+  <g fill="none" stroke="#6fd3c0" stroke-width="3" stroke-linecap="round">
+    <path d="M10 44 L24 20 L38 44 L52 20"/>
+  </g>
+  <g fill="#ffffff">
+    <circle cx="10" cy="44" r="5"/>
+    <circle cx="24" cy="20" r="5"/>
+    <circle cx="38" cy="44" r="5"/>
+    <circle cx="52" cy="20" r="5" fill="#6fd3c0"/>
+  </g>
+  <text x="66" y="40" font-family="Montserrat, 'Open Sans', Arial, sans-serif" font-size="21" font-weight="700" fill="#ffffff">Metabo<tspan fill="#6fd3c0">Catalyst</tspan></text>
+</svg>

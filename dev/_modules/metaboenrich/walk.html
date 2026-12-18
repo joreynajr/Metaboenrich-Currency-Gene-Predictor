@@ -1,0 +1,679 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>metaboenrich.walk &mdash; MetaboCatalyst documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/godot_like.css?v=5d4fd522" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.svg"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=130a53a1"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=fecb921e"></script>
+      <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+      <script src="../../_static/js/version_switcher.js?v=e8226c80"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="author" title="About these documents" href="../../about.html" />
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+   
+  <meta name="docs-version" content="dev">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Open+Sans:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+  <script>
+    /* Apply the saved light/dark choice before the page paints, so there is no flash. */
+    (function () {
+      try {
+        var t = localStorage.getItem("mc-theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html">
+            
+              <img src="../../_static/logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Get Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../get_started/index.html">Get Started</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/installation.html">Installation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../get_started/installation.html#requirements">Requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../get_started/installation.html#install">Install</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../get_started/installation.html#what-is-included">What is included</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../get_started/installation.html#check-the-installation">Check the installation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/quickstart.html">Quick start</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../get_started/quickstart.html#run-the-bundled-example">Run the bundled example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../get_started/quickstart.html#run-your-own-comparison">Run your own comparison</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../user_guide/index.html">User Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../user_guide/index.html#what-do-you-want-to-accomplish">What do you want to accomplish?</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/input_daa_table.html">Input: the DAA table</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/running.html">Running an analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/how_it_works.html">How MetaboCatalyst ranks genes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/modes.html">Other modes: current flow and the plain walk</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/outputs.html">Outputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/cytoscape.html">Viewing results in Cytoscape</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/network.html">The network</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/limitations.html">Known limitations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/versioning_and_upgrading.html">Versioning and upgrading</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Contributor Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contributor_guide/index.html">Contributor Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../contributor_guide/dev_setup.html">Development setup</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../contributor_guide/dev_setup.html#repository-layout">Repository layout</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../contributor_guide/testing.html">Testing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../contributor_guide/testing.html#the-network-snapshot">The network snapshot</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../contributor_guide/writing_docs.html">Writing documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../contributor_guide/writing_docs.html#build-it-locally">Build it locally</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../contributor_guide/writing_docs.html#where-things-are">Where things are</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../contributor_guide/writing_docs.html#conventions">Conventions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../contributor_guide/writing_docs.html#how-publishing-works">How publishing works</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../contributor_guide/release_process.html">Release process</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Developer Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../developer_guide/index.html">Developer Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../developer_guide/cli.html">Command-line reference</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/cli.html#metaboenrich.__main__-build_parser-named-arguments">Named Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer_guide/python_usage.html">Running from Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer_guide/api/index.html">Python API</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/api/daa.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.daa</span></code>: DAA loading and identifier mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/api/gem.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.gem</span></code>: Human-GEM: SBML parser and pinned download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/api/network.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.network</span></code>: Network construction and currency rules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/api/blend.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.blend</span></code>: Enzyme Function Score, steering and combination (–mode boost)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/api/walk.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.walk</span></code>: Absorbing random walk</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/api/flow.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.flow</span></code>: Kirchhoff–Ohm current flow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/api/scoring.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.scoring</span></code>: Result tables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/api/cytoscape.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.cytoscape</span></code>: GraphML export for Cytoscape</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer_guide/data_files.html">Data files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/data_files.html#data-included-in-the-repository"><code class="docutils literal notranslate"><span class="pre">data/</span></code> (included in the repository)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/data_files.html#network-the-locked-role-based-network"><code class="docutils literal notranslate"><span class="pre">network/</span></code>: the locked role-based network</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/data_files.html#metaboenrich-reaction-edits-tsv-model-corrections"><code class="docutils literal notranslate"><span class="pre">metaboenrich/reaction_edits.tsv</span></code>: model corrections</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/data_files.html#currency-lists">Currency lists</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Project</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../roadmap.html">Roadmap</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../roadmap.html#next">Next</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../roadmap.html#later">Later</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../roadmap.html#completed">Completed</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../releases.html">Releases</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../releases.html#in-development">0.2.0 (in development)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../releases.html#id1">0.1.1 (2026-09-28)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../releases.html#id2">0.1.0 (2026-09-28)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../about.html">About Us</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../about.html#team">Team</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../about.html#how-to-cite">How to cite</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../about.html#license">License</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../about.html#contact">Contact</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">MetaboCatalyst</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">metaboenrich.walk</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for metaboenrich.walk</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Absorbing random walk from sources to targets on the directed</span>
+<span class="sd">metabolite-reaction graph (experimental; an alternative to protocol §2.3).</span>
+
+<span class="sd">Walkers start at the sources and step along reaction directions only:</span>
+<span class="sd">substrate -&gt; reaction -&gt; product for a forward reaction, the reverse for a</span>
+<span class="sd">backward one. A reversible reaction is split into a forward and a backward</span>
+<span class="sd">state, so a walker that enters through a substrate can only leave through a</span>
+<span class="sd">product. A walker may not undo the step it just took (forward through a</span>
+<span class="sd">reaction, then straight back through its backward state), which would</span>
+<span class="sd">otherwise let it hop between co-substrates in two steps. To enforce that, a</span>
+<span class="sd">walker on a metabolite remembers which reaction state it arrived from.</span>
+
+<span class="sd">The targets absorb walkers. The DAA enters in two places:</span>
+
+<span class="sd">* hook 1, start weights: walkers are released at source s in proportion to</span>
+<span class="sd">  phi_s = |log2FC_s|</span>
+<span class="sd">* hook 2, partial absorption (optional, kappa): a walker arriving at target t</span>
+<span class="sd">  is absorbed with probability a_t = 1 - exp(-kappa * phi_t) and otherwise</span>
+<span class="sd">  walks on, so a large change catches nearly everything and a mild one lets</span>
+<span class="sd">  walkers through to targets further along. kappa=None absorbs every walker.</span>
+
+<span class="sd">A walker with no way out (a dead end) leaks: it is lost. Scores use only</span>
+<span class="sd">walks that reach a target. This is the Doob h-transform: with h(u) the</span>
+<span class="sd">probability that a walk from state u is absorbed at a target, the expected</span>
+<span class="sd">traffic of successful walks over the arc u -&gt; v, for walks from s, is</span>
+
+<span class="sd">    n_s(u) Q_uv h(v) / h(s),   where n_s = (I - Q)^-T e_s</span>
+
+<span class="sd">(Q: transitions between transient states, with the rows of target arrival</span>
+<span class="sd">states scaled by 1 - a_t). One sparse LU of I - Q gives h and every n_s. Arc</span>
+<span class="sd">traffic is folded back onto the original metabolite-reaction edges as net</span>
+<span class="sd">flow, and a node's throughput is half the summed |net flow| on its edges, as</span>
+<span class="sd">in flow.py.</span>
+
+<span class="sd">Per source s, the conditioned walk is one unit of flow from s to the targets.</span>
+<span class="sd">Scores average these per-source flows, weighting source s by phi_s * h(s):</span>
+<span class="sd">its share of all released walkers that reach a target. Bottleneck is the</span>
+<span class="sd">largest per-source throughput. Directed cycles (all-irreversible loops) can</span>
+<span class="sd">carry circulating flow, so throughput can exceed 1, unlike in current flow.</span>
+<span class="sd">"""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">deque</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">scipy.sparse</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sp</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.sparse.linalg</span><span class="w"> </span><span class="kn">import</span> <span class="n">splu</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.flow</span><span class="w"> </span><span class="kn">import</span> <span class="n">FlowResult</span>
+
+<span class="n">ANY</span> <span class="o">=</span> <span class="o">-</span><span class="mi">2</span>   <span class="c1"># stands in for "any target" / "any source" in excluded rows</span>
+<span class="n">_EPS</span> <span class="o">=</span> <span class="mf">1e-12</span>
+
+
+<div class="viewcode-block" id="WalkStates">
+<a class="viewcode-back" href="../../developer_guide/api/walk.html#metaboenrich.walk.WalkStates">[docs]</a>
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">WalkStates</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""State space of the walk. States 0..graph.n-1 are the graph's nodes: a</span>
+<span class="sd">    metabolite's state is where walkers start, a reaction's state is one of</span>
+<span class="sd">    its directions. Then come the second directions of reversible reactions,</span>
+<span class="sd">    then one arrival state per (reaction direction -&gt; metabolite) step."""</span>
+    <span class="n">n_states</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">node</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>        <span class="c1"># graph node of each state</span>
+    <span class="n">arrival</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>     <span class="c1"># bool: state = "on metabolite node[i], just arrived from a reaction"</span>
+    <span class="n">arc_u</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>       <span class="c1"># walk arcs u -&gt; v ...</span>
+    <span class="n">arc_v</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="n">arc_edge</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>    <span class="c1"># ... the graph edge each arc runs along</span>
+    <span class="n">arc_sign</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>    <span class="c1"># +1 metabolite -&gt; reaction, -1 reaction -&gt; metabolite</span></div>
+
+
+
+<div class="viewcode-block" id="walk_states">
+<a class="viewcode-back" href="../../developer_guide/api/walk.html#metaboenrich.walk.walk_states">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">walk_states</span><span class="p">(</span><span class="n">graph</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Build the walk's state space. Reaction directions come from graph.arcs</span>
+<span class="sd">    read against graph.edge_side."""</span>
+    <span class="n">arcset</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">tuple</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">graph</span><span class="o">.</span><span class="n">arcs</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">()))</span>
+    <span class="n">edges</span> <span class="o">=</span> <span class="n">graph</span><span class="o">.</span><span class="n">edges</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+    <span class="n">fwd</span><span class="p">,</span> <span class="n">bwd</span> <span class="o">=</span> <span class="p">{},</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">r</span><span class="p">),</span> <span class="n">side</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">edges</span><span class="p">,</span> <span class="n">graph</span><span class="o">.</span><span class="n">edge_side</span><span class="p">):</span>
+        <span class="n">into</span><span class="p">,</span> <span class="n">out</span> <span class="o">=</span> <span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">r</span><span class="p">)</span> <span class="ow">in</span> <span class="n">arcset</span><span class="p">,</span> <span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">m</span><span class="p">)</span> <span class="ow">in</span> <span class="n">arcset</span>
+        <span class="k">if</span> <span class="n">side</span> <span class="o">==</span> <span class="s2">"product"</span><span class="p">:</span>
+            <span class="n">into</span><span class="p">,</span> <span class="n">out</span> <span class="o">=</span> <span class="n">out</span><span class="p">,</span> <span class="n">into</span>          <span class="c1"># leaving the reaction towards a product is the forward step</span>
+        <span class="n">fwd</span><span class="p">[</span><span class="n">r</span><span class="p">]</span> <span class="o">=</span> <span class="n">fwd</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span> <span class="ow">or</span> <span class="n">into</span>
+        <span class="n">bwd</span><span class="p">[</span><span class="n">r</span><span class="p">]</span> <span class="o">=</span> <span class="n">bwd</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span> <span class="ow">or</span> <span class="n">out</span>
+
+    <span class="n">node</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">graph</span><span class="o">.</span><span class="n">n</span><span class="p">))</span>
+    <span class="n">fstate</span><span class="p">,</span> <span class="n">bstate</span><span class="p">,</span> <span class="n">opposite</span> <span class="o">=</span> <span class="p">{},</span> <span class="p">{},</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">fwd</span><span class="p">)</span> <span class="o">|</span> <span class="nb">set</span><span class="p">(</span><span class="n">bwd</span><span class="p">)):</span>
+        <span class="k">if</span> <span class="n">fwd</span><span class="p">[</span><span class="n">r</span><span class="p">]:</span>
+            <span class="n">fstate</span><span class="p">[</span><span class="n">r</span><span class="p">]</span> <span class="o">=</span> <span class="n">r</span>
+        <span class="k">if</span> <span class="n">bwd</span><span class="p">[</span><span class="n">r</span><span class="p">]:</span>
+            <span class="n">bstate</span><span class="p">[</span><span class="n">r</span><span class="p">]</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">node</span><span class="p">)</span> <span class="k">if</span> <span class="n">fwd</span><span class="p">[</span><span class="n">r</span><span class="p">]</span> <span class="k">else</span> <span class="n">r</span>
+            <span class="k">if</span> <span class="n">fwd</span><span class="p">[</span><span class="n">r</span><span class="p">]:</span>
+                <span class="n">node</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">r</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">fwd</span><span class="p">[</span><span class="n">r</span><span class="p">]</span> <span class="ow">and</span> <span class="n">bwd</span><span class="p">[</span><span class="n">r</span><span class="p">]:</span>
+            <span class="n">opposite</span><span class="p">[</span><span class="n">fstate</span><span class="p">[</span><span class="n">r</span><span class="p">]],</span> <span class="n">opposite</span><span class="p">[</span><span class="n">bstate</span><span class="p">[</span><span class="n">r</span><span class="p">]]</span> <span class="o">=</span> <span class="n">bstate</span><span class="p">[</span><span class="n">r</span><span class="p">],</span> <span class="n">fstate</span><span class="p">[</span><span class="n">r</span><span class="p">]</span>
+
+    <span class="n">inputs</span> <span class="o">=</span> <span class="p">{}</span>    <span class="c1"># metabolite -&gt; [(direction state it feeds, edge)]</span>
+    <span class="n">outputs</span> <span class="o">=</span> <span class="p">{}</span>   <span class="c1"># direction state -&gt; [(metabolite it makes, edge)]</span>
+    <span class="k">for</span> <span class="n">e</span><span class="p">,</span> <span class="p">((</span><span class="n">m</span><span class="p">,</span> <span class="n">r</span><span class="p">),</span> <span class="n">side</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">edges</span><span class="p">,</span> <span class="n">graph</span><span class="o">.</span><span class="n">edge_side</span><span class="p">)):</span>
+        <span class="c1"># forward: substrates in, products out; backward: the other way round</span>
+        <span class="k">for</span> <span class="n">d</span><span class="p">,</span> <span class="n">is_input</span> <span class="ow">in</span> <span class="p">((</span><span class="n">fstate</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">r</span><span class="p">),</span> <span class="n">side</span> <span class="o">!=</span> <span class="s2">"product"</span><span class="p">),</span> <span class="p">(</span><span class="n">bstate</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">r</span><span class="p">),</span> <span class="n">side</span> <span class="o">==</span> <span class="s2">"product"</span><span class="p">)):</span>
+            <span class="k">if</span> <span class="n">d</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="k">if</span> <span class="n">is_input</span><span class="p">:</span>
+                <span class="n">inputs</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="p">[])</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">d</span><span class="p">,</span> <span class="n">e</span><span class="p">))</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">outputs</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="p">[])</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">m</span><span class="p">,</span> <span class="n">e</span><span class="p">))</span>
+
+    <span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">ae</span><span class="p">,</span> <span class="n">sg</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">m</span><span class="p">,</span> <span class="n">ins</span> <span class="ow">in</span> <span class="n">inputs</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>       <span class="c1"># start state: any reaction the metabolite feeds</span>
+        <span class="k">for</span> <span class="n">d</span><span class="p">,</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">ins</span><span class="p">:</span>
+            <span class="n">u</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">m</span><span class="p">);</span> <span class="n">v</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">d</span><span class="p">);</span> <span class="n">ae</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">e</span><span class="p">);</span> <span class="n">sg</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>
+    <span class="n">arrival</span> <span class="o">=</span> <span class="p">[</span><span class="kc">False</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">d</span><span class="p">,</span> <span class="n">outs</span> <span class="ow">in</span> <span class="n">outputs</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">for</span> <span class="n">m</span><span class="p">,</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">outs</span><span class="p">:</span>
+            <span class="n">a</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+            <span class="n">node</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+            <span class="n">arrival</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+            <span class="n">u</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">d</span><span class="p">);</span> <span class="n">v</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">a</span><span class="p">);</span> <span class="n">ae</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">e</span><span class="p">);</span> <span class="n">sg</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="o">-</span><span class="mf">1.0</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">d2</span><span class="p">,</span> <span class="n">e2</span> <span class="ow">in</span> <span class="n">inputs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="p">[]):</span>
+                <span class="k">if</span> <span class="n">d2</span> <span class="o">!=</span> <span class="n">opposite</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">d</span><span class="p">):</span>   <span class="c1"># no immediate reversal</span>
+                    <span class="n">u</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">a</span><span class="p">);</span> <span class="n">v</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">d2</span><span class="p">);</span> <span class="n">ae</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">e2</span><span class="p">);</span> <span class="n">sg</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">WalkStates</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">node</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">node</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">arrival</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">),</span>
+                      <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">ae</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">sg</span><span class="p">))</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_can_reach</span><span class="p">(</span><span class="n">n_states</span><span class="p">,</span> <span class="n">arc_u</span><span class="p">,</span> <span class="n">arc_v</span><span class="p">,</span> <span class="n">goals</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Boolean mask of states from which some state in `goals` is reachable."""</span>
+    <span class="n">pred</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_matrix</span><span class="p">((</span><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">arc_u</span><span class="p">)),</span> <span class="p">(</span><span class="n">arc_v</span><span class="p">,</span> <span class="n">arc_u</span><span class="p">)),</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">n_states</span><span class="p">,</span> <span class="n">n_states</span><span class="p">))</span>
+    <span class="n">seen</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n_states</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+    <span class="n">seen</span><span class="p">[</span><span class="n">goals</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">queue</span> <span class="o">=</span> <span class="n">deque</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">g</span><span class="p">)</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">goals</span><span class="p">)</span>
+    <span class="k">while</span> <span class="n">queue</span><span class="p">:</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">queue</span><span class="o">.</span><span class="n">popleft</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">pred</span><span class="o">.</span><span class="n">indices</span><span class="p">[</span><span class="n">pred</span><span class="o">.</span><span class="n">indptr</span><span class="p">[</span><span class="n">x</span><span class="p">]:</span><span class="n">pred</span><span class="o">.</span><span class="n">indptr</span><span class="p">[</span><span class="n">x</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]]:</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">seen</span><span class="p">[</span><span class="n">p</span><span class="p">]:</span>
+                <span class="n">seen</span><span class="p">[</span><span class="n">p</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+                <span class="n">queue</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">seen</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_distance</span><span class="p">(</span><span class="n">n_states</span><span class="p">,</span> <span class="n">arc_u</span><span class="p">,</span> <span class="n">arc_v</span><span class="p">,</span> <span class="n">goals</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Fewest walk steps from each state to a state in `goals` (inf if none)."""</span>
+    <span class="n">pred</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_matrix</span><span class="p">((</span><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">arc_u</span><span class="p">)),</span> <span class="p">(</span><span class="n">arc_v</span><span class="p">,</span> <span class="n">arc_u</span><span class="p">)),</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">n_states</span><span class="p">,</span> <span class="n">n_states</span><span class="p">))</span>
+    <span class="n">dist</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">n_states</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">)</span>
+    <span class="n">dist</span><span class="p">[</span><span class="n">goals</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">queue</span> <span class="o">=</span> <span class="n">deque</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">g</span><span class="p">)</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">goals</span><span class="p">)</span>
+    <span class="k">while</span> <span class="n">queue</span><span class="p">:</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">queue</span><span class="o">.</span><span class="n">popleft</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">pred</span><span class="o">.</span><span class="n">indices</span><span class="p">[</span><span class="n">pred</span><span class="o">.</span><span class="n">indptr</span><span class="p">[</span><span class="n">x</span><span class="p">]:</span><span class="n">pred</span><span class="o">.</span><span class="n">indptr</span><span class="p">[</span><span class="n">x</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]]:</span>
+            <span class="k">if</span> <span class="n">dist</span><span class="p">[</span><span class="n">p</span><span class="p">]</span> <span class="o">==</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">:</span>
+                <span class="n">dist</span><span class="p">[</span><span class="n">p</span><span class="p">]</span> <span class="o">=</span> <span class="n">dist</span><span class="p">[</span><span class="n">x</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span>
+                <span class="n">queue</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">dist</span>
+
+
+<div class="viewcode-block" id="WalkPrep">
+<a class="viewcode-back" href="../../developer_guide/api/walk.html#metaboenrich.walk.WalkPrep">[docs]</a>
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">WalkPrep</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Everything absorbing_walk computes from the graph and the targets alone</span>
+<span class="sd">    (prepare_walk). One LU of I - Q per target set; any number of source sets</span>
+<span class="sd">    can then reuse it."""</span>
+    <span class="n">ws</span><span class="p">:</span> <span class="n">WalkStates</span>
+    <span class="n">targets</span><span class="p">:</span> <span class="nb">list</span>
+    <span class="n">absorb</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>      <span class="c1"># absorption probability per state</span>
+    <span class="n">tgt_states</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="n">live_idx</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="n">pos</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="n">au</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>          <span class="c1"># live arcs</span>
+    <span class="n">av</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="n">ae</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="n">asg</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="n">q</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="n">h</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>           <span class="c1"># probability of reaching a target, per state</span>
+    <span class="n">lu</span><span class="p">:</span> <span class="nb">object</span>
+    <span class="n">absB_T</span><span class="p">:</span> <span class="nb">object</span>
+    <span class="n">M</span><span class="p">:</span> <span class="nb">object</span>
+    <span class="n">S_fwd</span><span class="p">:</span> <span class="nb">object</span>
+    <span class="n">G</span><span class="p">:</span> <span class="nb">object</span>
+    <span class="n">k_of</span><span class="p">:</span> <span class="nb">dict</span>
+    <span class="n">leak</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">shortest</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span></div>
+
+
+
+<div class="viewcode-block" id="prepare_walk">
+<a class="viewcode-back" href="../../developer_guide/api/walk.html#metaboenrich.walk.prepare_walk">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">prepare_walk</span><span class="p">(</span><span class="n">graph</span><span class="p">,</span> <span class="n">targets</span><span class="p">,</span> <span class="n">absorb_p</span><span class="p">,</span> <span class="n">ws</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">leak</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">shortest</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The target side of the walk: absorption, live states, the LU of I - Q</span>
+<span class="sd">    and h. absorb_p: {target: absorption probability}. ws: walk_states(graph),</span>
+<span class="sd">    passed in to reuse it across target sets. leak: probability a walker is</span>
+<span class="sd">    lost at each step (D36), so long routes carry less than short ones.</span>
+<span class="sd">    shortest: walkers only take steps one closer to the nearest absorbing</span>
+<span class="sd">    target (D40); a walker passing a partially absorbing target is lost."""</span>
+    <span class="n">targets</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">targets</span><span class="p">)</span>
+    <span class="n">n</span><span class="p">,</span> <span class="n">m_edges</span> <span class="o">=</span> <span class="n">graph</span><span class="o">.</span><span class="n">n</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">graph</span><span class="o">.</span><span class="n">edges</span><span class="p">)</span>
+    <span class="n">ws</span> <span class="o">=</span> <span class="n">ws</span> <span class="k">if</span> <span class="n">ws</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">walk_states</span><span class="p">(</span><span class="n">graph</span><span class="p">)</span>
+    <span class="n">k_of</span> <span class="o">=</span> <span class="p">{</span><span class="n">t</span><span class="p">:</span> <span class="n">k</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">targets</span><span class="p">)}</span>
+    <span class="n">absorb</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">ws</span><span class="o">.</span><span class="n">n_states</span><span class="p">)</span>
+    <span class="n">tgt_states</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">ws</span><span class="o">.</span><span class="n">arrival</span> <span class="o">&amp;</span> <span class="n">np</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">ws</span><span class="o">.</span><span class="n">node</span><span class="p">,</span> <span class="n">targets</span><span class="p">))</span>
+    <span class="n">absorb</span><span class="p">[</span><span class="n">tgt_states</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">absorb_p</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">ws</span><span class="o">.</span><span class="n">node</span><span class="p">[</span><span class="n">tgt_states</span><span class="p">]]</span>
+    <span class="n">goals</span> <span class="o">=</span> <span class="n">tgt_states</span><span class="p">[</span><span class="n">absorb</span><span class="p">[</span><span class="n">tgt_states</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">shortest</span><span class="p">:</span>
+        <span class="n">dist</span> <span class="o">=</span> <span class="n">_distance</span><span class="p">(</span><span class="n">ws</span><span class="o">.</span><span class="n">n_states</span><span class="p">,</span> <span class="n">ws</span><span class="o">.</span><span class="n">arc_u</span><span class="p">,</span> <span class="n">ws</span><span class="o">.</span><span class="n">arc_v</span><span class="p">,</span> <span class="n">goals</span><span class="p">)</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">goals</span><span class="p">)</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">ws</span><span class="o">.</span><span class="n">n_states</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">)</span>
+        <span class="n">live</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">dist</span><span class="p">)</span>
+        <span class="n">keep</span> <span class="o">=</span> <span class="n">live</span><span class="p">[</span><span class="n">ws</span><span class="o">.</span><span class="n">arc_u</span><span class="p">]</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">dist</span><span class="p">[</span><span class="n">ws</span><span class="o">.</span><span class="n">arc_v</span><span class="p">]</span> <span class="o">==</span> <span class="n">dist</span><span class="p">[</span><span class="n">ws</span><span class="o">.</span><span class="n">arc_u</span><span class="p">]</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="n">outdeg</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">bincount</span><span class="p">(</span><span class="n">ws</span><span class="o">.</span><span class="n">arc_u</span><span class="p">[</span><span class="n">keep</span><span class="p">],</span> <span class="n">minlength</span><span class="o">=</span><span class="n">ws</span><span class="o">.</span><span class="n">n_states</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">live</span> <span class="o">=</span> <span class="n">_can_reach</span><span class="p">(</span><span class="n">ws</span><span class="o">.</span><span class="n">n_states</span><span class="p">,</span> <span class="n">ws</span><span class="o">.</span><span class="n">arc_u</span><span class="p">,</span> <span class="n">ws</span><span class="o">.</span><span class="n">arc_v</span><span class="p">,</span> <span class="n">goals</span><span class="p">)</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">goals</span><span class="p">)</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">ws</span><span class="o">.</span><span class="n">n_states</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span>
+        <span class="n">outdeg</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">bincount</span><span class="p">(</span><span class="n">ws</span><span class="o">.</span><span class="n">arc_u</span><span class="p">,</span> <span class="n">minlength</span><span class="o">=</span><span class="n">ws</span><span class="o">.</span><span class="n">n_states</span><span class="p">)</span>
+        <span class="n">keep</span> <span class="o">=</span> <span class="n">live</span><span class="p">[</span><span class="n">ws</span><span class="o">.</span><span class="n">arc_u</span><span class="p">]</span> <span class="o">&amp;</span> <span class="n">live</span><span class="p">[</span><span class="n">ws</span><span class="o">.</span><span class="n">arc_v</span><span class="p">]</span>
+    <span class="n">au</span><span class="p">,</span> <span class="n">av</span><span class="p">,</span> <span class="n">ae</span><span class="p">,</span> <span class="n">asg</span> <span class="o">=</span> <span class="n">ws</span><span class="o">.</span><span class="n">arc_u</span><span class="p">[</span><span class="n">keep</span><span class="p">],</span> <span class="n">ws</span><span class="o">.</span><span class="n">arc_v</span><span class="p">[</span><span class="n">keep</span><span class="p">],</span> <span class="n">ws</span><span class="o">.</span><span class="n">arc_edge</span><span class="p">[</span><span class="n">keep</span><span class="p">],</span> <span class="n">ws</span><span class="o">.</span><span class="n">arc_sign</span><span class="p">[</span><span class="n">keep</span><span class="p">]</span>
+    <span class="n">q</span> <span class="o">=</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">leak</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">absorb</span><span class="p">[</span><span class="n">au</span><span class="p">])</span> <span class="o">/</span> <span class="n">outdeg</span><span class="p">[</span><span class="n">au</span><span class="p">]</span>        <span class="c1"># Q_uv on live arcs</span>
+
+    <span class="n">live_idx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">live</span><span class="p">)</span>
+    <span class="n">pos</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">ws</span><span class="o">.</span><span class="n">n_states</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">pos</span><span class="p">[</span><span class="n">live_idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">live_idx</span><span class="p">))</span>
+    <span class="n">h</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">ws</span><span class="o">.</span><span class="n">n_states</span><span class="p">)</span>
+    <span class="n">lu</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">live_idx</span><span class="p">):</span>
+        <span class="n">Q</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csc_matrix</span><span class="p">((</span><span class="n">q</span><span class="p">,</span> <span class="p">(</span><span class="n">pos</span><span class="p">[</span><span class="n">au</span><span class="p">],</span> <span class="n">pos</span><span class="p">[</span><span class="n">av</span><span class="p">])),</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">live_idx</span><span class="p">),)</span> <span class="o">*</span> <span class="mi">2</span><span class="p">)</span>
+        <span class="n">lu</span> <span class="o">=</span> <span class="n">splu</span><span class="p">((</span><span class="n">sp</span><span class="o">.</span><span class="n">identity</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">live_idx</span><span class="p">),</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"csc"</span><span class="p">)</span> <span class="o">-</span> <span class="n">Q</span><span class="p">)</span><span class="o">.</span><span class="n">tocsc</span><span class="p">())</span>
+        <span class="n">h</span><span class="p">[</span><span class="n">live_idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">lu</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">absorb</span><span class="p">[</span><span class="n">live_idx</span><span class="p">])</span>
+
+    <span class="n">absB_T</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">graph</span><span class="o">.</span><span class="n">incidence</span><span class="p">())</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">tocsr</span><span class="p">()</span>                 <span class="c1"># node x edge</span>
+    <span class="n">M</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_matrix</span><span class="p">((</span><span class="n">asg</span><span class="p">,</span> <span class="p">(</span><span class="n">ae</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">ae</span><span class="p">)))),</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">m_edges</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">ae</span><span class="p">)))</span>   <span class="c1"># arc -&gt; net edge flow</span>
+    <span class="n">is_sub</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">side</span> <span class="o">!=</span> <span class="s2">"product"</span> <span class="k">for</span> <span class="n">side</span> <span class="ow">in</span> <span class="n">graph</span><span class="o">.</span><span class="n">edge_side</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+    <span class="n">S_fwd</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_matrix</span><span class="p">((</span><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">is_sub</span><span class="o">.</span><span class="n">sum</span><span class="p">())),</span> <span class="p">(</span><span class="n">graph</span><span class="o">.</span><span class="n">edges</span><span class="p">[</span><span class="n">is_sub</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">is_sub</span><span class="p">))),</span>
+                          <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">m_edges</span><span class="p">))</span>                 <span class="c1"># substrate-edge net flow summed per reaction</span>
+    <span class="n">G</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_matrix</span><span class="p">((</span><span class="n">absorb</span><span class="p">[</span><span class="n">tgt_states</span><span class="p">],</span> <span class="p">([</span><span class="n">k_of</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">ws</span><span class="o">.</span><span class="n">node</span><span class="p">[</span><span class="n">tgt_states</span><span class="p">]],</span> <span class="n">tgt_states</span><span class="p">)),</span>
+                      <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">targets</span><span class="p">),</span> <span class="n">ws</span><span class="o">.</span><span class="n">n_states</span><span class="p">))</span>      <span class="c1"># absorption at each target</span>
+    <span class="k">return</span> <span class="n">WalkPrep</span><span class="p">(</span><span class="n">ws</span><span class="p">,</span> <span class="n">targets</span><span class="p">,</span> <span class="n">absorb</span><span class="p">,</span> <span class="n">tgt_states</span><span class="p">,</span> <span class="n">live_idx</span><span class="p">,</span> <span class="n">pos</span><span class="p">,</span> <span class="n">au</span><span class="p">,</span> <span class="n">av</span><span class="p">,</span> <span class="n">ae</span><span class="p">,</span> <span class="n">asg</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">lu</span><span class="p">,</span>
+                    <span class="n">absB_T</span><span class="p">,</span> <span class="n">M</span><span class="p">,</span> <span class="n">S_fwd</span><span class="p">,</span> <span class="n">G</span><span class="p">,</span> <span class="n">k_of</span><span class="p">,</span> <span class="n">leak</span><span class="p">,</span> <span class="n">shortest</span><span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_horizons</span><span class="p">(</span><span class="n">prep</span><span class="p">,</span> <span class="n">sources</span><span class="p">,</span> <span class="n">horizon</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Per source, the most walk steps a counted walker may take (D41). horizon = ("steps", L): L reactions</span>
+<span class="sd">    (2 steps each: into the reaction, out to a metabolite); ("slack", s): the source's shortest route plus s</span>
+<span class="sd">    reactions. None for a source with no route."""</span>
+    <span class="n">kind</span><span class="p">,</span> <span class="n">x</span> <span class="o">=</span> <span class="n">horizon</span>
+    <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"steps"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">{</span><span class="n">s</span><span class="p">:</span> <span class="mi">2</span> <span class="o">*</span> <span class="nb">int</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">sources</span><span class="p">}</span>
+    <span class="k">if</span> <span class="n">kind</span> <span class="o">!=</span> <span class="s2">"slack"</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">horizon</span><span class="p">)</span>
+    <span class="n">goals</span> <span class="o">=</span> <span class="n">prep</span><span class="o">.</span><span class="n">tgt_states</span><span class="p">[</span><span class="n">prep</span><span class="o">.</span><span class="n">absorb</span><span class="p">[</span><span class="n">prep</span><span class="o">.</span><span class="n">tgt_states</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">]</span>
+    <span class="n">dist</span> <span class="o">=</span> <span class="n">_distance</span><span class="p">(</span><span class="n">prep</span><span class="o">.</span><span class="n">ws</span><span class="o">.</span><span class="n">n_states</span><span class="p">,</span> <span class="n">prep</span><span class="o">.</span><span class="n">ws</span><span class="o">.</span><span class="n">arc_u</span><span class="p">,</span> <span class="n">prep</span><span class="o">.</span><span class="n">ws</span><span class="o">.</span><span class="n">arc_v</span><span class="p">,</span> <span class="n">goals</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span><span class="n">s</span><span class="p">:</span> <span class="p">(</span><span class="kc">None</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">dist</span><span class="p">[</span><span class="n">s</span><span class="p">])</span> <span class="k">else</span> <span class="nb">int</span><span class="p">(</span><span class="n">dist</span><span class="p">[</span><span class="n">s</span><span class="p">])</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="nb">int</span><span class="p">(</span><span class="n">x</span><span class="p">))</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">sources</span><span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_reach_within</span><span class="p">(</span><span class="n">prep</span><span class="p">,</span> <span class="n">t_max</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""g[k] over live states: probability of absorption within k more steps, k = 0..t_max."""</span>
+    <span class="n">nl</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">prep</span><span class="o">.</span><span class="n">live_idx</span><span class="p">)</span>
+    <span class="n">Q</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_matrix</span><span class="p">((</span><span class="n">prep</span><span class="o">.</span><span class="n">q</span><span class="p">,</span> <span class="p">(</span><span class="n">prep</span><span class="o">.</span><span class="n">pos</span><span class="p">[</span><span class="n">prep</span><span class="o">.</span><span class="n">au</span><span class="p">],</span> <span class="n">prep</span><span class="o">.</span><span class="n">pos</span><span class="p">[</span><span class="n">prep</span><span class="o">.</span><span class="n">av</span><span class="p">])),</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">nl</span><span class="p">,</span> <span class="n">nl</span><span class="p">))</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">prep</span><span class="o">.</span><span class="n">absorb</span><span class="p">[</span><span class="n">prep</span><span class="o">.</span><span class="n">live_idx</span><span class="p">]</span>
+    <span class="n">g</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">t_max</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">nl</span><span class="p">))</span>
+    <span class="n">g</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">a</span>
+    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">t_max</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">g</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">a</span> <span class="o">+</span> <span class="n">Q</span> <span class="o">@</span> <span class="n">g</span><span class="p">[</span><span class="n">k</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">g</span><span class="p">,</span> <span class="n">Q</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_horizon_block</span><span class="p">(</span><span class="n">prep</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="n">Q</span><span class="p">,</span> <span class="n">block</span><span class="p">,</span> <span class="n">T</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Finite-horizon counterpart of the conditioned traffic: for walks from each source in `block` that are</span>
+<span class="sd">    absorbed within T[j] steps, arc traffic C (live arcs x block, unnormalised), visits N (states x block) and</span>
+<span class="sd">    the success probability g_T(s)."""</span>
+    <span class="n">nl</span><span class="p">,</span> <span class="n">nb</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">prep</span><span class="o">.</span><span class="n">live_idx</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">block</span><span class="p">)</span>
+    <span class="n">pu</span><span class="p">,</span> <span class="n">pv</span> <span class="o">=</span> <span class="n">prep</span><span class="o">.</span><span class="n">pos</span><span class="p">[</span><span class="n">prep</span><span class="o">.</span><span class="n">au</span><span class="p">],</span> <span class="n">prep</span><span class="o">.</span><span class="n">pos</span><span class="p">[</span><span class="n">prep</span><span class="o">.</span><span class="n">av</span><span class="p">]</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">nl</span><span class="p">,</span> <span class="n">nb</span><span class="p">))</span>
+    <span class="n">n</span><span class="p">[</span><span class="n">prep</span><span class="o">.</span><span class="n">pos</span><span class="p">[</span><span class="n">block</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">nb</span><span class="p">)]</span> <span class="o">=</span> <span class="mf">1.0</span>
+    <span class="n">C</span><span class="p">,</span> <span class="n">visits</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">prep</span><span class="o">.</span><span class="n">au</span><span class="p">),</span> <span class="n">nb</span><span class="p">)),</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">nl</span><span class="p">,</span> <span class="n">nb</span><span class="p">))</span>
+    <span class="n">T</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">T</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">T</span><span class="o">.</span><span class="n">max</span><span class="p">())</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">visits</span><span class="p">[:,</span> <span class="n">t</span> <span class="o">&lt;=</span> <span class="n">T</span><span class="p">]</span> <span class="o">+=</span> <span class="n">n</span><span class="p">[:,</span> <span class="n">t</span> <span class="o">&lt;=</span> <span class="n">T</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">t</span> <span class="o">==</span> <span class="n">T</span><span class="o">.</span><span class="n">max</span><span class="p">():</span>
+            <span class="k">break</span>
+        <span class="n">left</span> <span class="o">=</span> <span class="n">T</span> <span class="o">-</span> <span class="n">t</span> <span class="o">-</span> <span class="mi">1</span>                                      <span class="c1"># steps remaining after this one</span>
+        <span class="n">on</span> <span class="o">=</span> <span class="n">left</span> <span class="o">&gt;=</span> <span class="mi">0</span>
+        <span class="n">gv</span> <span class="o">=</span> <span class="n">g</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">left</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="kc">None</span><span class="p">)][:,</span> <span class="n">pv</span><span class="p">]</span><span class="o">.</span><span class="n">T</span>                <span class="c1"># arcs x block: reach v within the steps left</span>
+        <span class="n">C</span><span class="p">[:,</span> <span class="n">on</span><span class="p">]</span> <span class="o">+=</span> <span class="p">(</span><span class="n">n</span><span class="p">[</span><span class="n">pu</span><span class="p">][:,</span> <span class="n">on</span><span class="p">]</span> <span class="o">*</span> <span class="n">prep</span><span class="o">.</span><span class="n">q</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">])</span> <span class="o">*</span> <span class="n">gv</span><span class="p">[:,</span> <span class="n">on</span><span class="p">]</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="n">Q</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">n</span>
+    <span class="n">N</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">prep</span><span class="o">.</span><span class="n">ws</span><span class="o">.</span><span class="n">n_states</span><span class="p">,</span> <span class="n">nb</span><span class="p">))</span>
+    <span class="n">N</span><span class="p">[</span><span class="n">prep</span><span class="o">.</span><span class="n">live_idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">visits</span>
+    <span class="k">return</span> <span class="n">C</span><span class="p">,</span> <span class="n">N</span><span class="p">,</span> <span class="n">g</span><span class="p">[</span><span class="n">T</span><span class="p">,</span> <span class="n">prep</span><span class="o">.</span><span class="n">pos</span><span class="p">[</span><span class="n">block</span><span class="p">]]</span>
+
+
+<div class="viewcode-block" id="absorbing_walk">
+<a class="viewcode-back" href="../../developer_guide/api/walk.html#metaboenrich.walk.absorbing_walk">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">absorbing_walk</span><span class="p">(</span><span class="n">graph</span><span class="p">,</span> <span class="n">sources</span><span class="p">,</span> <span class="n">targets</span><span class="p">,</span> <span class="n">phi</span><span class="p">,</span> <span class="n">kappa</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">tau</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">ground</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">chunk</span><span class="o">=</span><span class="mi">128</span><span class="p">,</span> <span class="n">prep</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                   <span class="n">leak</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">shortest</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">horizon</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Run the absorbing walk. Returns a FlowResult, so scoring is shared with</span>
+<span class="sd">    current_flow.</span>
+
+<span class="sd">    phi:    {node: |log2FC|} for sources and targets (hooks 1 and 2).</span>
+<span class="sd">    kappa:  partial-absorption strength; None absorbs every walker at a target.</span>
+<span class="sd">    ground: optional node list for one-sided data. With no targets, the ground</span>
+<span class="sd">            nodes absorb every walker; with no sources, walkers start evenly</span>
+<span class="sd">            from the ground nodes.</span>
+<span class="sd">    leak:   probability a walker is lost at each step (D36); 0 = no decay.</span>
+<span class="sd">    shortest: walkers keep to shortest routes to the targets (D40).</span>
+<span class="sd">    horizon: None, ("steps", L) or ("slack", s): only walks absorbed within L</span>
+<span class="sd">            reactions, or within the source's shortest route plus s reactions,</span>
+<span class="sd">            count (D41). Computed exactly, step by step, not by sampling.</span>
+<span class="sd">    prep:  prepare_walk(...) for these targets and the same absorption, to</span>
+<span class="sd">            reuse its LU across source sets (null permutations); rebuilt if</span>
+<span class="sd">            the targets differ. The caller keeps the targets' phi unchanged.</span>
+
+<span class="sd">    FlowResult fields as in current_flow, except: the leave-one-out columns are</span>
+<span class="sd">    NaN (not defined here); endpoint["eff_conductance"] is, for a source, the</span>
+<span class="sd">    probability that its walkers reach a target and, for a target, the share</span>
+<span class="sd">    of successful walkers it absorbs; net_forward is a reaction's net traffic</span>
+<span class="sd">    in its forward direction (negative = runs backward); walk_info holds</span>
+<span class="sd">    run-level numbers.</span>
+<span class="sd">    """</span>
+    <span class="n">sources</span><span class="p">,</span> <span class="n">targets</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">sources</span><span class="p">),</span> <span class="nb">list</span><span class="p">(</span><span class="n">targets</span><span class="p">)</span>
+    <span class="n">ground</span> <span class="o">=</span> <span class="p">[</span><span class="n">g</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="p">(</span><span class="n">ground</span> <span class="ow">or</span> <span class="p">[])</span> <span class="k">if</span> <span class="n">g</span> <span class="ow">not</span> <span class="ow">in</span> <span class="nb">set</span><span class="p">(</span><span class="n">sources</span><span class="p">)</span> <span class="o">|</span> <span class="nb">set</span><span class="p">(</span><span class="n">targets</span><span class="p">)]</span>
+    <span class="n">weight</span> <span class="o">=</span> <span class="p">{</span><span class="n">s</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">phi</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">))</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">sources</span><span class="p">}</span>
+    <span class="n">absorb_p</span> <span class="o">=</span> <span class="p">{</span><span class="n">t</span><span class="p">:</span> <span class="mf">1.0</span> <span class="k">if</span> <span class="n">kappa</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="mf">1.0</span> <span class="o">-</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">kappa</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">phi</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">))))</span>
+                <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">targets</span><span class="p">}</span>
+    <span class="n">one_sided</span> <span class="o">=</span> <span class="s2">""</span>
+    <span class="k">if</span> <span class="n">ground</span> <span class="ow">and</span> <span class="n">sources</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">targets</span><span class="p">:</span>
+        <span class="n">targets</span><span class="p">,</span> <span class="n">absorb_p</span><span class="p">,</span> <span class="n">one_sided</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">ground</span><span class="p">),</span> <span class="p">{</span><span class="n">g</span><span class="p">:</span> <span class="mf">1.0</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">ground</span><span class="p">},</span> <span class="s2">"ground absorbs"</span>
+    <span class="k">elif</span> <span class="n">ground</span> <span class="ow">and</span> <span class="n">targets</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">sources</span><span class="p">:</span>
+        <span class="n">sources</span><span class="p">,</span> <span class="n">weight</span><span class="p">,</span> <span class="n">one_sided</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">ground</span><span class="p">),</span> <span class="p">{</span><span class="n">g</span><span class="p">:</span> <span class="mf">1.0</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">ground</span><span class="p">},</span> <span class="s2">"ground releases"</span>
+    <span class="k">if</span> <span class="n">sources</span> <span class="ow">and</span> <span class="nb">sum</span><span class="p">(</span><span class="n">weight</span><span class="o">.</span><span class="n">values</span><span class="p">())</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">weight</span> <span class="o">=</span> <span class="p">{</span><span class="n">s</span><span class="p">:</span> <span class="mf">1.0</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">sources</span><span class="p">}</span>
+    <span class="n">real_targets</span> <span class="o">=</span> <span class="n">targets</span> <span class="k">if</span> <span class="n">one_sided</span> <span class="o">!=</span> <span class="s2">"ground absorbs"</span> <span class="k">else</span> <span class="p">[]</span>
+    <span class="n">real_sources</span> <span class="o">=</span> <span class="n">sources</span> <span class="k">if</span> <span class="n">one_sided</span> <span class="o">!=</span> <span class="s2">"ground releases"</span> <span class="k">else</span> <span class="p">[]</span>
+
+    <span class="n">n</span><span class="p">,</span> <span class="n">m_edges</span> <span class="o">=</span> <span class="n">graph</span><span class="o">.</span><span class="n">n</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">graph</span><span class="o">.</span><span class="n">edges</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">prep</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">prep</span><span class="o">.</span><span class="n">targets</span> <span class="o">!=</span> <span class="nb">list</span><span class="p">(</span><span class="n">targets</span><span class="p">)</span> <span class="ow">or</span> <span class="n">prep</span><span class="o">.</span><span class="n">leak</span> <span class="o">!=</span> <span class="n">leak</span> <span class="ow">or</span> <span class="n">prep</span><span class="o">.</span><span class="n">shortest</span> <span class="o">!=</span> <span class="n">shortest</span><span class="p">:</span>
+        <span class="n">prep</span> <span class="o">=</span> <span class="n">prepare_walk</span><span class="p">(</span><span class="n">graph</span><span class="p">,</span> <span class="n">targets</span><span class="p">,</span> <span class="n">absorb_p</span><span class="p">,</span> <span class="n">leak</span><span class="o">=</span><span class="n">leak</span><span class="p">,</span> <span class="n">shortest</span><span class="o">=</span><span class="n">shortest</span><span class="p">)</span>
+    <span class="n">ws</span><span class="p">,</span> <span class="n">absorb</span><span class="p">,</span> <span class="n">tgt_states</span><span class="p">,</span> <span class="n">live_idx</span><span class="p">,</span> <span class="n">pos</span> <span class="o">=</span> <span class="n">prep</span><span class="o">.</span><span class="n">ws</span><span class="p">,</span> <span class="n">prep</span><span class="o">.</span><span class="n">absorb</span><span class="p">,</span> <span class="n">prep</span><span class="o">.</span><span class="n">tgt_states</span><span class="p">,</span> <span class="n">prep</span><span class="o">.</span><span class="n">live_idx</span><span class="p">,</span> <span class="n">prep</span><span class="o">.</span><span class="n">pos</span>
+    <span class="n">au</span><span class="p">,</span> <span class="n">av</span><span class="p">,</span> <span class="n">ae</span><span class="p">,</span> <span class="n">asg</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">lu</span><span class="p">,</span> <span class="n">k_of</span> <span class="o">=</span> <span class="n">prep</span><span class="o">.</span><span class="n">au</span><span class="p">,</span> <span class="n">prep</span><span class="o">.</span><span class="n">av</span><span class="p">,</span> <span class="n">prep</span><span class="o">.</span><span class="n">ae</span><span class="p">,</span> <span class="n">prep</span><span class="o">.</span><span class="n">asg</span><span class="p">,</span> <span class="n">prep</span><span class="o">.</span><span class="n">q</span><span class="p">,</span> <span class="n">prep</span><span class="o">.</span><span class="n">h</span><span class="p">,</span> <span class="n">prep</span><span class="o">.</span><span class="n">lu</span><span class="p">,</span> <span class="n">prep</span><span class="o">.</span><span class="n">k_of</span>
+    <span class="k">if</span> <span class="n">horizon</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>                                   <span class="c1"># D41: only walks absorbed within the horizon count</span>
+        <span class="n">hz</span> <span class="o">=</span> <span class="n">_horizons</span><span class="p">(</span><span class="n">prep</span><span class="p">,</span> <span class="n">sources</span><span class="p">,</span> <span class="n">horizon</span><span class="p">)</span>
+        <span class="n">t_max</span> <span class="o">=</span> <span class="nb">max</span><span class="p">([</span><span class="n">t</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">hz</span><span class="o">.</span><span class="n">values</span><span class="p">()</span> <span class="k">if</span> <span class="n">t</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">],</span> <span class="n">default</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">g</span><span class="p">,</span> <span class="n">Qh</span> <span class="o">=</span> <span class="n">_reach_within</span><span class="p">(</span><span class="n">prep</span><span class="p">,</span> <span class="n">t_max</span><span class="p">)</span>
+        <span class="n">h</span> <span class="o">=</span> <span class="n">h</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">sources</span><span class="p">:</span>
+            <span class="n">h</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span> <span class="k">if</span> <span class="n">hz</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">pos</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="n">g</span><span class="p">[</span><span class="n">hz</span><span class="p">[</span><span class="n">s</span><span class="p">],</span> <span class="n">pos</span><span class="p">[</span><span class="n">s</span><span class="p">]]</span>
+        <span class="n">chunk</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">chunk</span><span class="p">,</span> <span class="mi">16</span><span class="p">)</span>
+
+    <span class="n">reached</span> <span class="o">=</span> <span class="p">[</span><span class="n">s</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">sources</span> <span class="k">if</span> <span class="n">h</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">_EPS</span><span class="p">]</span>
+    <span class="n">w_raw</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">weight</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="o">*</span> <span class="n">h</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">reached</span><span class="p">])</span>
+    <span class="n">released</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">weight</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="n">w_raw</span> <span class="o">/</span> <span class="n">w_raw</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">reached</span><span class="p">)</span> <span class="k">else</span> <span class="n">w_raw</span>
+
+    <span class="n">acc</span><span class="p">,</span> <span class="n">bott</span><span class="p">,</span> <span class="n">frac</span><span class="p">,</span> <span class="n">fwd_acc</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+    <span class="n">edge_acc</span><span class="p">,</span> <span class="n">edge_max</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">m_edges</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">m_edges</span><span class="p">)</span>
+    <span class="n">endpoint</span><span class="p">,</span> <span class="n">pairs</span><span class="p">,</span> <span class="n">excluded</span> <span class="o">=</span> <span class="p">{},</span> <span class="p">[],</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">real_sources</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">h</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">_EPS</span><span class="p">:</span>
+            <span class="n">excluded</span> <span class="o">+=</span> <span class="p">[(</span><span class="n">s</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="s2">"no directed path to a target"</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="p">(</span><span class="n">real_targets</span> <span class="ow">or</span> <span class="p">[</span><span class="n">ANY</span><span class="p">])]</span>
+
+    <span class="n">absB_T</span><span class="p">,</span> <span class="n">M</span><span class="p">,</span> <span class="n">S_fwd</span><span class="p">,</span> <span class="n">G</span> <span class="o">=</span> <span class="n">prep</span><span class="o">.</span><span class="n">absB_T</span><span class="p">,</span> <span class="n">prep</span><span class="o">.</span><span class="n">M</span><span class="p">,</span> <span class="n">prep</span><span class="o">.</span><span class="n">S_fwd</span><span class="p">,</span> <span class="n">prep</span><span class="o">.</span><span class="n">G</span>
+    <span class="n">tgt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">targets</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+    <span class="n">tgt_share</span><span class="p">,</span> <span class="n">tgt_edge_share</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">tgt</span><span class="p">)),</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">tgt</span><span class="p">))</span>
+    <span class="n">tgt_pairs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">tgt</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+    <span class="n">incident</span> <span class="o">=</span> <span class="p">{</span><span class="n">v</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">((</span><span class="n">graph</span><span class="o">.</span><span class="n">edges</span> <span class="o">==</span> <span class="n">v</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">set</span><span class="p">(</span><span class="n">sources</span><span class="p">)</span> <span class="o">|</span> <span class="nb">set</span><span class="p">(</span><span class="n">targets</span><span class="p">)}</span>
+    <span class="n">ep_real</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">real_sources</span><span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">start</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">reached</span><span class="p">),</span> <span class="n">chunk</span><span class="p">):</span>
+        <span class="n">block</span> <span class="o">=</span> <span class="n">reached</span><span class="p">[</span><span class="n">start</span><span class="p">:</span><span class="n">start</span> <span class="o">+</span> <span class="n">chunk</span><span class="p">]</span>
+        <span class="n">wb</span> <span class="o">=</span> <span class="n">w</span><span class="p">[</span><span class="n">start</span><span class="p">:</span><span class="n">start</span> <span class="o">+</span> <span class="n">chunk</span><span class="p">]</span>
+        <span class="n">cols</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">block</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">horizon</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">C</span><span class="p">,</span> <span class="n">N</span><span class="p">,</span> <span class="n">hs</span> <span class="o">=</span> <span class="n">_horizon_block</span><span class="p">(</span><span class="n">prep</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="n">Qh</span><span class="p">,</span> <span class="n">block</span><span class="p">,</span> <span class="p">[</span><span class="n">hz</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">block</span><span class="p">])</span>
+            <span class="n">C</span> <span class="o">=</span> <span class="n">C</span> <span class="o">/</span> <span class="n">hs</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:]</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">E</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">live_idx</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">block</span><span class="p">)))</span>
+            <span class="n">E</span><span class="p">[</span><span class="n">pos</span><span class="p">[</span><span class="n">block</span><span class="p">],</span> <span class="n">cols</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span>
+            <span class="n">N</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">ws</span><span class="o">.</span><span class="n">n_states</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">block</span><span class="p">)))</span>
+            <span class="n">N</span><span class="p">[</span><span class="n">live_idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">lu</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">E</span><span class="p">,</span> <span class="n">trans</span><span class="o">=</span><span class="s2">"T"</span><span class="p">)</span>              <span class="c1"># expected visits, walks from each source</span>
+            <span class="n">hs</span> <span class="o">=</span> <span class="n">h</span><span class="p">[</span><span class="n">block</span><span class="p">]</span>
+            <span class="n">C</span> <span class="o">=</span> <span class="n">N</span><span class="p">[</span><span class="n">au</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">q</span> <span class="o">*</span> <span class="n">h</span><span class="p">[</span><span class="n">av</span><span class="p">])[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">/</span> <span class="n">hs</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:]</span>    <span class="c1"># conditioned arc traffic</span>
+        <span class="n">net</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">M</span> <span class="o">@</span> <span class="n">C</span><span class="p">)</span>                               <span class="c1"># net flow per graph edge (met -&gt; rxn positive)</span>
+        <span class="n">T</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">absB_T</span> <span class="o">@</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">net</span><span class="p">))</span>
+        <span class="n">absorbed</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">G</span> <span class="o">@</span> <span class="n">N</span><span class="p">)</span> <span class="o">/</span> <span class="n">hs</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:]</span>            <span class="c1"># share of s's successful walks ending at t</span>
+        <span class="n">T</span><span class="p">[</span><span class="n">tgt</span><span class="p">]</span> <span class="o">-=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">absorbed</span>                              <span class="c1"># walkers absorbed at t stop: count relay only</span>
+        <span class="n">T</span><span class="p">[</span><span class="n">block</span><span class="p">,</span> <span class="n">cols</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>                                  <span class="c1"># a source trivially carries its own walkers</span>
+        <span class="n">T</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">T</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+
+        <span class="n">acc</span> <span class="o">+=</span> <span class="n">T</span> <span class="o">@</span> <span class="n">wb</span>
+        <span class="n">bott</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">bott</span><span class="p">,</span> <span class="n">T</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
+        <span class="n">frac</span> <span class="o">+=</span> <span class="p">(</span><span class="n">T</span> <span class="o">&gt;=</span> <span class="n">tau</span><span class="p">)</span> <span class="o">@</span> <span class="n">wb</span>
+        <span class="n">edge_acc</span> <span class="o">+=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">net</span><span class="p">)</span> <span class="o">@</span> <span class="n">wb</span>
+        <span class="n">edge_max</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">edge_max</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">net</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
+        <span class="n">fwd_acc</span> <span class="o">+=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">S_fwd</span> <span class="o">@</span> <span class="n">net</span><span class="p">)</span> <span class="o">@</span> <span class="n">wb</span>
+        <span class="n">tgt_share</span> <span class="o">+=</span> <span class="n">absorbed</span> <span class="o">@</span> <span class="n">wb</span>
+        <span class="n">hit</span> <span class="o">=</span> <span class="n">absorbed</span> <span class="o">&gt;</span> <span class="n">_EPS</span>
+        <span class="n">tgt_pairs</span> <span class="o">+=</span> <span class="n">hit</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">targets</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">incident</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">incident</span><span class="p">[</span><span class="n">t</span><span class="p">]):</span>
+                <span class="n">tgt_edge_share</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">+=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">net</span><span class="p">[</span><span class="n">incident</span><span class="p">[</span><span class="n">t</span><span class="p">]])</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">@</span> <span class="n">wb</span>
+        <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">block</span><span class="p">):</span>
+            <span class="n">src</span> <span class="o">=</span> <span class="n">s</span> <span class="k">if</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">ep_real</span> <span class="k">else</span> <span class="n">ANY</span>
+            <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">targets</span><span class="p">):</span>
+                <span class="k">if</span> <span class="n">hit</span><span class="p">[</span><span class="n">k</span><span class="p">,</span> <span class="n">j</span><span class="p">]:</span>
+                    <span class="n">pairs</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">src</span><span class="p">,</span> <span class="n">t</span> <span class="k">if</span> <span class="n">real_targets</span> <span class="k">else</span> <span class="n">ANY</span><span class="p">))</span>
+                <span class="k">elif</span> <span class="n">real_targets</span> <span class="ow">and</span> <span class="n">src</span> <span class="o">!=</span> <span class="n">ANY</span><span class="p">:</span>
+                    <span class="n">excluded</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">s</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="s2">"no walk reaches this target"</span><span class="p">))</span>
+            <span class="k">if</span> <span class="n">src</span> <span class="o">!=</span> <span class="n">ANY</span><span class="p">:</span>
+                <span class="n">endpoint</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"pairs"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">hit</span><span class="p">[:,</span> <span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="s2">"eff_conductance"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">hs</span><span class="p">[</span><span class="n">j</span><span class="p">]),</span>
+                               <span class="s2">"max_edge_share"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">net</span><span class="p">[</span><span class="n">incident</span><span class="p">[</span><span class="n">s</span><span class="p">],</span> <span class="n">j</span><span class="p">])</span><span class="o">.</span><span class="n">max</span><span class="p">())}</span>
+
+    <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">targets</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">real_targets</span><span class="p">:</span>
+            <span class="k">break</span>
+        <span class="k">if</span> <span class="n">tgt_pairs</span><span class="p">[</span><span class="n">k</span><span class="p">]:</span>
+            <span class="n">endpoint</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"pairs"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">tgt_pairs</span><span class="p">[</span><span class="n">k</span><span class="p">]),</span> <span class="s2">"eff_conductance"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">tgt_share</span><span class="p">[</span><span class="n">k</span><span class="p">]),</span>
+                           <span class="s2">"max_edge_share"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">tgt_edge_share</span><span class="p">[</span><span class="n">k</span><span class="p">])}</span>
+        <span class="k">elif</span> <span class="ow">not</span> <span class="n">real_sources</span><span class="p">:</span>                                <span class="c1"># one-sided, ground releases</span>
+            <span class="n">excluded</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">ANY</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="s2">"no walk reaches this target"</span><span class="p">))</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">real_targets</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">real_sources</span><span class="p">:</span>                  <span class="c1"># one-sided: one row per real node</span>
+        <span class="n">pairs</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">pairs</span><span class="p">))</span>
+
+    <span class="n">nan</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+    <span class="n">info</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"walk_kappa"</span><span class="p">:</span> <span class="n">kappa</span><span class="p">,</span> <span class="s2">"walk_one_sided"</span><span class="p">:</span> <span class="n">one_sided</span><span class="p">,</span>
+            <span class="s2">"walk_success_fraction"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">w_raw</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="n">released</span><span class="p">)</span> <span class="k">if</span> <span class="n">released</span> <span class="k">else</span> <span class="mf">0.0</span><span class="p">,</span>
+            <span class="s2">"walk_sources_unreached"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">h</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">_EPS</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">real_sources</span><span class="p">)),</span>
+            <span class="s2">"walk_states"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">ws</span><span class="o">.</span><span class="n">n_states</span><span class="p">),</span> <span class="s2">"walk_live_states"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">live_idx</span><span class="p">)),</span>
+            <span class="s2">"walk_arcs"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">ws</span><span class="o">.</span><span class="n">arc_u</span><span class="p">))}</span>
+    <span class="k">return</span> <span class="n">FlowResult</span><span class="p">(</span><span class="n">pairs</span><span class="p">,</span> <span class="n">excluded</span><span class="p">,</span> <span class="n">acc</span><span class="p">,</span> <span class="n">acc</span><span class="p">,</span> <span class="n">bott</span><span class="p">,</span> <span class="n">frac</span><span class="p">,</span> <span class="n">nan</span><span class="p">,</span> <span class="n">nan</span><span class="o">.</span><span class="n">copy</span><span class="p">(),</span> <span class="n">endpoint</span><span class="p">,</span> <span class="n">edge_acc</span><span class="p">,</span> <span class="n">edge_max</span><span class="p">,</span>
+                      <span class="n">net_forward</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">graph</span><span class="o">.</span><span class="n">is_reaction</span><span class="p">,</span> <span class="n">fwd_acc</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">),</span> <span class="n">walk_info</span><span class="o">=</span><span class="n">info</span><span class="p">)</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, The MetaboCatalyst team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+<div class="rst-versions mc-versions" data-toggle="rst-versions" role="note" aria-label="Versions" hidden>
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    <span class="mc-versions-label">MetaboCatalyst</span>
+    <span class="mc-versions-current">v: dev</span>
+    <span class="fa fa-caret-down"></span>
+  </span>
+  <div class="rst-other-versions">
+    <dl class="mc-versions-list">
+      <dt>Versions</dt>
+    </dl>
+    <dl>
+      <dt>On GitHub</dt>
+      <dd><a href="https://github.com/joreynajr/Metaboenrich-Currency-Gene-Predictor">Repository</a></dd>
+      <dd><a href="https://github.com/joreynajr/Metaboenrich-Currency-Gene-Predictor/issues">Issues</a></dd>
+    </dl>
+  </div>
+</div><script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

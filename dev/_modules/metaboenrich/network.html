@@ -1,0 +1,813 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>metaboenrich.network &mdash; MetaboCatalyst documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/godot_like.css?v=5d4fd522" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.svg"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=130a53a1"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=fecb921e"></script>
+      <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+      <script src="../../_static/js/version_switcher.js?v=e8226c80"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="author" title="About these documents" href="../../about.html" />
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+   
+  <meta name="docs-version" content="dev">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Open+Sans:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+  <script>
+    /* Apply the saved light/dark choice before the page paints, so there is no flash. */
+    (function () {
+      try {
+        var t = localStorage.getItem("mc-theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html">
+            
+              <img src="../../_static/logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Get Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../get_started/index.html">Get Started</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/installation.html">Installation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../get_started/installation.html#requirements">Requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../get_started/installation.html#install">Install</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../get_started/installation.html#what-is-included">What is included</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../get_started/installation.html#check-the-installation">Check the installation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/quickstart.html">Quick start</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../get_started/quickstart.html#run-the-bundled-example">Run the bundled example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../get_started/quickstart.html#run-your-own-comparison">Run your own comparison</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../user_guide/index.html">User Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../user_guide/index.html#what-do-you-want-to-accomplish">What do you want to accomplish?</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/input_daa_table.html">Input: the DAA table</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/running.html">Running an analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/how_it_works.html">How MetaboCatalyst ranks genes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/modes.html">Other modes: current flow and the plain walk</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/outputs.html">Outputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/cytoscape.html">Viewing results in Cytoscape</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/network.html">The network</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/limitations.html">Known limitations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/versioning_and_upgrading.html">Versioning and upgrading</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Contributor Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contributor_guide/index.html">Contributor Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../contributor_guide/dev_setup.html">Development setup</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../contributor_guide/dev_setup.html#repository-layout">Repository layout</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../contributor_guide/testing.html">Testing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../contributor_guide/testing.html#the-network-snapshot">The network snapshot</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../contributor_guide/writing_docs.html">Writing documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../contributor_guide/writing_docs.html#build-it-locally">Build it locally</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../contributor_guide/writing_docs.html#where-things-are">Where things are</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../contributor_guide/writing_docs.html#conventions">Conventions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../contributor_guide/writing_docs.html#how-publishing-works">How publishing works</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../contributor_guide/release_process.html">Release process</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Developer Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../developer_guide/index.html">Developer Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../developer_guide/cli.html">Command-line reference</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/cli.html#metaboenrich.__main__-build_parser-named-arguments">Named Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer_guide/python_usage.html">Running from Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer_guide/api/index.html">Python API</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/api/daa.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.daa</span></code>: DAA loading and identifier mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/api/gem.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.gem</span></code>: Human-GEM: SBML parser and pinned download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/api/network.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.network</span></code>: Network construction and currency rules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/api/blend.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.blend</span></code>: Enzyme Function Score, steering and combination (–mode boost)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/api/walk.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.walk</span></code>: Absorbing random walk</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/api/flow.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.flow</span></code>: Kirchhoff–Ohm current flow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/api/scoring.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.scoring</span></code>: Result tables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/api/cytoscape.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.cytoscape</span></code>: GraphML export for Cytoscape</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer_guide/data_files.html">Data files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/data_files.html#data-included-in-the-repository"><code class="docutils literal notranslate"><span class="pre">data/</span></code> (included in the repository)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/data_files.html#network-the-locked-role-based-network"><code class="docutils literal notranslate"><span class="pre">network/</span></code>: the locked role-based network</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/data_files.html#metaboenrich-reaction-edits-tsv-model-corrections"><code class="docutils literal notranslate"><span class="pre">metaboenrich/reaction_edits.tsv</span></code>: model corrections</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/data_files.html#currency-lists">Currency lists</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Project</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../roadmap.html">Roadmap</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../roadmap.html#next">Next</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../roadmap.html#later">Later</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../roadmap.html#completed">Completed</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../releases.html">Releases</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../releases.html#in-development">0.2.0 (in development)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../releases.html#id1">0.1.1 (2026-09-28)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../releases.html#id2">0.1.0 (2026-09-28)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../about.html">About Us</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../about.html#team">Team</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../about.html#how-to-cite">How to cite</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../about.html#license">License</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../about.html#contact">Contact</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">MetaboCatalyst</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">metaboenrich.network</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for metaboenrich.network</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Build the metabolite-reaction graph (protocol §1.1 / §2.1) and handle</span>
+<span class="sd">currency metabolites.</span>
+
+<span class="sd">Currency metabolites participate in hundreds to thousands of reactions and</span>
+<span class="sd">would otherwise short-circuit the network. Two kinds are distinguished:</span>
+
+<span class="sd">* Inorganic currency (H+, H2O, Pi, ions, ...) and generic carriers</span>
+<span class="sd">  ([protein], ferredoxins, cytochrome b5, thioredoxins) are removed from</span>
+<span class="sd">  every reaction. Reactions containing a lumped pool metabolite (biomass</span>
+<span class="sd">  pools, "cofactors and vitamins", "xenobiotics", ...) are dropped.</span>
+<span class="sd">* Cofactor currency (ATP, NAD+, CoA, SAM, ...) is removed only where it acts</span>
+<span class="sd">  as an exchanger in a cycle, i.e. where a partner form of the same cofactor</span>
+<span class="sd">  is on the other side of the reaction (ATP -&gt; ADP, NAD+ -&gt; NADH,</span>
+<span class="sd">  CoA -&gt; acyl-CoA, UDP-glucose -&gt; UDP). Where it is made from, or turned into,</span>
+<span class="sd">  something outside its family (adenylosuccinate -&gt; AMP, dephospho-CoA -&gt; CoA,</span>
+<span class="sd">  NAD+ -&gt; nicotinamide + ADP-ribose) the edge is kept, so the cofactor stays</span>
+<span class="sd">  in the network through its own synthesis and catabolism.</span>
+<span class="sd">"""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">Counter</span><span class="p">,</span> <span class="n">deque</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">scipy.sparse</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sp</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.sparse.csgraph</span><span class="w"> </span><span class="kn">import</span> <span class="n">connected_components</span>
+
+<span class="c1"># Removed from every reaction: no meaningful synthesis/catabolism of their own.</span>
+<span class="n">INORGANIC_CURRENCY</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"H+"</span><span class="p">,</span> <span class="s2">"H2O"</span><span class="p">,</span> <span class="s2">"O2"</span><span class="p">,</span> <span class="s2">"CO2"</span><span class="p">,</span> <span class="s2">"HCO3-"</span><span class="p">,</span> <span class="s2">"H2O2"</span><span class="p">,</span> <span class="s2">"NH3"</span><span class="p">,</span> <span class="s2">"Pi"</span><span class="p">,</span> <span class="s2">"PPi"</span><span class="p">,</span>
+    <span class="s2">"Na+"</span><span class="p">,</span> <span class="s2">"K+"</span><span class="p">,</span> <span class="s2">"chloride"</span><span class="p">,</span> <span class="s2">"sulfate"</span><span class="p">,</span> <span class="s2">"Fe2+"</span><span class="p">,</span> <span class="s2">"Fe3+"</span><span class="p">,</span>
+<span class="p">]</span>
+
+<span class="c1"># Generic carriers removed from every reaction: pure exchangers with no</span>
+<span class="c1"># synthesis in the model, or placeholder nodes such as the generic [protein],</span>
+<span class="c1"># which otherwise links every amino acid through "[protein] to</span>
+<span class="c1"># [protein]-L-X conversion" bookkeeping reactions.</span>
+<span class="n">CARRIER_CURRENCY</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"[protein]"</span><span class="p">,</span>
+    <span class="s2">"oxidized ferredoxin"</span><span class="p">,</span> <span class="s2">"reduced ferredoxin"</span><span class="p">,</span>
+    <span class="s2">"oxidized adrenal ferredoxin"</span><span class="p">,</span> <span class="s2">"reduced adrenal ferredoxin"</span><span class="p">,</span>
+    <span class="s2">"ferricytochrome B5"</span><span class="p">,</span> <span class="s2">"ferrocytochrome B5"</span><span class="p">,</span>
+    <span class="s2">"thioredoxin"</span><span class="p">,</span> <span class="s2">"oxidized thioredoxin"</span><span class="p">,</span> <span class="s2">"mitothioredoxin"</span><span class="p">,</span> <span class="s2">"mitooxidized thioredoxin"</span><span class="p">,</span>
+<span class="p">]</span>
+
+<span class="c1"># Lumped pool metabolites: any reaction containing one is bookkeeping</span>
+<span class="c1"># (biomass assembly, "X to vitamin A derivatives conversion", ...) and is dropped.</span>
+<span class="n">POOL_METABOLITES</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"biomass"</span><span class="p">,</span> <span class="s2">"cofactor_pool_biomass"</span><span class="p">,</span> <span class="s2">"lipid_pool_biomass"</span><span class="p">,</span> <span class="s2">"metabolite_pool_biomass"</span><span class="p">,</span>
+    <span class="s2">"protein_pool_biomass"</span><span class="p">,</span> <span class="s2">"cofactors and vitamins"</span><span class="p">,</span> <span class="s2">"xenobiotics"</span><span class="p">,</span> <span class="s2">"steroids"</span><span class="p">,</span>
+    <span class="s2">"arachidonate derivatives"</span><span class="p">,</span> <span class="s2">"vitamin A derivatives"</span><span class="p">,</span> <span class="s2">"vitamin D derivatives"</span><span class="p">,</span>
+    <span class="s2">"vitamin E derivatives"</span><span class="p">,</span> <span class="s2">"lipid droplet"</span><span class="p">,</span> <span class="s2">"Gm4-Pool"</span><span class="p">,</span>
+<span class="p">]</span>
+
+<span class="c1"># Cofactor families (Human-GEM names). `loaded` / `tokens`: a metabolite is a</span>
+<span class="c1"># loaded form of the carrier (acyl-CoAs, UDP-sugars, CDP-alcohols,</span>
+<span class="c1"># GDP-sugars, CMP-sialic acids) and counts as a family member if its name</span>
+<span class="c1"># contains one of the tokens as a word (UDP-glucose, acetyl-CoA; not dUDP)</span>
+<span class="c1"># and its formula contains the `loaded` member's formula plus extra carbon.</span>
+<span class="c1"># The name test stops other nucleotides (ATP contains every atom of CMP)</span>
+<span class="c1"># from passing as loaded carriers.</span>
+<span class="n">COFACTOR_FAMILIES</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"adenine nucleotides"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"members"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"ATP"</span><span class="p">,</span> <span class="s2">"ADP"</span><span class="p">,</span> <span class="s2">"AMP"</span><span class="p">]},</span>
+    <span class="s2">"guanine nucleotides"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"members"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"GTP"</span><span class="p">,</span> <span class="s2">"GDP"</span><span class="p">,</span> <span class="s2">"GMP"</span><span class="p">],</span> <span class="s2">"loaded"</span><span class="p">:</span> <span class="s2">"GDP"</span><span class="p">,</span> <span class="s2">"tokens"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"GDP"</span><span class="p">]},</span>
+    <span class="s2">"uracil nucleotides"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"members"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"UTP"</span><span class="p">,</span> <span class="s2">"UDP"</span><span class="p">,</span> <span class="s2">"UMP"</span><span class="p">],</span> <span class="s2">"loaded"</span><span class="p">:</span> <span class="s2">"UDP"</span><span class="p">,</span> <span class="s2">"tokens"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"UDP"</span><span class="p">]},</span>
+    <span class="s2">"cytosine nucleotides"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"members"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"CTP"</span><span class="p">,</span> <span class="s2">"CDP"</span><span class="p">,</span> <span class="s2">"CMP"</span><span class="p">],</span> <span class="s2">"loaded"</span><span class="p">:</span> <span class="s2">"CMP"</span><span class="p">,</span> <span class="s2">"tokens"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"CDP"</span><span class="p">,</span> <span class="s2">"CMP"</span><span class="p">]},</span>
+    <span class="s2">"NAD"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"members"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"NAD+"</span><span class="p">,</span> <span class="s2">"NADH"</span><span class="p">]},</span>
+    <span class="s2">"NADP"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"members"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"NADP+"</span><span class="p">,</span> <span class="s2">"NADPH"</span><span class="p">]},</span>
+    <span class="s2">"FAD"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"members"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"FAD"</span><span class="p">,</span> <span class="s2">"FADH2"</span><span class="p">]},</span>
+    <span class="s2">"CoA"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"members"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"CoA"</span><span class="p">],</span> <span class="s2">"loaded"</span><span class="p">:</span> <span class="s2">"CoA"</span><span class="p">,</span> <span class="s2">"tokens"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"CoA"</span><span class="p">]},</span>
+    <span class="s2">"SAM"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"members"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"SAM"</span><span class="p">,</span> <span class="s2">"SAH"</span><span class="p">]},</span>
+    <span class="s2">"PAPS"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"members"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"PAPS"</span><span class="p">,</span> <span class="s2">"PAP"</span><span class="p">]},</span>
+    <span class="s2">"ubiquinone"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"members"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"ubiquinone"</span><span class="p">,</span> <span class="s2">"ubiquinol"</span><span class="p">]},</span>
+    <span class="s2">"PLP"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"members"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"pyridoxal-phosphate"</span><span class="p">,</span> <span class="s2">"pyridoxamine-phosphate"</span><span class="p">]},</span>
+<span class="p">}</span>
+
+<span class="c1"># Kept for reference / --currency-mode remove: every default currency metabolite.</span>
+<span class="n">DEFAULT_CURRENCY_NAMES</span> <span class="o">=</span> <span class="n">INORGANIC_CURRENCY</span> <span class="o">+</span> <span class="n">CARRIER_CURRENCY</span> <span class="o">+</span> <span class="p">[</span>
+    <span class="n">m</span> <span class="k">for</span> <span class="n">fam</span> <span class="ow">in</span> <span class="n">COFACTOR_FAMILIES</span><span class="o">.</span><span class="n">values</span><span class="p">()</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">fam</span><span class="p">[</span><span class="s2">"members"</span><span class="p">]</span>
+<span class="p">]</span>
+
+
+<span class="n">DEFAULT_REACTION_EDITS</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">with_name</span><span class="p">(</span><span class="s2">"reaction_edits.tsv"</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="load_reaction_edits">
+<a class="viewcode-back" href="../../developer_guide/api/network.html#metaboenrich.network.load_reaction_edits">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">load_reaction_edits</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">model</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Read a reaction-edits table (reaction_id, met_id, ...; tab-separated).</span>
+<span class="sd">    Returns {reaction id: {met_id, ...}} and a list of rows that don't match the model."""</span>
+    <span class="n">edits</span><span class="p">,</span> <span class="n">unknown</span> <span class="o">=</span> <span class="p">{},</span> <span class="p">[]</span>
+    <span class="n">met_ids</span> <span class="o">=</span> <span class="p">{</span><span class="n">s</span><span class="o">.</span><span class="n">met_id</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">species</span><span class="o">.</span><span class="n">values</span><span class="p">()}</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">fh</span><span class="p">:</span>
+        <span class="n">header</span> <span class="o">=</span> <span class="n">fh</span><span class="o">.</span><span class="n">readline</span><span class="p">()</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">fh</span><span class="p">:</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="ow">or</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"#"</span><span class="p">):</span>
+                <span class="k">continue</span>
+            <span class="n">row</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">header</span><span class="p">,</span> <span class="n">line</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">)))</span>
+            <span class="n">rid</span><span class="p">,</span> <span class="n">met</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="s2">"reaction_id"</span><span class="p">],</span> <span class="n">row</span><span class="p">[</span><span class="s2">"met_id"</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">rid</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">reactions</span> <span class="ow">or</span> <span class="n">met</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">met_ids</span><span class="p">:</span>
+                <span class="n">unknown</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">rid</span><span class="p">,</span> <span class="n">met</span><span class="p">))</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">edits</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">rid</span><span class="p">,</span> <span class="nb">set</span><span class="p">())</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">met</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">edits</span><span class="p">,</span> <span class="n">unknown</span></div>
+
+
+
+<div class="viewcode-block" id="parse_formula">
+<a class="viewcode-back" href="../../developer_guide/api/network.html#metaboenrich.network.parse_formula">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">parse_formula</span><span class="p">(</span><span class="n">formula</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""'C21H32N7O16P3S' -&gt; Counter of heavy atoms (H ignored; 'R' kept)."""</span>
+    <span class="n">counts</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">el</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"([A-Z][a-z]?)(\d*)"</span><span class="p">,</span> <span class="n">formula</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">el</span> <span class="o">!=</span> <span class="s2">"H"</span><span class="p">:</span>
+            <span class="n">counts</span><span class="p">[</span><span class="n">el</span><span class="p">]</span> <span class="o">+=</span> <span class="nb">int</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="k">if</span> <span class="n">n</span> <span class="k">else</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="n">counts</span></div>
+
+
+
+<div class="viewcode-block" id="CurrencyRules">
+<a class="viewcode-back" href="../../developer_guide/api/network.html#metaboenrich.network.CurrencyRules">[docs]</a>
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">CurrencyRules</span><span class="p">:</span>
+    <span class="n">removed</span><span class="p">:</span> <span class="nb">dict</span>                  <span class="c1"># met_id -&gt; reason; dropped from every reaction</span>
+    <span class="n">family_of</span><span class="p">:</span> <span class="nb">dict</span>                <span class="c1"># met_id -&gt; family name, for role-filtered cofactors</span>
+    <span class="n">members</span><span class="p">:</span> <span class="nb">dict</span>                  <span class="c1"># family -&gt; set of explicit member met_ids</span>
+    <span class="n">loaded_core</span><span class="p">:</span> <span class="nb">dict</span>              <span class="c1"># family -&gt; heavy-atom Counter of the carrier core</span>
+    <span class="n">formulas</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">dict</span><span class="p">)</span>   <span class="c1"># met_id -&gt; heavy-atom Counter</span>
+    <span class="n">pools</span><span class="p">:</span> <span class="nb">set</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">set</span><span class="p">)</span>        <span class="c1"># met_ids whose reactions are dropped</span>
+    <span class="n">edits</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">dict</span><span class="p">)</span>      <span class="c1"># reaction id -&gt; met_ids to remove from it</span>
+    <span class="n">names</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">dict</span><span class="p">)</span>      <span class="c1"># met_id -&gt; name</span>
+    <span class="n">loaded_tokens</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">dict</span><span class="p">)</span>  <span class="c1"># family -&gt; compiled name pattern</span>
+
+<div class="viewcode-block" id="CurrencyRules.in_family">
+<a class="viewcode-back" href="../../developer_guide/api/network.html#metaboenrich.network.CurrencyRules.in_family">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">in_family</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">family</span><span class="p">,</span> <span class="n">met</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">met</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">members</span><span class="p">[</span><span class="n">family</span><span class="p">]:</span>
+            <span class="k">return</span> <span class="kc">True</span>
+        <span class="n">core</span><span class="p">,</span> <span class="n">pattern</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">loaded_core</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">family</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">loaded_tokens</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">family</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">core</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">pattern</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="nb">any</span><span class="p">(</span><span class="n">met</span> <span class="ow">in</span> <span class="n">ms</span> <span class="k">for</span> <span class="n">ms</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">members</span><span class="o">.</span><span class="n">values</span><span class="p">()):</span>
+            <span class="k">return</span> <span class="kc">False</span>
+        <span class="n">f</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">formulas</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">met</span><span class="p">)</span>
+        <span class="k">return</span> <span class="p">(</span><span class="nb">bool</span><span class="p">(</span><span class="n">f</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">bool</span><span class="p">(</span><span class="n">pattern</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">names</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">met</span><span class="p">,</span> <span class="s2">""</span><span class="p">)))</span>
+                <span class="ow">and</span> <span class="nb">all</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="n">el</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">n</span> <span class="k">for</span> <span class="n">el</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">core</span><span class="o">.</span><span class="n">items</span><span class="p">())</span> <span class="ow">and</span> <span class="n">f</span><span class="p">[</span><span class="s2">"C"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">core</span><span class="p">[</span><span class="s2">"C"</span><span class="p">])</span></div>
+
+
+<div class="viewcode-block" id="CurrencyRules.classify">
+<a class="viewcode-back" href="../../developer_guide/api/network.html#metaboenrich.network.CurrencyRules.classify">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">classify</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">subs</span><span class="p">,</span> <span class="n">prods</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""{cofactor met_id: exchange partner or None} for the role-filtered</span>
+<span class="sd">        cofactors in a reaction.</span>
+
+<span class="sd">        Within each family, members on the two sides are paired, closest</span>
+<span class="sd">        formulas first (ATP pairs with ADP rather than AMP). A paired cofactor</span>
+<span class="sd">        is an exchanger; an unpaired one is made from, or turned into,</span>
+<span class="sd">        something outside its family, so it is kept. Cofactors pair</span>
+<span class="sd">        one-to-one. Loaded carriers (acyl-CoAs, UDP-sugars) may partner more</span>
+<span class="sd">        than one cofactor, because reactions are stored as sets and lose</span>
+<span class="sd">        stoichiometry (thiolase: acetoacetyl-CoA + CoA -&gt; 2 acetyl-CoA). They</span>
+<span class="sd">        are ordinary metabolites, so their own edges are never removed.</span>
+<span class="sd">        """</span>
+        <span class="n">present</span> <span class="o">=</span> <span class="p">(</span><span class="n">subs</span> <span class="o">|</span> <span class="n">prods</span><span class="p">)</span> <span class="o">&amp;</span> <span class="bp">self</span><span class="o">.</span><span class="n">family_of</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">fam</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">({</span><span class="bp">self</span><span class="o">.</span><span class="n">family_of</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">present</span><span class="p">}):</span>
+            <span class="n">left</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">m</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">subs</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">in_family</span><span class="p">(</span><span class="n">fam</span><span class="p">,</span> <span class="n">m</span><span class="p">))</span>
+            <span class="n">right</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">m</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">prods</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">in_family</span><span class="p">(</span><span class="n">fam</span><span class="p">,</span> <span class="n">m</span><span class="p">))</span>
+            <span class="n">pairs</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">_distance</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">),</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">left</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">right</span><span class="p">)</span>
+            <span class="n">partner</span> <span class="o">=</span> <span class="p">{}</span>
+            <span class="n">reusable</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">m</span><span class="p">:</span> <span class="n">m</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">family_of</span>
+            <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">pairs</span><span class="p">:</span>
+                <span class="k">if</span> <span class="p">(</span><span class="n">a</span> <span class="ow">in</span> <span class="n">partner</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">reusable</span><span class="p">(</span><span class="n">a</span><span class="p">))</span> <span class="ow">or</span> <span class="p">(</span><span class="n">b</span> <span class="ow">in</span> <span class="n">partner</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">reusable</span><span class="p">(</span><span class="n">b</span><span class="p">)):</span>
+                    <span class="k">continue</span>
+                <span class="k">if</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">partner</span> <span class="ow">and</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">partner</span><span class="p">:</span>
+                    <span class="k">continue</span>
+                <span class="n">partner</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+                <span class="n">partner</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">a</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">present</span><span class="p">:</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">family_of</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">==</span> <span class="n">fam</span><span class="p">:</span>
+                    <span class="n">result</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">=</span> <span class="n">partner</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">result</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_distance</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+        <span class="n">fa</span><span class="p">,</span> <span class="n">fb</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">formulas</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">Counter</span><span class="p">()),</span> <span class="bp">self</span><span class="o">.</span><span class="n">formulas</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">Counter</span><span class="p">())</span>
+        <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">fa</span><span class="p">[</span><span class="n">el</span><span class="p">]</span> <span class="o">-</span> <span class="n">fb</span><span class="p">[</span><span class="n">el</span><span class="p">])</span> <span class="k">for</span> <span class="n">el</span> <span class="ow">in</span> <span class="nb">set</span><span class="p">(</span><span class="n">fa</span><span class="p">)</span> <span class="o">|</span> <span class="nb">set</span><span class="p">(</span><span class="n">fb</span><span class="p">))</span></div>
+
+
+
+<div class="viewcode-block" id="resolve_currency">
+<a class="viewcode-back" href="../../developer_guide/api/network.html#metaboenrich.network.resolve_currency">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">resolve_currency</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"role"</span><span class="p">,</span> <span class="n">use_defaults</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">extra_ids</span><span class="o">=</span><span class="p">(),</span> <span class="n">degree_cutoff</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                     <span class="n">max_reaction_size</span><span class="o">=</span><span class="mi">20</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Build the currency rules.</span>
+
+<span class="sd">    mode 'role':   inorganic currency removed everywhere; cofactors removed only</span>
+<span class="sd">                   where they act as exchangers (see module docstring).</span>
+<span class="sd">    mode 'remove': every default currency metabolite removed everywhere.</span>
+<span class="sd">    Returns (rules, names not found in the model).</span>
+<span class="sd">    """</span>
+    <span class="n">by_name</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">formulas</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">species</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+        <span class="n">by_name</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">met_id</span><span class="p">)</span>
+        <span class="n">formulas</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">met_id</span><span class="p">,</span> <span class="n">parse_formula</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">formula</span><span class="p">))</span>
+
+    <span class="n">removed</span><span class="p">,</span> <span class="n">family_of</span><span class="p">,</span> <span class="n">members</span><span class="p">,</span> <span class="n">loaded_core</span><span class="p">,</span> <span class="n">loaded_tokens</span><span class="p">,</span> <span class="n">missing</span> <span class="o">=</span> <span class="p">{},</span> <span class="p">{},</span> <span class="p">{},</span> <span class="p">{},</span> <span class="p">{},</span> <span class="p">[]</span>
+    <span class="n">pools</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="n">met_names</span> <span class="o">=</span> <span class="p">{</span><span class="n">s</span><span class="o">.</span><span class="n">met_id</span><span class="p">:</span> <span class="n">s</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">species</span><span class="o">.</span><span class="n">values</span><span class="p">()}</span>
+    <span class="k">if</span> <span class="n">use_defaults</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">names</span><span class="p">,</span> <span class="n">reason</span> <span class="ow">in</span> <span class="p">((</span><span class="n">INORGANIC_CURRENCY</span><span class="p">,</span> <span class="s2">"inorganic"</span><span class="p">),</span> <span class="p">(</span><span class="n">CARRIER_CURRENCY</span><span class="p">,</span> <span class="s2">"generic carrier"</span><span class="p">)):</span>
+            <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">by_name</span><span class="p">:</span>
+                    <span class="n">removed</span><span class="p">[</span><span class="n">by_name</span><span class="p">[</span><span class="n">name</span><span class="p">]]</span> <span class="o">=</span> <span class="n">reason</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">missing</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">POOL_METABOLITES</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">by_name</span><span class="p">:</span>
+                <span class="n">pools</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">by_name</span><span class="p">[</span><span class="n">name</span><span class="p">])</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">missing</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">fam</span><span class="p">,</span> <span class="n">spec</span> <span class="ow">in</span> <span class="n">COFACTOR_FAMILIES</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">ids</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">spec</span><span class="p">[</span><span class="s2">"members"</span><span class="p">]:</span>
+                <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">by_name</span><span class="p">:</span>
+                    <span class="n">ids</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">by_name</span><span class="p">[</span><span class="n">name</span><span class="p">])</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">missing</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+            <span class="n">members</span><span class="p">[</span><span class="n">fam</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span>
+            <span class="k">if</span> <span class="s2">"loaded"</span> <span class="ow">in</span> <span class="n">spec</span> <span class="ow">and</span> <span class="n">spec</span><span class="p">[</span><span class="s2">"loaded"</span><span class="p">]</span> <span class="ow">in</span> <span class="n">by_name</span><span class="p">:</span>
+                <span class="n">loaded_core</span><span class="p">[</span><span class="n">fam</span><span class="p">]</span> <span class="o">=</span> <span class="n">formulas</span><span class="p">[</span><span class="n">by_name</span><span class="p">[</span><span class="n">spec</span><span class="p">[</span><span class="s2">"loaded"</span><span class="p">]]]</span>
+                <span class="n">loaded_tokens</span><span class="p">[</span><span class="n">fam</span><span class="p">]</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span>
+                    <span class="sa">r</span><span class="s2">"(?&lt;![A-Za-z0-9])(?:"</span> <span class="o">+</span> <span class="s2">"|"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">escape</span><span class="p">,</span> <span class="n">spec</span><span class="p">[</span><span class="s2">"tokens"</span><span class="p">]))</span> <span class="o">+</span> <span class="sa">r</span><span class="s2">")(?![A-Za-z])"</span><span class="p">,</span>
+                    <span class="n">re</span><span class="o">.</span><span class="n">IGNORECASE</span><span class="p">)</span>  <span class="c1"># Human-GEM writes both "UDP-glucose" and "udp-ribose"</span>
+            <span class="k">for</span> <span class="n">met</span> <span class="ow">in</span> <span class="n">ids</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s2">"remove"</span><span class="p">:</span>
+                    <span class="n">removed</span><span class="p">[</span><span class="n">met</span><span class="p">]</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"cofactor (</span><span class="si">{</span><span class="n">fam</span><span class="si">}</span><span class="s2">)"</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">family_of</span><span class="p">[</span><span class="n">met</span><span class="p">]</span> <span class="o">=</span> <span class="n">fam</span>
+    <span class="k">for</span> <span class="n">met</span> <span class="ow">in</span> <span class="n">extra_ids</span><span class="p">:</span>
+        <span class="n">removed</span><span class="p">[</span><span class="n">met</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"user supplied"</span>
+        <span class="n">family_of</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">met</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">degree_cutoff</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">deg</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">metabolite_degrees</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">max_reaction_size</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">met</span><span class="p">,</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">deg</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="k">if</span> <span class="n">d</span> <span class="o">&gt;</span> <span class="n">degree_cutoff</span> <span class="ow">and</span> <span class="n">met</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">removed</span> <span class="ow">and</span> <span class="n">met</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">family_of</span><span class="p">:</span>
+                <span class="n">removed</span><span class="p">[</span><span class="n">met</span><span class="p">]</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"degree </span><span class="si">{</span><span class="n">d</span><span class="si">}</span><span class="s2"> &gt; </span><span class="si">{</span><span class="n">degree_cutoff</span><span class="si">}</span><span class="s2">"</span>
+    <span class="k">return</span> <span class="n">CurrencyRules</span><span class="p">(</span><span class="n">removed</span><span class="p">,</span> <span class="n">family_of</span><span class="p">,</span> <span class="n">members</span><span class="p">,</span> <span class="n">loaded_core</span><span class="p">,</span> <span class="n">formulas</span><span class="p">,</span> <span class="n">pools</span><span class="p">,</span>
+                         <span class="n">names</span><span class="o">=</span><span class="n">met_names</span><span class="p">,</span> <span class="n">loaded_tokens</span><span class="o">=</span><span class="n">loaded_tokens</span><span class="p">),</span> <span class="n">missing</span></div>
+
+
+
+<div class="viewcode-block" id="Graph">
+<a class="viewcode-back" href="../../developer_guide/api/network.html#metaboenrich.network.Graph">[docs]</a>
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Graph</span><span class="p">:</span>
+    <span class="n">node_ids</span><span class="p">:</span> <span class="nb">list</span>          <span class="c1"># met_id (metabolite nodes) or reaction id</span>
+    <span class="n">node_names</span><span class="p">:</span> <span class="nb">list</span>
+    <span class="n">is_reaction</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>  <span class="c1"># bool per node</span>
+    <span class="n">edges</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>        <span class="c1"># (m, 2) int array, [metabolite, reaction]</span>
+    <span class="c1"># Directed arcs for §2.1: (u, v) pairs, metabolite-&gt;reaction or reaction-&gt;metabolite</span>
+    <span class="n">arcs</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="n">reaction_genes</span><span class="p">:</span> <span class="nb">dict</span>     <span class="c1"># reaction node index -&gt; [ensembl ids]</span>
+    <span class="n">index</span><span class="p">:</span> <span class="nb">dict</span>              <span class="c1"># node id -&gt; node index</span>
+    <span class="c1"># (met_id, reaction id, "kept" | "exchange", partner met_id or "") for</span>
+    <span class="c1"># every role-filtered cofactor occurrence in a reaction that made it into the graph</span>
+    <span class="n">currency_audit</span><span class="p">:</span> <span class="nb">list</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
+    <span class="n">edge_side</span><span class="p">:</span> <span class="nb">list</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>    <span class="c1"># per edge: "substrate" | "product"</span>
+    <span class="n">reversible</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">dict</span><span class="p">)</span>   <span class="c1"># reaction node index -&gt; bool</span>
+    <span class="c1"># carbon-channel mode (build_graph atom_pairs=...): channel node -&gt; original</span>
+    <span class="c1"># reaction id; reactions kept whole for lack of a mapping; mapped reactions</span>
+    <span class="c1"># dropped because no carbon pair survived the currency rules</span>
+    <span class="n">base_reaction</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">dict</span><span class="p">)</span>
+    <span class="n">unmapped_reactions</span><span class="p">:</span> <span class="nb">list</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
+    <span class="n">no_pair_reactions</span><span class="p">:</span> <span class="nb">list</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
+    <span class="c1"># build_graph(merge_duplicates=True): kept reaction node -&gt; ids of the</span>
+    <span class="c1"># compartment copies merged into it</span>
+    <span class="n">merged_copies</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">dict</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">n</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">node_ids</span><span class="p">)</span>
+
+<div class="viewcode-block" id="Graph.reactions_of">
+<a class="viewcode-back" href="../../developer_guide/api/network.html#metaboenrich.network.Graph.reactions_of">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reactions_of</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">i</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Human-GEM reaction ids behind reaction node i, merged compartment copies included."""</span>
+        <span class="k">return</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">base_reaction</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">node_ids</span><span class="p">[</span><span class="n">i</span><span class="p">])]</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">merged_copies</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="p">[])</span></div>
+
+
+<div class="viewcode-block" id="Graph.incidence">
+<a class="viewcode-back" href="../../developer_guide/api/network.html#metaboenrich.network.Graph.incidence">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">incidence</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Signed edge-node incidence matrix B (m x n); Laplacian L = B^T B."""</span>
+        <span class="n">m</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">edges</span><span class="p">)</span>
+        <span class="n">rows</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">repeat</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">m</span><span class="p">),</span> <span class="mi">2</span><span class="p">)</span>
+        <span class="n">cols</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">edges</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
+        <span class="n">vals</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">tile</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">],</span> <span class="n">m</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_matrix</span><span class="p">((</span><span class="n">vals</span><span class="p">,</span> <span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">cols</span><span class="p">)),</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">n</span><span class="p">))</span></div>
+
+
+<div class="viewcode-block" id="Graph.components">
+<a class="viewcode-back" href="../../developer_guide/api/network.html#metaboenrich.network.Graph.components">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">components</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Connected-component label per node (undirected)."""</span>
+        <span class="n">u</span><span class="p">,</span> <span class="n">v</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">edges</span><span class="o">.</span><span class="n">T</span>
+        <span class="n">adj</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_matrix</span><span class="p">((</span><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">u</span><span class="p">)),</span> <span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">)),</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">n</span><span class="p">))</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">labels</span> <span class="o">=</span> <span class="n">connected_components</span><span class="p">(</span><span class="n">adj</span><span class="p">,</span> <span class="n">directed</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">labels</span></div>
+
+
+<div class="viewcode-block" id="Graph.reachable_from">
+<a class="viewcode-back" href="../../developer_guide/api/network.html#metaboenrich.network.Graph.reachable_from">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reachable_from</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">start</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Nodes reachable from `start` following directed arcs (for §2.2)."""</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"_succ"</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_succ</span> <span class="o">=</span> <span class="p">[[]</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n</span><span class="p">)]</span>
+            <span class="k">for</span> <span class="n">u</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">arcs</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_succ</span><span class="p">[</span><span class="n">u</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+        <span class="n">seen</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+        <span class="n">seen</span><span class="p">[</span><span class="n">start</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="n">queue</span> <span class="o">=</span> <span class="n">deque</span><span class="p">([</span><span class="n">start</span><span class="p">])</span>
+        <span class="k">while</span> <span class="n">queue</span><span class="p">:</span>
+            <span class="n">u</span> <span class="o">=</span> <span class="n">queue</span><span class="o">.</span><span class="n">popleft</span><span class="p">()</span>
+            <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_succ</span><span class="p">[</span><span class="n">u</span><span class="p">]:</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="n">seen</span><span class="p">[</span><span class="n">v</span><span class="p">]:</span>
+                    <span class="n">seen</span><span class="p">[</span><span class="n">v</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+                    <span class="n">queue</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">seen</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="metabolite_degrees">
+<a class="viewcode-back" href="../../developer_guide/api/network.html#metaboenrich.network.metabolite_degrees">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">metabolite_degrees</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">max_reaction_size</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Reactions per metabolite (compartments collapsed, no currency handling)."""</span>
+    <span class="n">deg</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">subs</span><span class="p">,</span> <span class="n">prods</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">_usable_reactions</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">max_reaction_size</span><span class="p">,</span> <span class="n">rules</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">met</span> <span class="ow">in</span> <span class="n">subs</span> <span class="o">|</span> <span class="n">prods</span><span class="p">:</span>
+            <span class="n">deg</span><span class="p">[</span><span class="n">met</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="n">names</span> <span class="o">=</span> <span class="p">{</span><span class="n">s</span><span class="o">.</span><span class="n">met_id</span><span class="p">:</span> <span class="n">s</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">species</span><span class="o">.</span><span class="n">values</span><span class="p">()}</span>
+    <span class="k">return</span> <span class="n">deg</span><span class="p">,</span> <span class="n">names</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_usable_reactions</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">max_reaction_size</span><span class="p">,</span> <span class="n">rules</span><span class="p">,</span> <span class="n">drop_objective</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">drop_reactions</span><span class="o">=</span><span class="nb">frozenset</span><span class="p">(),</span> <span class="n">merge</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Yield (reaction, substrate met_ids, product met_ids, audit rows) after</span>
+<span class="sd">    collapsing compartments and applying the currency rules.</span>
+
+<span class="sd">    Dropped: the objective (biomass) reaction, blocked reactions, reactions</span>
+<span class="sd">    containing a lumped pool metabolite (when rules are given), reactions</span>
+<span class="sd">    with more than `max_reaction_size` metabolites (pool/biomass-like</span>
+<span class="sd">    pseudo-reactions; None disables the cap), and reactions left with &lt; 2</span>
+<span class="sd">    distinct metabolites (transport, exchange, or reactions made only of</span>
+<span class="sd">    currency metabolites).</span>
+<span class="sd">    """</span>
+    <span class="k">for</span> <span class="n">rxn</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">reactions</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">drop_objective</span> <span class="ow">and</span> <span class="n">rxn</span><span class="o">.</span><span class="n">is_objective</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="p">(</span><span class="n">rxn</span><span class="o">.</span><span class="n">forward</span> <span class="ow">or</span> <span class="n">rxn</span><span class="o">.</span><span class="n">backward</span><span class="p">)</span> <span class="ow">or</span> <span class="n">rxn</span><span class="o">.</span><span class="n">id</span> <span class="ow">in</span> <span class="n">drop_reactions</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">subs</span> <span class="o">=</span> <span class="p">{</span><span class="n">model</span><span class="o">.</span><span class="n">species</span><span class="p">[</span><span class="n">s</span><span class="p">]</span><span class="o">.</span><span class="n">met_id</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">rxn</span><span class="o">.</span><span class="n">substrates</span><span class="p">}</span>
+        <span class="n">prods</span> <span class="o">=</span> <span class="p">{</span><span class="n">model</span><span class="o">.</span><span class="n">species</span><span class="p">[</span><span class="n">s</span><span class="p">]</span><span class="o">.</span><span class="n">met_id</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">rxn</span><span class="o">.</span><span class="n">products</span><span class="p">}</span>
+        <span class="k">if</span> <span class="n">rules</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="p">(</span><span class="n">subs</span> <span class="o">|</span> <span class="n">prods</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">rules</span><span class="o">.</span><span class="n">pools</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="k">if</span> <span class="n">merge</span><span class="p">:</span>
+            <span class="n">subs</span> <span class="o">=</span> <span class="p">{</span><span class="n">merge</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">m</span><span class="p">)</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">subs</span><span class="p">}</span>
+            <span class="n">prods</span> <span class="o">=</span> <span class="p">{</span><span class="n">merge</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">m</span><span class="p">)</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">prods</span><span class="p">}</span>
+        <span class="k">if</span> <span class="n">rules</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">edited</span> <span class="o">=</span> <span class="n">rules</span><span class="o">.</span><span class="n">edits</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">rxn</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="nb">set</span><span class="p">())</span>
+            <span class="n">subs</span><span class="p">,</span> <span class="n">prods</span> <span class="o">=</span> <span class="n">subs</span> <span class="o">-</span> <span class="n">edited</span><span class="p">,</span> <span class="n">prods</span> <span class="o">-</span> <span class="n">edited</span>
+        <span class="n">both</span> <span class="o">=</span> <span class="n">subs</span> <span class="o">&amp;</span> <span class="n">prods</span>  <span class="c1"># same metabolite on both sides, e.g. transport</span>
+        <span class="n">subs</span><span class="p">,</span> <span class="n">prods</span> <span class="o">=</span> <span class="n">subs</span> <span class="o">-</span> <span class="n">both</span><span class="p">,</span> <span class="n">prods</span> <span class="o">-</span> <span class="n">both</span>
+        <span class="n">audit</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">if</span> <span class="n">rules</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">drop</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">rules</span><span class="o">.</span><span class="n">removed</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">met</span><span class="p">,</span> <span class="n">partner</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">rules</span><span class="o">.</span><span class="n">classify</span><span class="p">(</span><span class="n">subs</span><span class="p">,</span> <span class="n">prods</span><span class="p">)</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
+                <span class="k">if</span> <span class="n">partner</span><span class="p">:</span>
+                    <span class="n">drop</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">met</span><span class="p">)</span>
+                <span class="n">audit</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">met</span><span class="p">,</span> <span class="n">rxn</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="s2">"exchange"</span> <span class="k">if</span> <span class="n">partner</span> <span class="k">else</span> <span class="s2">"kept"</span><span class="p">,</span> <span class="n">partner</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">))</span>
+            <span class="n">subs</span><span class="p">,</span> <span class="n">prods</span> <span class="o">=</span> <span class="n">subs</span> <span class="o">-</span> <span class="n">drop</span><span class="p">,</span> <span class="n">prods</span> <span class="o">-</span> <span class="n">drop</span>
+        <span class="n">mets</span> <span class="o">=</span> <span class="n">subs</span> <span class="o">|</span> <span class="n">prods</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">mets</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">2</span> <span class="ow">or</span> <span class="p">(</span><span class="n">max_reaction_size</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">mets</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">max_reaction_size</span><span class="p">):</span>
+            <span class="k">continue</span>
+        <span class="k">yield</span> <span class="n">rxn</span><span class="p">,</span> <span class="n">subs</span><span class="p">,</span> <span class="n">prods</span><span class="p">,</span> <span class="n">audit</span>
+
+
+<div class="viewcode-block" id="transport_genes">
+<a class="viewcode-back" href="../../developer_guide/api/network.html#metaboenrich.network.transport_genes">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">transport_genes</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">rules</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""{met_id: {Ensembl gene, ...}} for transporters. Transport reactions have</span>
+<span class="sd">    the same metabolite on both sides once compartments are merged, so they are</span>
+<span class="sd">    not in the graph; this keeps their genes linked to what they carry.</span>
+<span class="sd">    Currency metabolites removed everywhere (H+, Na+, ...) are skipped."""</span>
+    <span class="n">removed</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">rules</span><span class="o">.</span><span class="n">removed</span><span class="p">)</span> <span class="k">if</span> <span class="n">rules</span> <span class="k">else</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">rxn</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">reactions</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">rxn</span><span class="o">.</span><span class="n">genes</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">subs</span> <span class="o">=</span> <span class="p">{</span><span class="n">model</span><span class="o">.</span><span class="n">species</span><span class="p">[</span><span class="n">s</span><span class="p">]</span><span class="o">.</span><span class="n">met_id</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">rxn</span><span class="o">.</span><span class="n">substrates</span><span class="p">}</span>
+        <span class="n">prods</span> <span class="o">=</span> <span class="p">{</span><span class="n">model</span><span class="o">.</span><span class="n">species</span><span class="p">[</span><span class="n">s</span><span class="p">]</span><span class="o">.</span><span class="n">met_id</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">rxn</span><span class="o">.</span><span class="n">products</span><span class="p">}</span>
+        <span class="k">for</span> <span class="n">met</span> <span class="ow">in</span> <span class="p">(</span><span class="n">subs</span> <span class="o">&amp;</span> <span class="n">prods</span><span class="p">)</span> <span class="o">-</span> <span class="n">removed</span><span class="p">:</span>
+            <span class="n">out</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">met</span><span class="p">,</span> <span class="nb">set</span><span class="p">())</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">rxn</span><span class="o">.</span><span class="n">genes</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">out</span></div>
+
+
+
+<div class="viewcode-block" id="build_graph">
+<a class="viewcode-back" href="../../developer_guide/api/network.html#metaboenrich.network.build_graph">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_graph</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">rules</span><span class="p">,</span> <span class="n">max_reaction_size</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">drop_objective</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">atom_pairs</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">drop_unmapped</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                <span class="n">drop_reactions</span><span class="o">=</span><span class="nb">frozenset</span><span class="p">(),</span> <span class="n">merge</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">merge_names</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">merge_duplicates</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""atom_pairs: optional {reaction id: [(substrate, product, n_carbons), ...]}</span>
+<span class="sd">    (see metaboenrich.atoms). A mapped reaction becomes one channel node per</span>
+<span class="sd">    carbon-sharing pair that survives the currency rules, so current can only</span>
+<span class="sd">    follow carbon skeletons (glutamate -&gt; 2-oxoglutarate, not glutamate -&gt;</span>
+<span class="sd">    alanine, in a transaminase). A mapped reaction left with no pair is</span>
+<span class="sd">    dropped. Unmapped reactions are kept whole and listed in</span>
+<span class="sd">    graph.unmapped_reactions. drop_reactions: reaction ids left out entirely</span>
+<span class="sd">    (e.g. transporters, see metaboenrich.atoms.transport_reactions).</span>
+<span class="sd">    merge / merge_names: {met_id: merged id} and {merged id: name}; merged</span>
+<span class="sd">    metabolites become one node (see metaboenrich.atoms.acyl_coa_merge).</span>
+<span class="sd">    Pools are checked on the original ids; atom_pairs and rules.edits must</span>
+<span class="sd">    use the merged ids. merge_duplicates: see _merge_duplicate_reactions."""</span>
+    <span class="n">met_names</span> <span class="o">=</span> <span class="p">{</span><span class="n">s</span><span class="o">.</span><span class="n">met_id</span><span class="p">:</span> <span class="n">s</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">species</span><span class="o">.</span><span class="n">values</span><span class="p">()}</span>
+    <span class="n">met_names</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">merge_names</span> <span class="ow">or</span> <span class="p">{})</span>
+    <span class="n">node_ids</span><span class="p">,</span> <span class="n">node_names</span><span class="p">,</span> <span class="n">is_rxn</span><span class="p">,</span> <span class="n">index</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">{}</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">node</span><span class="p">(</span><span class="n">nid</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">rxn</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">nid</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">index</span><span class="p">:</span>
+            <span class="n">index</span><span class="p">[</span><span class="n">nid</span><span class="p">]</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">node_ids</span><span class="p">)</span>
+            <span class="n">node_ids</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">nid</span><span class="p">)</span>
+            <span class="n">node_names</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+            <span class="n">is_rxn</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">rxn</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">index</span><span class="p">[</span><span class="n">nid</span><span class="p">]</span>
+
+    <span class="n">edges</span><span class="p">,</span> <span class="n">arcs</span><span class="p">,</span> <span class="n">reaction_genes</span><span class="p">,</span> <span class="n">audit_rows</span><span class="p">,</span> <span class="n">sides</span><span class="p">,</span> <span class="n">reversible</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">{},</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">{}</span>
+    <span class="n">base</span><span class="p">,</span> <span class="n">unmapped</span><span class="p">,</span> <span class="n">no_pairs</span> <span class="o">=</span> <span class="p">{},</span> <span class="p">[],</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">rxn</span><span class="p">,</span> <span class="n">subs</span><span class="p">,</span> <span class="n">prods</span><span class="p">,</span> <span class="n">audit</span> <span class="ow">in</span> <span class="n">_usable_reactions</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">max_reaction_size</span><span class="p">,</span> <span class="n">rules</span><span class="p">,</span> <span class="n">drop_objective</span><span class="p">,</span> <span class="n">drop_reactions</span><span class="p">,</span> <span class="n">merge</span><span class="p">):</span>
+        <span class="n">audit_rows</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">audit</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">atom_pairs</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">mapped</span> <span class="o">=</span> <span class="n">atom_pairs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">rxn</span><span class="o">.</span><span class="n">id</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">mapped</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">kept</span> <span class="o">=</span> <span class="p">[(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="o">*</span><span class="n">_</span> <span class="ow">in</span> <span class="n">mapped</span> <span class="k">if</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">subs</span> <span class="ow">and</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">prods</span><span class="p">]</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="n">kept</span><span class="p">:</span>
+                    <span class="n">no_pairs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">rxn</span><span class="o">.</span><span class="n">id</span><span class="p">)</span>
+                    <span class="k">continue</span>
+                <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">kept</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+                    <span class="n">cid</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">rxn</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">#</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">kept</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="n">rxn</span><span class="o">.</span><span class="n">id</span>
+                    <span class="n">c</span> <span class="o">=</span> <span class="n">node</span><span class="p">(</span><span class="n">cid</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">rxn</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> [</span><span class="si">{</span><span class="n">met_names</span><span class="p">[</span><span class="n">a</span><span class="p">]</span><span class="si">}</span><span class="s2"> → </span><span class="si">{</span><span class="n">met_names</span><span class="p">[</span><span class="n">b</span><span class="p">]</span><span class="si">}</span><span class="s2">]"</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">kept</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="n">rxn</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+                    <span class="n">reaction_genes</span><span class="p">[</span><span class="n">c</span><span class="p">],</span> <span class="n">reversible</span><span class="p">[</span><span class="n">c</span><span class="p">],</span> <span class="n">base</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="o">=</span> <span class="n">rxn</span><span class="o">.</span><span class="n">genes</span><span class="p">,</span> <span class="n">rxn</span><span class="o">.</span><span class="n">forward</span> <span class="ow">and</span> <span class="n">rxn</span><span class="o">.</span><span class="n">backward</span><span class="p">,</span> <span class="n">rxn</span><span class="o">.</span><span class="n">id</span>
+                    <span class="n">ma</span><span class="p">,</span> <span class="n">mb</span> <span class="o">=</span> <span class="n">node</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">met_names</span><span class="p">[</span><span class="n">a</span><span class="p">],</span> <span class="kc">False</span><span class="p">),</span> <span class="n">node</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">met_names</span><span class="p">[</span><span class="n">b</span><span class="p">],</span> <span class="kc">False</span><span class="p">)</span>
+                    <span class="n">edges</span> <span class="o">+=</span> <span class="p">[(</span><span class="n">ma</span><span class="p">,</span> <span class="n">c</span><span class="p">),</span> <span class="p">(</span><span class="n">mb</span><span class="p">,</span> <span class="n">c</span><span class="p">)]</span>
+                    <span class="n">sides</span> <span class="o">+=</span> <span class="p">[</span><span class="s2">"substrate"</span><span class="p">,</span> <span class="s2">"product"</span><span class="p">]</span>
+                    <span class="k">if</span> <span class="n">rxn</span><span class="o">.</span><span class="n">forward</span><span class="p">:</span>
+                        <span class="n">arcs</span> <span class="o">+=</span> <span class="p">[(</span><span class="n">ma</span><span class="p">,</span> <span class="n">c</span><span class="p">),</span> <span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">mb</span><span class="p">)]</span>
+                    <span class="k">if</span> <span class="n">rxn</span><span class="o">.</span><span class="n">backward</span><span class="p">:</span>
+                        <span class="n">arcs</span> <span class="o">+=</span> <span class="p">[(</span><span class="n">mb</span><span class="p">,</span> <span class="n">c</span><span class="p">),</span> <span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">ma</span><span class="p">)]</span>
+                <span class="k">continue</span>
+            <span class="n">unmapped</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">rxn</span><span class="o">.</span><span class="n">id</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">drop_unmapped</span><span class="p">:</span>
+                <span class="k">continue</span>
+        <span class="n">r</span> <span class="o">=</span> <span class="n">node</span><span class="p">(</span><span class="n">rxn</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="n">rxn</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+        <span class="n">reaction_genes</span><span class="p">[</span><span class="n">r</span><span class="p">]</span> <span class="o">=</span> <span class="n">rxn</span><span class="o">.</span><span class="n">genes</span>
+        <span class="n">reversible</span><span class="p">[</span><span class="n">r</span><span class="p">]</span> <span class="o">=</span> <span class="n">rxn</span><span class="o">.</span><span class="n">forward</span> <span class="ow">and</span> <span class="n">rxn</span><span class="o">.</span><span class="n">backward</span>
+        <span class="n">base</span><span class="p">[</span><span class="n">r</span><span class="p">]</span> <span class="o">=</span> <span class="n">rxn</span><span class="o">.</span><span class="n">id</span>
+        <span class="k">for</span> <span class="n">met</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">subs</span><span class="p">):</span>
+            <span class="n">m</span> <span class="o">=</span> <span class="n">node</span><span class="p">(</span><span class="n">met</span><span class="p">,</span> <span class="n">met_names</span><span class="p">[</span><span class="n">met</span><span class="p">],</span> <span class="kc">False</span><span class="p">)</span>
+            <span class="n">edges</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">m</span><span class="p">,</span> <span class="n">r</span><span class="p">))</span>
+            <span class="n">sides</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"substrate"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">rxn</span><span class="o">.</span><span class="n">forward</span><span class="p">:</span>
+                <span class="n">arcs</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">m</span><span class="p">,</span> <span class="n">r</span><span class="p">))</span>
+            <span class="k">if</span> <span class="n">rxn</span><span class="o">.</span><span class="n">backward</span><span class="p">:</span>
+                <span class="n">arcs</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">r</span><span class="p">,</span> <span class="n">m</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">met</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">prods</span><span class="p">):</span>
+            <span class="n">m</span> <span class="o">=</span> <span class="n">node</span><span class="p">(</span><span class="n">met</span><span class="p">,</span> <span class="n">met_names</span><span class="p">[</span><span class="n">met</span><span class="p">],</span> <span class="kc">False</span><span class="p">)</span>
+            <span class="n">edges</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">m</span><span class="p">,</span> <span class="n">r</span><span class="p">))</span>
+            <span class="n">sides</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"product"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">rxn</span><span class="o">.</span><span class="n">forward</span><span class="p">:</span>
+                <span class="n">arcs</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">r</span><span class="p">,</span> <span class="n">m</span><span class="p">))</span>
+            <span class="k">if</span> <span class="n">rxn</span><span class="o">.</span><span class="n">backward</span><span class="p">:</span>
+                <span class="n">arcs</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">m</span><span class="p">,</span> <span class="n">r</span><span class="p">))</span>
+
+    <span class="n">g</span> <span class="o">=</span> <span class="n">Graph</span><span class="p">(</span>
+        <span class="n">node_ids</span><span class="o">=</span><span class="n">node_ids</span><span class="p">,</span>
+        <span class="n">node_names</span><span class="o">=</span><span class="n">node_names</span><span class="p">,</span>
+        <span class="n">is_reaction</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">is_rxn</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">),</span>
+        <span class="n">edges</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">edges</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">),</span>
+        <span class="n">arcs</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">arcs</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">),</span>
+        <span class="n">reaction_genes</span><span class="o">=</span><span class="n">reaction_genes</span><span class="p">,</span>
+        <span class="n">index</span><span class="o">=</span><span class="n">index</span><span class="p">,</span>
+        <span class="n">currency_audit</span><span class="o">=</span><span class="n">audit_rows</span><span class="p">,</span>
+        <span class="n">edge_side</span><span class="o">=</span><span class="n">sides</span><span class="p">,</span>
+        <span class="n">reversible</span><span class="o">=</span><span class="n">reversible</span><span class="p">,</span>
+        <span class="n">base_reaction</span><span class="o">=</span><span class="n">base</span><span class="p">,</span>
+        <span class="n">unmapped_reactions</span><span class="o">=</span><span class="n">unmapped</span><span class="p">,</span>
+        <span class="n">no_pair_reactions</span><span class="o">=</span><span class="n">no_pairs</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">_merge_duplicate_reactions</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">g</span><span class="p">)</span> <span class="k">if</span> <span class="n">merge_duplicates</span> <span class="k">else</span> <span class="n">g</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_merge_duplicate_reactions</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">g</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""One node per link of reactions that are identical once compartments are merged.</span>
+
+<span class="sd">    Human-GEM writes many reactions once per compartment (12-HPETE</span>
+<span class="sd">    hydroxymutase six times, carbonic anhydrase three); after the merge each</span>
+<span class="sd">    copy would add its own node and links, inflating hub degrees by the</span>
+<span class="sd">    model's multiplicity. Copies are reactions listing the same metabolites on</span>
+<span class="sd">    the same sides before any rule; a copy's node merges into an earlier</span>
+<span class="sd">    one when both also carry the same links. The kept node gets the union of</span>
+<span class="sd">    the copies' genes and directions, so no gene, link or direction is lost.</span>
+<span class="sd">    The merged reaction ids are in graph.merged_copies (kept node -&gt; ids)."""</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">signature</span><span class="p">(</span><span class="n">rid</span><span class="p">):</span>
+        <span class="n">r</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">reactions</span><span class="p">[</span><span class="n">rid</span><span class="p">]</span>
+        <span class="k">return</span> <span class="p">(</span><span class="nb">frozenset</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">species</span><span class="p">[</span><span class="n">s</span><span class="p">]</span><span class="o">.</span><span class="n">met_id</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">r</span><span class="o">.</span><span class="n">substrates</span><span class="p">),</span>
+                <span class="nb">frozenset</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">species</span><span class="p">[</span><span class="n">s</span><span class="p">]</span><span class="o">.</span><span class="n">met_id</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">r</span><span class="o">.</span><span class="n">products</span><span class="p">))</span>
+
+    <span class="n">inc</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">r</span><span class="p">),</span> <span class="n">side</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">g</span><span class="o">.</span><span class="n">edges</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span> <span class="n">g</span><span class="o">.</span><span class="n">edge_side</span><span class="p">):</span>
+        <span class="n">inc</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="nb">set</span><span class="p">())</span><span class="o">.</span><span class="n">add</span><span class="p">((</span><span class="n">m</span><span class="p">,</span> <span class="n">side</span><span class="p">))</span>
+    <span class="n">first</span><span class="p">,</span> <span class="n">keep_of</span> <span class="o">=</span> <span class="p">{},</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">g</span><span class="o">.</span><span class="n">n</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">g</span><span class="o">.</span><span class="n">is_reaction</span><span class="p">[</span><span class="n">i</span><span class="p">]:</span>
+            <span class="n">keep_of</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">first</span><span class="o">.</span><span class="n">setdefault</span><span class="p">((</span><span class="n">signature</span><span class="p">(</span><span class="n">g</span><span class="o">.</span><span class="n">base_reaction</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span> <span class="nb">frozenset</span><span class="p">(</span><span class="n">inc</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="p">()))),</span> <span class="n">i</span><span class="p">)</span>
+    <span class="n">gone</span> <span class="o">=</span> <span class="p">{</span><span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">keep_of</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">k</span> <span class="o">!=</span> <span class="n">i</span><span class="p">}</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">gone</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">g</span>
+
+    <span class="n">new</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">g</span><span class="o">.</span><span class="n">n</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">i</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">gone</span><span class="p">:</span>
+            <span class="n">new</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">new</span><span class="p">)</span>
+    <span class="n">to</span> <span class="o">=</span> <span class="p">{</span><span class="n">i</span><span class="p">:</span> <span class="n">new</span><span class="p">[</span><span class="n">keep_of</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">i</span><span class="p">)]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">g</span><span class="o">.</span><span class="n">n</span><span class="p">)}</span>
+
+    <span class="n">genes</span><span class="p">,</span> <span class="n">merged</span><span class="p">,</span> <span class="n">dirs</span> <span class="o">=</span> <span class="p">{},</span> <span class="p">{},</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">keep_of</span><span class="p">):</span>
+        <span class="n">k</span><span class="p">,</span> <span class="n">r</span> <span class="o">=</span> <span class="n">to</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">model</span><span class="o">.</span><span class="n">reactions</span><span class="p">[</span><span class="n">g</span><span class="o">.</span><span class="n">base_reaction</span><span class="p">[</span><span class="n">i</span><span class="p">]]</span>
+        <span class="n">genes</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="p">[])</span>
+        <span class="n">genes</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">+=</span> <span class="p">[</span><span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">g</span><span class="o">.</span><span class="n">reaction_genes</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">if</span> <span class="n">x</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">genes</span><span class="p">[</span><span class="n">k</span><span class="p">]]</span>
+        <span class="n">dirs</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="nb">set</span><span class="p">())</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s2">"f"</span><span class="p">}</span> <span class="k">if</span> <span class="n">r</span><span class="o">.</span><span class="n">forward</span> <span class="k">else</span> <span class="nb">set</span><span class="p">(),</span> <span class="p">{</span><span class="s2">"b"</span><span class="p">}</span> <span class="k">if</span> <span class="n">r</span><span class="o">.</span><span class="n">backward</span> <span class="k">else</span> <span class="nb">set</span><span class="p">())</span>
+        <span class="k">if</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">gone</span><span class="p">:</span>
+            <span class="n">merged</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="p">[])</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">g</span><span class="o">.</span><span class="n">base_reaction</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+    <span class="n">edges</span><span class="p">,</span> <span class="n">sides</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">r</span><span class="p">),</span> <span class="n">side</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">g</span><span class="o">.</span><span class="n">edges</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span> <span class="n">g</span><span class="o">.</span><span class="n">edge_side</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">r</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">gone</span><span class="p">:</span>
+            <span class="n">edges</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">new</span><span class="p">[</span><span class="n">m</span><span class="p">],</span> <span class="n">new</span><span class="p">[</span><span class="n">r</span><span class="p">]))</span>
+            <span class="n">sides</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">side</span><span class="p">)</span>
+    <span class="c1"># a copy running the other way adds its arcs; an identical arc is kept once</span>
+    <span class="n">arcs</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">((</span><span class="n">to</span><span class="p">[</span><span class="n">u</span><span class="p">],</span> <span class="n">to</span><span class="p">[</span><span class="n">v</span><span class="p">])</span> <span class="k">for</span> <span class="n">u</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">g</span><span class="o">.</span><span class="n">arcs</span><span class="o">.</span><span class="n">tolist</span><span class="p">()))</span>
+    <span class="n">keep</span> <span class="o">=</span> <span class="p">[</span><span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">g</span><span class="o">.</span><span class="n">n</span><span class="p">)</span> <span class="k">if</span> <span class="n">i</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">gone</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">Graph</span><span class="p">(</span>
+        <span class="n">node_ids</span><span class="o">=</span><span class="p">[</span><span class="n">g</span><span class="o">.</span><span class="n">node_ids</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">keep</span><span class="p">],</span>
+        <span class="n">node_names</span><span class="o">=</span><span class="p">[</span><span class="n">g</span><span class="o">.</span><span class="n">node_names</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">keep</span><span class="p">],</span>
+        <span class="n">is_reaction</span><span class="o">=</span><span class="n">g</span><span class="o">.</span><span class="n">is_reaction</span><span class="p">[</span><span class="n">keep</span><span class="p">],</span>
+        <span class="n">edges</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">edges</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">),</span>
+        <span class="n">arcs</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">arcs</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">),</span>
+        <span class="n">reaction_genes</span><span class="o">=</span><span class="n">genes</span><span class="p">,</span>
+        <span class="n">index</span><span class="o">=</span><span class="p">{</span><span class="n">g</span><span class="o">.</span><span class="n">node_ids</span><span class="p">[</span><span class="n">i</span><span class="p">]:</span> <span class="n">new</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">keep</span><span class="p">},</span>
+        <span class="n">currency_audit</span><span class="o">=</span><span class="n">g</span><span class="o">.</span><span class="n">currency_audit</span><span class="p">,</span>
+        <span class="n">edge_side</span><span class="o">=</span><span class="n">sides</span><span class="p">,</span>
+        <span class="n">reversible</span><span class="o">=</span><span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">d</span> <span class="o">==</span> <span class="p">{</span><span class="s2">"f"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">}</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">dirs</span><span class="o">.</span><span class="n">items</span><span class="p">()},</span>
+        <span class="n">base_reaction</span><span class="o">=</span><span class="p">{</span><span class="n">new</span><span class="p">[</span><span class="n">i</span><span class="p">]:</span> <span class="n">g</span><span class="o">.</span><span class="n">base_reaction</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">keep</span> <span class="k">if</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">g</span><span class="o">.</span><span class="n">base_reaction</span><span class="p">},</span>
+        <span class="n">unmapped_reactions</span><span class="o">=</span><span class="n">g</span><span class="o">.</span><span class="n">unmapped_reactions</span><span class="p">,</span>
+        <span class="n">no_pair_reactions</span><span class="o">=</span><span class="n">g</span><span class="o">.</span><span class="n">no_pair_reactions</span><span class="p">,</span>
+        <span class="n">merged_copies</span><span class="o">=</span><span class="n">merged</span><span class="p">,</span>
+    <span class="p">)</span>
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, The MetaboCatalyst team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+<div class="rst-versions mc-versions" data-toggle="rst-versions" role="note" aria-label="Versions" hidden>
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    <span class="mc-versions-label">MetaboCatalyst</span>
+    <span class="mc-versions-current">v: dev</span>
+    <span class="fa fa-caret-down"></span>
+  </span>
+  <div class="rst-other-versions">
+    <dl class="mc-versions-list">
+      <dt>Versions</dt>
+    </dl>
+    <dl>
+      <dt>On GitHub</dt>
+      <dd><a href="https://github.com/joreynajr/Metaboenrich-Currency-Gene-Predictor">Repository</a></dd>
+      <dd><a href="https://github.com/joreynajr/Metaboenrich-Currency-Gene-Predictor/issues">Issues</a></dd>
+    </dl>
+  </div>
+</div><script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,493 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>metaboenrich.flow &mdash; MetaboCatalyst documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/godot_like.css?v=5d4fd522" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.svg"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=130a53a1"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=fecb921e"></script>
+      <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+      <script src="../../_static/js/version_switcher.js?v=e8226c80"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="author" title="About these documents" href="../../about.html" />
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+   
+  <meta name="docs-version" content="dev">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Open+Sans:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+  <script>
+    /* Apply the saved light/dark choice before the page paints, so there is no flash. */
+    (function () {
+      try {
+        var t = localStorage.getItem("mc-theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html">
+            
+              <img src="../../_static/logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Get Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../get_started/index.html">Get Started</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/installation.html">Installation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../get_started/installation.html#requirements">Requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../get_started/installation.html#install">Install</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../get_started/installation.html#what-is-included">What is included</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../get_started/installation.html#check-the-installation">Check the installation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/quickstart.html">Quick start</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../get_started/quickstart.html#run-the-bundled-example">Run the bundled example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../get_started/quickstart.html#run-your-own-comparison">Run your own comparison</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../user_guide/index.html">User Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../user_guide/index.html#what-do-you-want-to-accomplish">What do you want to accomplish?</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/input_daa_table.html">Input: the DAA table</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/running.html">Running an analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/how_it_works.html">How MetaboCatalyst ranks genes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/modes.html">Other modes: current flow and the plain walk</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/outputs.html">Outputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/cytoscape.html">Viewing results in Cytoscape</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/network.html">The network</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/limitations.html">Known limitations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/versioning_and_upgrading.html">Versioning and upgrading</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Contributor Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contributor_guide/index.html">Contributor Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../contributor_guide/dev_setup.html">Development setup</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../contributor_guide/dev_setup.html#repository-layout">Repository layout</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../contributor_guide/testing.html">Testing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../contributor_guide/testing.html#the-network-snapshot">The network snapshot</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../contributor_guide/writing_docs.html">Writing documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../contributor_guide/writing_docs.html#build-it-locally">Build it locally</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../contributor_guide/writing_docs.html#where-things-are">Where things are</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../contributor_guide/writing_docs.html#conventions">Conventions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../contributor_guide/writing_docs.html#how-publishing-works">How publishing works</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../contributor_guide/release_process.html">Release process</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Developer Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../developer_guide/index.html">Developer Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../developer_guide/cli.html">Command-line reference</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/cli.html#metaboenrich.__main__-build_parser-named-arguments">Named Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer_guide/python_usage.html">Running from Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer_guide/api/index.html">Python API</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/api/daa.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.daa</span></code>: DAA loading and identifier mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/api/gem.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.gem</span></code>: Human-GEM: SBML parser and pinned download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/api/network.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.network</span></code>: Network construction and currency rules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/api/blend.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.blend</span></code>: Enzyme Function Score, steering and combination (–mode boost)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/api/walk.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.walk</span></code>: Absorbing random walk</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/api/flow.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.flow</span></code>: Kirchhoff–Ohm current flow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/api/scoring.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.scoring</span></code>: Result tables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/api/cytoscape.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.cytoscape</span></code>: GraphML export for Cytoscape</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer_guide/data_files.html">Data files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/data_files.html#data-included-in-the-repository"><code class="docutils literal notranslate"><span class="pre">data/</span></code> (included in the repository)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/data_files.html#network-the-locked-role-based-network"><code class="docutils literal notranslate"><span class="pre">network/</span></code>: the locked role-based network</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/data_files.html#metaboenrich-reaction-edits-tsv-model-corrections"><code class="docutils literal notranslate"><span class="pre">metaboenrich/reaction_edits.tsv</span></code>: model corrections</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer_guide/data_files.html#currency-lists">Currency lists</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Project</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../roadmap.html">Roadmap</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../roadmap.html#next">Next</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../roadmap.html#later">Later</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../roadmap.html#completed">Completed</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../releases.html">Releases</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../releases.html#in-development">0.2.0 (in development)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../releases.html#id1">0.1.1 (2026-09-28)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../releases.html#id2">0.1.0 (2026-09-28)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../about.html">About Us</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../about.html#team">Team</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../about.html#how-to-cite">How to cite</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../about.html#license">License</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../about.html#contact">Contact</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">MetaboCatalyst</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">metaboenrich.flow</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for metaboenrich.flow</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Kirchhoff-Ohm current flow over source-target pairs (protocol §1.4, §2.2).</span>
+
+<span class="sd">For each pair (s, t) the protocol solves L x = b with b_s = +1, b_t = -1.</span>
+<span class="sd">Rather than forming the pseudoinverse of L (dense, n^3), each connected</span>
+<span class="sd">component's Laplacian is grounded at one node and LU-factorised once. By</span>
+<span class="sd">linearity x_st = y_s - y_t, where y_v solves the grounded system for a unit</span>
+<span class="sd">injection at v, so only |S| + |T| solves are needed for all |S| x |T| pairs.</span>
+<span class="sd">Grounding shifts every potential by a constant, which leaves edge currents</span>
+<span class="sd">and effective resistances unchanged.</span>
+<span class="sd">"""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.sparse.linalg</span><span class="w"> </span><span class="kn">import</span> <span class="n">splu</span>
+
+
+<div class="viewcode-block" id="FlowResult">
+<a class="viewcode-back" href="../../developer_guide/api/flow.html#metaboenrich.flow.FlowResult">[docs]</a>
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">FlowResult</span><span class="p">:</span>
+    <span class="n">pairs</span><span class="p">:</span> <span class="nb">list</span>                <span class="c1"># retained (s, t) node-index pairs</span>
+    <span class="n">excluded</span><span class="p">:</span> <span class="nb">list</span>             <span class="c1"># (s, t, reason)</span>
+    <span class="c1"># Per-node arrays. Throughput is the fraction of a pair's unit current</span>
+    <span class="c1"># passing through a node; a node's own pairs (as s or t) are excluded.</span>
+    <span class="n">accumulated</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>    <span class="c1"># sum over pairs of w * throughput  (reaction "voltage" update, §1.4)</span>
+    <span class="n">conductivity</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>   <span class="c1"># weighted mean throughput</span>
+    <span class="n">bottleneck</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>     <span class="c1"># max throughput over pairs (1 = the only route for some pair)</span>
+    <span class="n">bottleneck_frac</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>  <span class="c1"># weighted fraction of pairs with throughput &gt;= tau</span>
+    <span class="c1"># Leave-one-out versions: the lowest value of the metric after dropping</span>
+    <span class="c1"># all pairs of any single source or target. A reaction that scores only</span>
+    <span class="c1"># because one metabolite has a single route out drops to ~0.</span>
+    <span class="n">conductivity_loo</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="n">bottleneck_loo</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="n">endpoint</span><span class="p">:</span> <span class="nb">dict</span>             <span class="c1"># node -&gt; {"pairs", "eff_conductance", "max_edge_share"}</span>
+    <span class="n">edge_current</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># per edge: weighted mean |current| over pairs</span>
+    <span class="n">edge_max_current</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># per edge: max |current| over pairs</span>
+    <span class="c1"># Set only by walk.absorbing_walk: net forward traffic per reaction, and run-level numbers</span>
+    <span class="n">net_forward</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">walk_info</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="kc">None</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_potentials</span><span class="p">(</span><span class="n">graph</span><span class="p">,</span> <span class="n">laplacian</span><span class="p">,</span> <span class="n">labels</span><span class="p">,</span> <span class="n">nodes</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""y_v for every v in `nodes`: potentials for a unit injection at v with</span>
+<span class="sd">    the first node of v's component grounded. Returns (n x len(nodes))."""</span>
+    <span class="n">Y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">graph</span><span class="o">.</span><span class="n">n</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">nodes</span><span class="p">)))</span>
+    <span class="n">col</span> <span class="o">=</span> <span class="p">{</span><span class="n">v</span><span class="p">:</span> <span class="n">j</span> <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">nodes</span><span class="p">)}</span>
+    <span class="k">for</span> <span class="n">comp</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">labels</span><span class="p">[</span><span class="n">nodes</span><span class="p">]):</span>
+        <span class="n">members</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">labels</span> <span class="o">==</span> <span class="n">comp</span><span class="p">)</span>
+        <span class="n">keep</span> <span class="o">=</span> <span class="n">members</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>  <span class="c1"># members[0] is grounded (potential 0)</span>
+        <span class="n">needed</span> <span class="o">=</span> <span class="p">[</span><span class="n">v</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">nodes</span> <span class="k">if</span> <span class="n">labels</span><span class="p">[</span><span class="n">v</span><span class="p">]</span> <span class="o">==</span> <span class="n">comp</span><span class="p">]</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">keep</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">lu</span> <span class="o">=</span> <span class="n">splu</span><span class="p">(</span><span class="n">laplacian</span><span class="p">[</span><span class="n">keep</span><span class="p">][:,</span> <span class="n">keep</span><span class="p">]</span><span class="o">.</span><span class="n">tocsc</span><span class="p">())</span>
+        <span class="n">pos</span> <span class="o">=</span> <span class="p">{</span><span class="n">v</span><span class="p">:</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">keep</span><span class="p">)}</span>
+        <span class="n">rhs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">keep</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">needed</span><span class="p">)))</span>
+        <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">needed</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">pos</span><span class="p">:</span>
+                <span class="n">rhs</span><span class="p">[</span><span class="n">pos</span><span class="p">[</span><span class="n">v</span><span class="p">],</span> <span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span>
+        <span class="n">sol</span> <span class="o">=</span> <span class="n">lu</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">rhs</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">needed</span><span class="p">):</span>
+            <span class="n">Y</span><span class="p">[</span><span class="n">keep</span><span class="p">,</span> <span class="n">col</span><span class="p">[</span><span class="n">v</span><span class="p">]]</span> <span class="o">=</span> <span class="n">sol</span><span class="p">[:,</span> <span class="n">j</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">Y</span><span class="p">,</span> <span class="n">col</span>
+
+
+<span class="n">GROUND</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>   <span class="c1"># stands in for "withdraw evenly across the ground set" in one-sided mode</span>
+
+
+<div class="viewcode-block" id="select_pairs">
+<a class="viewcode-back" href="../../developer_guide/api/flow.html#metaboenrich.flow.select_pairs">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">select_pairs</span><span class="p">(</span><span class="n">graph</span><span class="p">,</span> <span class="n">sources</span><span class="p">,</span> <span class="n">targets</span><span class="p">,</span> <span class="n">directed</span><span class="p">,</span> <span class="n">ground_comps</span><span class="o">=</span><span class="nb">frozenset</span><span class="p">()):</span>
+<span class="w">    </span><span class="sd">"""All S x T pairs, minus those that cannot carry current: different</span>
+<span class="sd">    connected components, or (directed mode, §2.2) no directed s -&gt; t path.</span>
+<span class="sd">    A GROUND endpoint pairs with any node whose component holds ground nodes."""</span>
+    <span class="n">labels</span> <span class="o">=</span> <span class="n">graph</span><span class="o">.</span><span class="n">components</span><span class="p">()</span>
+    <span class="n">pairs</span><span class="p">,</span> <span class="n">excluded</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+    <span class="n">reach</span> <span class="o">=</span> <span class="p">{</span><span class="n">s</span><span class="p">:</span> <span class="n">graph</span><span class="o">.</span><span class="n">reachable_from</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">sources</span> <span class="k">if</span> <span class="n">s</span> <span class="o">!=</span> <span class="n">GROUND</span><span class="p">}</span> <span class="k">if</span> <span class="n">directed</span> <span class="k">else</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">sources</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">targets</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">GROUND</span> <span class="ow">in</span> <span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">t</span><span class="p">):</span>
+                <span class="n">real</span> <span class="o">=</span> <span class="n">t</span> <span class="k">if</span> <span class="n">s</span> <span class="o">==</span> <span class="n">GROUND</span> <span class="k">else</span> <span class="n">s</span>
+                <span class="k">if</span> <span class="n">labels</span><span class="p">[</span><span class="n">real</span><span class="p">]</span> <span class="ow">in</span> <span class="n">ground_comps</span><span class="p">:</span>
+                    <span class="n">pairs</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">s</span><span class="p">,</span> <span class="n">t</span><span class="p">))</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">excluded</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">s</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="s2">"no ground in component"</span><span class="p">))</span>
+            <span class="k">elif</span> <span class="n">labels</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="o">!=</span> <span class="n">labels</span><span class="p">[</span><span class="n">t</span><span class="p">]:</span>
+                <span class="n">excluded</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">s</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="s2">"disconnected"</span><span class="p">))</span>
+            <span class="k">elif</span> <span class="n">directed</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">reach</span><span class="p">[</span><span class="n">s</span><span class="p">][</span><span class="n">t</span><span class="p">]:</span>
+                <span class="n">excluded</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">s</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="s2">"no directed path"</span><span class="p">))</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">pairs</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">s</span><span class="p">,</span> <span class="n">t</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">pairs</span><span class="p">,</span> <span class="n">excluded</span><span class="p">,</span> <span class="n">labels</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_leave_one_out</span><span class="p">(</span><span class="n">acc</span><span class="p">,</span> <span class="n">total_w</span><span class="p">,</span> <span class="n">sums</span><span class="p">,</span> <span class="n">w_by</span><span class="p">,</span> <span class="n">maxes</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Leave-one-out conductivity and bottleneck over one side (sources or</span>
+<span class="sd">    targets). sums/maxes are (n x k): per node, the weighted throughput sum and</span>
+<span class="sd">    max over the pairs of each of the k metabolites; w_by their pair weights.</span>
+
+<span class="sd">    Metabolites whose removal would leave no pairs (e.g. the only target) are</span>
+<span class="sd">    not dropped: the question is whether a score rests on one metabolite</span>
+<span class="sd">    *among several*.</span>
+<span class="sd">    """</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">acc</span><span class="p">)</span>
+    <span class="n">droppable</span> <span class="o">=</span> <span class="p">(</span><span class="n">w_by</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">w_by</span> <span class="o">&lt;</span> <span class="n">total_w</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">droppable</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">)</span>
+    <span class="n">rest_w</span> <span class="o">=</span> <span class="n">total_w</span> <span class="o">-</span> <span class="n">w_by</span><span class="p">[</span><span class="n">droppable</span><span class="p">]</span>
+    <span class="n">cond</span> <span class="o">=</span> <span class="p">((</span><span class="n">acc</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">-</span> <span class="n">sums</span><span class="p">[:,</span> <span class="n">droppable</span><span class="p">])</span> <span class="o">/</span> <span class="n">rest_w</span><span class="p">)</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="c1"># Max over the remaining pairs = the largest per-metabolite max once the</span>
+    <span class="c1"># dropped metabolite's own max is gone; worst case is dropping the top one.</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">maxes</span><span class="p">[:,</span> <span class="n">droppable</span><span class="p">]</span>
+    <span class="n">bott</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)[:,</span> <span class="o">-</span><span class="mi">2</span><span class="p">]</span> <span class="k">if</span> <span class="n">m</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">cond</span><span class="p">,</span> <span class="n">bott</span>
+
+
+<div class="viewcode-block" id="current_flow">
+<a class="viewcode-back" href="../../developer_guide/api/flow.html#metaboenrich.flow.current_flow">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">current_flow</span><span class="p">(</span><span class="n">graph</span><span class="p">,</span> <span class="n">sources</span><span class="p">,</span> <span class="n">targets</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">directed</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">tau</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">chunk</span><span class="o">=</span><span class="mi">128</span><span class="p">,</span> <span class="n">ground</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Run current flow for all retained source-target pairs.</span>
+
+<span class="sd">    weights: optional {node: phi}; a pair's weight is (phi_s + phi_t) / 2.</span>
+<span class="sd">             None gives every pair weight 1 (unit injection, as in the protocol).</span>
+<span class="sd">    ground:  optional node list for one-sided data. With no targets, each</span>
+<span class="sd">             source injects one unit that is withdrawn evenly across the ground</span>
+<span class="sd">             nodes in its component (b = e_s - mean of e_g); with no sources,</span>
+<span class="sd">             each target draws one unit supplied evenly by the ground. Ground</span>
+<span class="sd">             nodes are endpoints (sinks with only sources, sources with only targets), so their own throughput is not scored.</span>
+<span class="sd">    """</span>
+    <span class="n">ground</span> <span class="o">=</span> <span class="p">[</span><span class="n">g</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="p">(</span><span class="n">ground</span> <span class="ow">or</span> <span class="p">[])</span> <span class="k">if</span> <span class="n">g</span> <span class="ow">not</span> <span class="ow">in</span> <span class="nb">set</span><span class="p">(</span><span class="n">sources</span><span class="p">)</span> <span class="o">|</span> <span class="nb">set</span><span class="p">(</span><span class="n">targets</span><span class="p">)]</span>
+    <span class="k">if</span> <span class="n">ground</span> <span class="ow">and</span> <span class="n">directed</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"one-sided (ground) mode is only defined for undirected flow"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">ground</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">targets</span> <span class="ow">and</span> <span class="n">sources</span><span class="p">:</span>
+        <span class="n">targets</span> <span class="o">=</span> <span class="p">[</span><span class="n">GROUND</span><span class="p">]</span>
+    <span class="k">elif</span> <span class="n">ground</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">sources</span> <span class="ow">and</span> <span class="n">targets</span><span class="p">:</span>
+        <span class="n">sources</span> <span class="o">=</span> <span class="p">[</span><span class="n">GROUND</span><span class="p">]</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">ground</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">labels_all</span> <span class="o">=</span> <span class="n">graph</span><span class="o">.</span><span class="n">components</span><span class="p">()</span> <span class="k">if</span> <span class="n">ground</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="n">ground_comps</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">(</span><span class="n">labels_all</span><span class="p">[</span><span class="n">ground</span><span class="p">])</span> <span class="k">if</span> <span class="n">ground</span> <span class="k">else</span> <span class="nb">frozenset</span><span class="p">()</span>
+    <span class="n">pairs</span><span class="p">,</span> <span class="n">excluded</span><span class="p">,</span> <span class="n">labels</span> <span class="o">=</span> <span class="n">select_pairs</span><span class="p">(</span><span class="n">graph</span><span class="p">,</span> <span class="n">sources</span><span class="p">,</span> <span class="n">targets</span><span class="p">,</span> <span class="n">directed</span><span class="p">,</span> <span class="n">ground_comps</span><span class="p">)</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">graph</span><span class="o">.</span><span class="n">n</span>
+    <span class="n">acc</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+    <span class="n">bott</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+    <span class="n">frac</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+    <span class="n">edge_acc</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">graph</span><span class="o">.</span><span class="n">edges</span><span class="p">))</span>
+    <span class="n">edge_max</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">graph</span><span class="o">.</span><span class="n">edges</span><span class="p">))</span>
+    <span class="n">endpoint</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">total_w</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">s_pos</span> <span class="o">=</span> <span class="p">{</span><span class="n">s</span><span class="p">:</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">sources</span><span class="p">)}</span>
+    <span class="n">t_pos</span> <span class="o">=</span> <span class="p">{</span><span class="n">t</span><span class="p">:</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">targets</span><span class="p">)}</span>
+    <span class="n">sum_s</span><span class="p">,</span> <span class="n">max_s</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">sources</span><span class="p">))),</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">sources</span><span class="p">)))</span>
+    <span class="n">sum_t</span><span class="p">,</span> <span class="n">max_t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">targets</span><span class="p">))),</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">targets</span><span class="p">)))</span>
+    <span class="n">w_s</span><span class="p">,</span> <span class="n">w_t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">sources</span><span class="p">)),</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">targets</span><span class="p">))</span>
+
+    <span class="k">if</span> <span class="n">pairs</span><span class="p">:</span>
+        <span class="n">B</span> <span class="o">=</span> <span class="n">graph</span><span class="o">.</span><span class="n">incidence</span><span class="p">()</span>                 <span class="c1"># m x n, unit conductance per edge</span>
+        <span class="n">L</span> <span class="o">=</span> <span class="p">(</span><span class="n">B</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">B</span><span class="p">)</span><span class="o">.</span><span class="n">tocsr</span><span class="p">()</span>
+        <span class="n">absB_T</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">B</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">tocsr</span><span class="p">()</span>
+        <span class="n">daa_nodes</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">({</span><span class="n">v</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">pairs</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">p</span> <span class="k">if</span> <span class="n">v</span> <span class="o">!=</span> <span class="n">GROUND</span><span class="p">}</span> <span class="o">|</span> <span class="nb">set</span><span class="p">(</span><span class="n">ground</span><span class="p">))</span>
+        <span class="n">Y</span><span class="p">,</span> <span class="n">col</span> <span class="o">=</span> <span class="n">_potentials</span><span class="p">(</span><span class="n">graph</span><span class="p">,</span> <span class="n">L</span><span class="p">,</span> <span class="n">labels</span><span class="p">,</span> <span class="n">daa_nodes</span><span class="p">)</span>
+        <span class="c1"># Mean ground potential per component: the GROUND endpoint's "column".</span>
+        <span class="n">gmean</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">comp</span> <span class="ow">in</span> <span class="n">ground_comps</span><span class="p">:</span>
+            <span class="n">gmean</span><span class="p">[</span><span class="n">comp</span><span class="p">]</span> <span class="o">=</span> <span class="n">Y</span><span class="p">[:,</span> <span class="p">[</span><span class="n">col</span><span class="p">[</span><span class="n">g</span><span class="p">]</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">ground</span> <span class="k">if</span> <span class="n">labels</span><span class="p">[</span><span class="n">g</span><span class="p">]</span> <span class="o">==</span> <span class="n">comp</span><span class="p">]]</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">pot</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">other</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">gmean</span><span class="p">[</span><span class="n">labels</span><span class="p">[</span><span class="n">other</span><span class="p">]]</span> <span class="k">if</span> <span class="n">v</span> <span class="o">==</span> <span class="n">GROUND</span> <span class="k">else</span> <span class="n">Y</span><span class="p">[:,</span> <span class="n">col</span><span class="p">[</span><span class="n">v</span><span class="p">]]</span>
+
+        <span class="c1"># Edges incident to each endpoint, to measure how concentrated the</span>
+        <span class="c1"># injected current is on a single reaction.</span>
+        <span class="n">incident</span> <span class="o">=</span> <span class="p">{</span><span class="n">v</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">((</span><span class="n">graph</span><span class="o">.</span><span class="n">edges</span> <span class="o">==</span> <span class="n">v</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">daa_nodes</span><span class="p">}</span>
+        <span class="n">ground_idx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">ground</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+
+        <span class="k">for</span> <span class="n">start</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">pairs</span><span class="p">),</span> <span class="n">chunk</span><span class="p">):</span>
+            <span class="n">block</span> <span class="o">=</span> <span class="n">pairs</span><span class="p">[</span><span class="n">start</span><span class="p">:</span><span class="n">start</span> <span class="o">+</span> <span class="n">chunk</span><span class="p">]</span>
+            <span class="n">s_idx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">s</span> <span class="k">for</span> <span class="n">s</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">block</span><span class="p">])</span>
+            <span class="n">t_idx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">t</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">block</span><span class="p">])</span>
+            <span class="k">if</span> <span class="n">ground</span><span class="p">:</span>
+                <span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">pot</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span> <span class="o">-</span> <span class="n">pot</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span><span class="p">,</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">block</span><span class="p">])</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">X</span> <span class="o">=</span> <span class="n">Y</span><span class="p">[:,</span> <span class="p">[</span><span class="n">col</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">s_idx</span><span class="p">]]</span> <span class="o">-</span> <span class="n">Y</span><span class="p">[:,</span> <span class="p">[</span><span class="n">col</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">t_idx</span><span class="p">]]</span>
+            <span class="n">I</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">B</span> <span class="o">@</span> <span class="n">X</span><span class="p">)</span>                         <span class="c1"># edge currents (Ohm's law)</span>
+            <span class="n">T</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">absB_T</span> <span class="o">@</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">I</span><span class="p">))</span>      <span class="c1"># node throughput</span>
+            <span class="n">k</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">block</span><span class="p">))</span>
+            <span class="n">real_s</span><span class="p">,</span> <span class="n">real_t</span> <span class="o">=</span> <span class="n">s_idx</span> <span class="o">!=</span> <span class="n">GROUND</span><span class="p">,</span> <span class="n">t_idx</span> <span class="o">!=</span> <span class="n">GROUND</span>
+            <span class="n">T</span><span class="p">[</span><span class="n">s_idx</span><span class="p">[</span><span class="n">real_s</span><span class="p">],</span> <span class="n">k</span><span class="p">[</span><span class="n">real_s</span><span class="p">]]</span> <span class="o">=</span> <span class="mf">0.0</span>             <span class="c1"># endpoints trivially carry all current</span>
+            <span class="n">T</span><span class="p">[</span><span class="n">t_idx</span><span class="p">[</span><span class="n">real_t</span><span class="p">],</span> <span class="n">k</span><span class="p">[</span><span class="n">real_t</span><span class="p">]]</span> <span class="o">=</span> <span class="mf">0.0</span>
+            <span class="k">if</span> <span class="n">ground</span><span class="p">:</span>
+                <span class="n">T</span><span class="p">[</span><span class="n">ground_idx</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="mf">0.0</span>                    <span class="c1"># ground nodes are endpoints, not scored</span>
+            <span class="n">wt</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">v</span><span class="p">:</span> <span class="n">weights</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span> <span class="k">if</span> <span class="n">v</span> <span class="o">!=</span> <span class="n">GROUND</span> <span class="k">else</span> <span class="kc">None</span>
+            <span class="n">w</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">nanmean</span><span class="p">([</span><span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="p">(</span><span class="n">wt</span><span class="p">(</span><span class="n">s</span><span class="p">),</span> <span class="n">wt</span><span class="p">(</span><span class="n">t</span><span class="p">))</span> <span class="k">if</span> <span class="n">x</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">])</span> <span class="k">for</span> <span class="n">s</span><span class="p">,</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">block</span><span class="p">])</span>
+                 <span class="k">if</span> <span class="n">weights</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">block</span><span class="p">)))</span>
+
+            <span class="n">acc</span> <span class="o">+=</span> <span class="n">T</span> <span class="o">@</span> <span class="n">w</span>
+            <span class="n">edge_acc</span> <span class="o">+=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">I</span><span class="p">)</span> <span class="o">@</span> <span class="n">w</span>
+            <span class="n">edge_max</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">edge_max</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">I</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
+            <span class="n">bott</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">bott</span><span class="p">,</span> <span class="n">T</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
+            <span class="n">frac</span> <span class="o">+=</span> <span class="p">(</span><span class="n">T</span> <span class="o">&gt;=</span> <span class="n">tau</span><span class="p">)</span> <span class="o">@</span> <span class="n">w</span>
+            <span class="n">total_w</span> <span class="o">+=</span> <span class="n">w</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+
+            <span class="n">si</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">s_pos</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">s_idx</span><span class="p">])</span>
+            <span class="n">ti</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">t_pos</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">t_idx</span><span class="p">])</span>
+            <span class="n">Tw</span> <span class="o">=</span> <span class="n">T</span> <span class="o">*</span> <span class="n">w</span>
+            <span class="n">np</span><span class="o">.</span><span class="n">add</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">sum_s</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">si</span><span class="p">,</span> <span class="n">Tw</span><span class="o">.</span><span class="n">T</span><span class="p">)</span>
+            <span class="n">np</span><span class="o">.</span><span class="n">add</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">sum_t</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">ti</span><span class="p">,</span> <span class="n">Tw</span><span class="o">.</span><span class="n">T</span><span class="p">)</span>
+            <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">max_s</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">si</span><span class="p">,</span> <span class="n">T</span><span class="o">.</span><span class="n">T</span><span class="p">)</span>
+            <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">max_t</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">ti</span><span class="p">,</span> <span class="n">T</span><span class="o">.</span><span class="n">T</span><span class="p">)</span>
+            <span class="n">np</span><span class="o">.</span><span class="n">add</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">w_s</span><span class="p">,</span> <span class="n">si</span><span class="p">,</span> <span class="n">w</span><span class="p">)</span>
+            <span class="n">np</span><span class="o">.</span><span class="n">add</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">w_t</span><span class="p">,</span> <span class="n">ti</span><span class="p">,</span> <span class="n">w</span><span class="p">)</span>
+
+            <span class="k">def</span><span class="w"> </span><span class="nf">xval</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">other</span><span class="p">,</span> <span class="n">j</span><span class="p">):</span>
+                <span class="k">if</span> <span class="n">v</span> <span class="o">!=</span> <span class="n">GROUND</span><span class="p">:</span>
+                    <span class="k">return</span> <span class="n">X</span><span class="p">[</span><span class="n">v</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span>
+                <span class="k">return</span> <span class="n">X</span><span class="p">[[</span><span class="n">g</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">ground</span> <span class="k">if</span> <span class="n">labels</span><span class="p">[</span><span class="n">g</span><span class="p">]</span> <span class="o">==</span> <span class="n">labels</span><span class="p">[</span><span class="n">other</span><span class="p">]],</span> <span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+            <span class="n">r_eff</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">xval</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">j</span><span class="p">)</span> <span class="o">-</span> <span class="n">xval</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">j</span><span class="p">)</span> <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">block</span><span class="p">)])</span>
+            <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">block</span><span class="p">):</span>
+                <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">t</span><span class="p">):</span>
+                    <span class="k">if</span> <span class="n">v</span> <span class="o">==</span> <span class="n">GROUND</span><span class="p">:</span>
+                        <span class="k">continue</span>
+                    <span class="n">e</span> <span class="o">=</span> <span class="n">endpoint</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="p">{</span><span class="s2">"pairs"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"eff_conductance"</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span> <span class="s2">"max_edge_share"</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">})</span>
+                    <span class="n">e</span><span class="p">[</span><span class="s2">"pairs"</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
+                    <span class="n">e</span><span class="p">[</span><span class="s2">"eff_conductance"</span><span class="p">]</span> <span class="o">+=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">r_eff</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="k">if</span> <span class="n">r_eff</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mf">0.0</span>
+                    <span class="n">e</span><span class="p">[</span><span class="s2">"max_edge_share"</span><span class="p">]</span> <span class="o">+=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">I</span><span class="p">[</span><span class="n">incident</span><span class="p">[</span><span class="n">v</span><span class="p">],</span> <span class="n">j</span><span class="p">])</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
+
+        <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">endpoint</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+            <span class="n">e</span><span class="p">[</span><span class="s2">"eff_conductance"</span><span class="p">]</span> <span class="o">/=</span> <span class="n">e</span><span class="p">[</span><span class="s2">"pairs"</span><span class="p">]</span>
+            <span class="n">e</span><span class="p">[</span><span class="s2">"max_edge_share"</span><span class="p">]</span> <span class="o">/=</span> <span class="n">e</span><span class="p">[</span><span class="s2">"pairs"</span><span class="p">]</span>
+
+    <span class="n">denom</span> <span class="o">=</span> <span class="n">total_w</span> <span class="ow">or</span> <span class="mf">1.0</span>
+    <span class="n">cond</span> <span class="o">=</span> <span class="n">acc</span> <span class="o">/</span> <span class="n">denom</span>
+    <span class="k">if</span> <span class="n">pairs</span><span class="p">:</span>
+        <span class="n">cs</span><span class="p">,</span> <span class="n">bs</span> <span class="o">=</span> <span class="n">_leave_one_out</span><span class="p">(</span><span class="n">acc</span><span class="p">,</span> <span class="n">total_w</span><span class="p">,</span> <span class="n">sum_s</span><span class="p">,</span> <span class="n">w_s</span><span class="p">,</span> <span class="n">max_s</span><span class="p">)</span>
+        <span class="n">ct</span><span class="p">,</span> <span class="n">bt</span> <span class="o">=</span> <span class="n">_leave_one_out</span><span class="p">(</span><span class="n">acc</span><span class="p">,</span> <span class="n">total_w</span><span class="p">,</span> <span class="n">sum_t</span><span class="p">,</span> <span class="n">w_t</span><span class="p">,</span> <span class="n">max_t</span><span class="p">)</span>
+        <span class="n">cond_loo</span><span class="p">,</span> <span class="n">bott_loo</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="n">cs</span><span class="p">,</span> <span class="n">ct</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="n">bs</span><span class="p">,</span> <span class="n">bt</span><span class="p">)</span>
+        <span class="c1"># Only one source and one target: nothing can be dropped.</span>
+        <span class="n">cond_loo</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isinf</span><span class="p">(</span><span class="n">cond_loo</span><span class="p">),</span> <span class="n">cond</span><span class="p">,</span> <span class="n">cond_loo</span><span class="p">)</span>
+        <span class="n">bott_loo</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isinf</span><span class="p">(</span><span class="n">bott_loo</span><span class="p">),</span> <span class="n">bott</span><span class="p">,</span> <span class="n">bott_loo</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">cond_loo</span><span class="p">,</span> <span class="n">bott_loo</span> <span class="o">=</span> <span class="n">cond</span><span class="p">,</span> <span class="n">bott</span>
+    <span class="k">return</span> <span class="n">FlowResult</span><span class="p">(</span><span class="n">pairs</span><span class="p">,</span> <span class="n">excluded</span><span class="p">,</span> <span class="n">acc</span><span class="p">,</span> <span class="n">cond</span><span class="p">,</span> <span class="n">bott</span><span class="p">,</span> <span class="n">frac</span> <span class="o">/</span> <span class="n">denom</span><span class="p">,</span>
+                      <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">cond_loo</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="n">bott_loo</span><span class="p">,</span> <span class="n">endpoint</span><span class="p">,</span> <span class="n">edge_acc</span> <span class="o">/</span> <span class="n">denom</span><span class="p">,</span> <span class="n">edge_max</span><span class="p">)</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, The MetaboCatalyst team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+<div class="rst-versions mc-versions" data-toggle="rst-versions" role="note" aria-label="Versions" hidden>
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    <span class="mc-versions-label">MetaboCatalyst</span>
+    <span class="mc-versions-current">v: dev</span>
+    <span class="fa fa-caret-down"></span>
+  </span>
+  <div class="rst-other-versions">
+    <dl class="mc-versions-list">
+      <dt>Versions</dt>
+    </dl>
+    <dl>
+      <dt>On GitHub</dt>
+      <dd><a href="https://github.com/joreynajr/Metaboenrich-Currency-Gene-Predictor">Repository</a></dd>
+      <dd><a href="https://github.com/joreynajr/Metaboenrich-Currency-Gene-Predictor/issues">Issues</a></dd>
+    </dl>
+  </div>
+</div><script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

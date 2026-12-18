@@ -1,0 +1,533 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>metaboenrich.network: Network construction and currency rules &mdash; MetaboCatalyst documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/godot_like.css?v=5d4fd522" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.svg"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=130a53a1"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=fecb921e"></script>
+      <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+      <script src="../../_static/js/version_switcher.js?v=e8226c80"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="author" title="About these documents" href="../../about.html" />
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="metaboenrich.blend: Enzyme Function Score, steering and combination (–mode boost)" href="blend.html" />
+    <link rel="prev" title="metaboenrich.gem: Human-GEM: SBML parser and pinned download" href="gem.html" />
+   
+  <meta name="docs-version" content="dev">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Open+Sans:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+  <script>
+    /* Apply the saved light/dark choice before the page paints, so there is no flash. */
+    (function () {
+      try {
+        var t = localStorage.getItem("mc-theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html">
+            
+              <img src="../../_static/logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Get Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../get_started/index.html">Get Started</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/installation.html">Installation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../get_started/installation.html#requirements">Requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../get_started/installation.html#install">Install</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../get_started/installation.html#what-is-included">What is included</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../get_started/installation.html#check-the-installation">Check the installation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/quickstart.html">Quick start</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../get_started/quickstart.html#run-the-bundled-example">Run the bundled example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../get_started/quickstart.html#run-your-own-comparison">Run your own comparison</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../user_guide/index.html">User Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../user_guide/index.html#what-do-you-want-to-accomplish">What do you want to accomplish?</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/input_daa_table.html">Input: the DAA table</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/running.html">Running an analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/how_it_works.html">How MetaboCatalyst ranks genes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/modes.html">Other modes: current flow and the plain walk</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/outputs.html">Outputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/cytoscape.html">Viewing results in Cytoscape</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/network.html">The network</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/limitations.html">Known limitations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/versioning_and_upgrading.html">Versioning and upgrading</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Contributor Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contributor_guide/index.html">Contributor Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../contributor_guide/dev_setup.html">Development setup</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../contributor_guide/dev_setup.html#repository-layout">Repository layout</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../contributor_guide/testing.html">Testing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../contributor_guide/testing.html#the-network-snapshot">The network snapshot</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../contributor_guide/writing_docs.html">Writing documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../contributor_guide/writing_docs.html#build-it-locally">Build it locally</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../contributor_guide/writing_docs.html#where-things-are">Where things are</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../contributor_guide/writing_docs.html#conventions">Conventions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../contributor_guide/writing_docs.html#how-publishing-works">How publishing works</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../contributor_guide/release_process.html">Release process</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Developer Guide</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Developer Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../cli.html">Command-line reference</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../cli.html#metaboenrich.__main__-build_parser-named-arguments">Named Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../python_usage.html">Running from Python</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Python API</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="daa.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.daa</span></code>: DAA loading and identifier mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gem.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.gem</span></code>: Human-GEM: SBML parser and pinned download</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#"><code class="docutils literal notranslate"><span class="pre">metaboenrich.network</span></code>: Network construction and currency rules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="blend.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.blend</span></code>: Enzyme Function Score, steering and combination (–mode boost)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="walk.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.walk</span></code>: Absorbing random walk</a></li>
+<li class="toctree-l3"><a class="reference internal" href="flow.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.flow</span></code>: Kirchhoff–Ohm current flow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scoring.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.scoring</span></code>: Result tables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cytoscape.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.cytoscape</span></code>: GraphML export for Cytoscape</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../data_files.html">Data files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../data_files.html#data-included-in-the-repository"><code class="docutils literal notranslate"><span class="pre">data/</span></code> (included in the repository)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../data_files.html#network-the-locked-role-based-network"><code class="docutils literal notranslate"><span class="pre">network/</span></code>: the locked role-based network</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../data_files.html#metaboenrich-reaction-edits-tsv-model-corrections"><code class="docutils literal notranslate"><span class="pre">metaboenrich/reaction_edits.tsv</span></code>: model corrections</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../data_files.html#currency-lists">Currency lists</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Project</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../roadmap.html">Roadmap</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../roadmap.html#next">Next</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../roadmap.html#later">Later</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../roadmap.html#completed">Completed</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../releases.html">Releases</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../releases.html#in-development">0.2.0 (in development)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../releases.html#id1">0.1.1 (2026-09-28)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../releases.html#id2">0.1.0 (2026-09-28)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../about.html">About Us</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../about.html#team">Team</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../about.html#how-to-cite">How to cite</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../about.html#license">License</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../about.html#contact">Contact</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">MetaboCatalyst</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Developer Guide</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Python API</a></li>
+      <li class="breadcrumb-item active"><code class="docutils literal notranslate"><span class="pre">metaboenrich.network</span></code>: Network construction and currency rules</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/joreynajr/Metaboenrich-Currency-Gene-Predictor/blob/main/docs/source/developer_guide/api/network.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-metaboenrich.network">
+<span id="metaboenrich-network-network-construction-and-currency-rules"></span><h1><code class="docutils literal notranslate"><span class="pre">metaboenrich.network</span></code>: Network construction and currency rules<a class="headerlink" href="#module-metaboenrich.network" title="Link to this heading"></a></h1>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>Build the metabolite-reaction graph (protocol §1.1 / §2.1) and handle
+currency metabolites.
+
+Currency metabolites participate in hundreds to thousands of reactions and
+would otherwise short-circuit the network. Two kinds are distinguished:
+
+* Inorganic currency (H+, H2O, Pi, ions, ...) and generic carriers
+  ([protein], ferredoxins, cytochrome b5, thioredoxins) are removed from
+  every reaction. Reactions containing a lumped pool metabolite (biomass
+  pools, "cofactors and vitamins", "xenobiotics", ...) are dropped.
+* Cofactor currency (ATP, NAD+, CoA, SAM, ...) is removed only where it acts
+  as an exchanger in a cycle, i.e. where a partner form of the same cofactor
+  is on the other side of the reaction (ATP -&gt; ADP, NAD+ -&gt; NADH,
+  CoA -&gt; acyl-CoA, UDP-glucose -&gt; UDP). Where it is made from, or turned into,
+  something outside its family (adenylosuccinate -&gt; AMP, dephospho-CoA -&gt; CoA,
+  NAD+ -&gt; nicotinamide + ADP-ribose) the edge is kept, so the cofactor stays
+  in the network through its own synthesis and catabolism.
+</pre></div>
+</div>
+<dl class="py function">
+<dt class="sig sig-object py" id="metaboenrich.network.load_reaction_edits">
+<span class="sig-prename descclassname"><span class="pre">metaboenrich.network.</span></span><span class="sig-name descname"><span class="pre">load_reaction_edits</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/metaboenrich/network.html#load_reaction_edits"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#metaboenrich.network.load_reaction_edits" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Read</span> <span class="n">a</span> <span class="n">reaction</span><span class="o">-</span><span class="n">edits</span> <span class="n">table</span> <span class="p">(</span><span class="n">reaction_id</span><span class="p">,</span> <span class="n">met_id</span><span class="p">,</span> <span class="o">...</span><span class="p">;</span> <span class="n">tab</span><span class="o">-</span><span class="n">separated</span><span class="p">)</span><span class="o">.</span>
+<span class="n">Returns</span> <span class="p">{</span><span class="n">reaction</span> <span class="nb">id</span><span class="p">:</span> <span class="p">{</span><span class="n">met_id</span><span class="p">,</span> <span class="o">...</span><span class="p">}}</span> <span class="ow">and</span> <span class="n">a</span> <span class="nb">list</span> <span class="n">of</span> <span class="n">rows</span> <span class="n">that</span> <span class="n">don</span><span class="s1">'t match the model.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="metaboenrich.network.parse_formula">
+<span class="sig-prename descclassname"><span class="pre">metaboenrich.network.</span></span><span class="sig-name descname"><span class="pre">parse_formula</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">formula</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/metaboenrich/network.html#parse_formula"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#metaboenrich.network.parse_formula" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s1">'C21H32N7O16P3S'</span> <span class="o">-&gt;</span> <span class="n">Counter</span> <span class="n">of</span> <span class="n">heavy</span> <span class="n">atoms</span> <span class="p">(</span><span class="n">H</span> <span class="n">ignored</span><span class="p">;</span> <span class="s1">'R'</span> <span class="n">kept</span><span class="p">)</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="metaboenrich.network.CurrencyRules">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">metaboenrich.network.</span></span><span class="sig-name descname"><span class="pre">CurrencyRules</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">removed:</span> <span class="pre">dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">family_of:</span> <span class="pre">dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">members:</span> <span class="pre">dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">loaded_core:</span> <span class="pre">dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">formulas:</span> <span class="pre">dict</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pools:</span> <span class="pre">set</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">edits:</span> <span class="pre">dict</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">names:</span> <span class="pre">dict</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">loaded_tokens:</span> <span class="pre">dict</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/metaboenrich/network.html#CurrencyRules"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#metaboenrich.network.CurrencyRules" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.network.CurrencyRules.removed">
+<span class="sig-name descname"><span class="pre">removed</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span></em><a class="headerlink" href="#metaboenrich.network.CurrencyRules.removed" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.network.CurrencyRules.family_of">
+<span class="sig-name descname"><span class="pre">family_of</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span></em><a class="headerlink" href="#metaboenrich.network.CurrencyRules.family_of" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.network.CurrencyRules.members">
+<span class="sig-name descname"><span class="pre">members</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span></em><a class="headerlink" href="#metaboenrich.network.CurrencyRules.members" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.network.CurrencyRules.loaded_core">
+<span class="sig-name descname"><span class="pre">loaded_core</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span></em><a class="headerlink" href="#metaboenrich.network.CurrencyRules.loaded_core" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.network.CurrencyRules.formulas">
+<span class="sig-name descname"><span class="pre">formulas</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span></em><a class="headerlink" href="#metaboenrich.network.CurrencyRules.formulas" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.network.CurrencyRules.pools">
+<span class="sig-name descname"><span class="pre">pools</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">set</span></em><a class="headerlink" href="#metaboenrich.network.CurrencyRules.pools" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.network.CurrencyRules.edits">
+<span class="sig-name descname"><span class="pre">edits</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span></em><a class="headerlink" href="#metaboenrich.network.CurrencyRules.edits" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.network.CurrencyRules.names">
+<span class="sig-name descname"><span class="pre">names</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span></em><a class="headerlink" href="#metaboenrich.network.CurrencyRules.names" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.network.CurrencyRules.loaded_tokens">
+<span class="sig-name descname"><span class="pre">loaded_tokens</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span></em><a class="headerlink" href="#metaboenrich.network.CurrencyRules.loaded_tokens" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="metaboenrich.network.CurrencyRules.in_family">
+<span class="sig-name descname"><span class="pre">in_family</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">family</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">met</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/metaboenrich/network.html#CurrencyRules.in_family"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#metaboenrich.network.CurrencyRules.in_family" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="metaboenrich.network.CurrencyRules.classify">
+<span class="sig-name descname"><span class="pre">classify</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">subs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prods</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/metaboenrich/network.html#CurrencyRules.classify"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#metaboenrich.network.CurrencyRules.classify" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="n">cofactor</span> <span class="n">met_id</span><span class="p">:</span> <span class="n">exchange</span> <span class="n">partner</span> <span class="ow">or</span> <span class="kc">None</span><span class="p">}</span> <span class="k">for</span> <span class="n">the</span> <span class="n">role</span><span class="o">-</span><span class="n">filtered</span>
+<span class="n">cofactors</span> <span class="ow">in</span> <span class="n">a</span> <span class="n">reaction</span><span class="o">.</span>
+
+<span class="n">Within</span> <span class="n">each</span> <span class="n">family</span><span class="p">,</span> <span class="n">members</span> <span class="n">on</span> <span class="n">the</span> <span class="n">two</span> <span class="n">sides</span> <span class="n">are</span> <span class="n">paired</span><span class="p">,</span> <span class="n">closest</span>
+<span class="n">formulas</span> <span class="n">first</span> <span class="p">(</span><span class="n">ATP</span> <span class="n">pairs</span> <span class="k">with</span> <span class="n">ADP</span> <span class="n">rather</span> <span class="n">than</span> <span class="n">AMP</span><span class="p">)</span><span class="o">.</span> <span class="n">A</span> <span class="n">paired</span> <span class="n">cofactor</span>
+<span class="ow">is</span> <span class="n">an</span> <span class="n">exchanger</span><span class="p">;</span> <span class="n">an</span> <span class="n">unpaired</span> <span class="n">one</span> <span class="ow">is</span> <span class="n">made</span> <span class="n">from</span><span class="p">,</span> <span class="ow">or</span> <span class="n">turned</span> <span class="n">into</span><span class="p">,</span>
+<span class="n">something</span> <span class="n">outside</span> <span class="n">its</span> <span class="n">family</span><span class="p">,</span> <span class="n">so</span> <span class="n">it</span> <span class="ow">is</span> <span class="n">kept</span><span class="o">.</span> <span class="n">Cofactors</span> <span class="n">pair</span>
+<span class="n">one</span><span class="o">-</span><span class="n">to</span><span class="o">-</span><span class="n">one</span><span class="o">.</span> <span class="n">Loaded</span> <span class="n">carriers</span> <span class="p">(</span><span class="n">acyl</span><span class="o">-</span><span class="n">CoAs</span><span class="p">,</span> <span class="n">UDP</span><span class="o">-</span><span class="n">sugars</span><span class="p">)</span> <span class="n">may</span> <span class="n">partner</span> <span class="n">more</span>
+<span class="n">than</span> <span class="n">one</span> <span class="n">cofactor</span><span class="p">,</span> <span class="n">because</span> <span class="n">reactions</span> <span class="n">are</span> <span class="n">stored</span> <span class="k">as</span> <span class="n">sets</span> <span class="ow">and</span> <span class="n">lose</span>
+<span class="n">stoichiometry</span> <span class="p">(</span><span class="n">thiolase</span><span class="p">:</span> <span class="n">acetoacetyl</span><span class="o">-</span><span class="n">CoA</span> <span class="o">+</span> <span class="n">CoA</span> <span class="o">-&gt;</span> <span class="mi">2</span> <span class="n">acetyl</span><span class="o">-</span><span class="n">CoA</span><span class="p">)</span><span class="o">.</span> <span class="n">They</span>
+<span class="n">are</span> <span class="n">ordinary</span> <span class="n">metabolites</span><span class="p">,</span> <span class="n">so</span> <span class="n">their</span> <span class="n">own</span> <span class="n">edges</span> <span class="n">are</span> <span class="n">never</span> <span class="n">removed</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="metaboenrich.network.resolve_currency">
+<span class="sig-prename descclassname"><span class="pre">metaboenrich.network.</span></span><span class="sig-name descname"><span class="pre">resolve_currency</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'role'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_defaults</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extra_ids</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">degree_cutoff</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_reaction_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">20</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/metaboenrich/network.html#resolve_currency"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#metaboenrich.network.resolve_currency" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Build</span> <span class="n">the</span> <span class="n">currency</span> <span class="n">rules</span><span class="o">.</span>
+
+<span class="n">mode</span> <span class="s1">'role'</span><span class="p">:</span>   <span class="n">inorganic</span> <span class="n">currency</span> <span class="n">removed</span> <span class="n">everywhere</span><span class="p">;</span> <span class="n">cofactors</span> <span class="n">removed</span> <span class="n">only</span>
+               <span class="n">where</span> <span class="n">they</span> <span class="n">act</span> <span class="k">as</span> <span class="n">exchangers</span> <span class="p">(</span><span class="n">see</span> <span class="n">module</span> <span class="n">docstring</span><span class="p">)</span><span class="o">.</span>
+<span class="n">mode</span> <span class="s1">'remove'</span><span class="p">:</span> <span class="n">every</span> <span class="n">default</span> <span class="n">currency</span> <span class="n">metabolite</span> <span class="n">removed</span> <span class="n">everywhere</span><span class="o">.</span>
+<span class="n">Returns</span> <span class="p">(</span><span class="n">rules</span><span class="p">,</span> <span class="n">names</span> <span class="ow">not</span> <span class="n">found</span> <span class="ow">in</span> <span class="n">the</span> <span class="n">model</span><span class="p">)</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="metaboenrich.network.Graph">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">metaboenrich.network.</span></span><span class="sig-name descname"><span class="pre">Graph</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_ids:</span> <span class="pre">list</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">node_names:</span> <span class="pre">list</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_reaction:</span> <span class="pre">numpy.ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">edges:</span> <span class="pre">numpy.ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">arcs:</span> <span class="pre">numpy.ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reaction_genes:</span> <span class="pre">dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index:</span> <span class="pre">dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">currency_audit:</span> <span class="pre">list</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">edge_side:</span> <span class="pre">list</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reversible:</span> <span class="pre">dict</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">base_reaction:</span> <span class="pre">dict</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unmapped_reactions:</span> <span class="pre">list</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">no_pair_reactions:</span> <span class="pre">list</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">merged_copies:</span> <span class="pre">dict</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/metaboenrich/network.html#Graph"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#metaboenrich.network.Graph" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.network.Graph.node_ids">
+<span class="sig-name descname"><span class="pre">node_ids</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span></em><a class="headerlink" href="#metaboenrich.network.Graph.node_ids" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.network.Graph.node_names">
+<span class="sig-name descname"><span class="pre">node_names</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span></em><a class="headerlink" href="#metaboenrich.network.Graph.node_names" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.network.Graph.is_reaction">
+<span class="sig-name descname"><span class="pre">is_reaction</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></em><a class="headerlink" href="#metaboenrich.network.Graph.is_reaction" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.network.Graph.edges">
+<span class="sig-name descname"><span class="pre">edges</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></em><a class="headerlink" href="#metaboenrich.network.Graph.edges" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.network.Graph.arcs">
+<span class="sig-name descname"><span class="pre">arcs</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></em><a class="headerlink" href="#metaboenrich.network.Graph.arcs" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.network.Graph.reaction_genes">
+<span class="sig-name descname"><span class="pre">reaction_genes</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span></em><a class="headerlink" href="#metaboenrich.network.Graph.reaction_genes" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.network.Graph.index">
+<span class="sig-name descname"><span class="pre">index</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span></em><a class="headerlink" href="#metaboenrich.network.Graph.index" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.network.Graph.currency_audit">
+<span class="sig-name descname"><span class="pre">currency_audit</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span></em><a class="headerlink" href="#metaboenrich.network.Graph.currency_audit" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.network.Graph.edge_side">
+<span class="sig-name descname"><span class="pre">edge_side</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span></em><a class="headerlink" href="#metaboenrich.network.Graph.edge_side" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.network.Graph.reversible">
+<span class="sig-name descname"><span class="pre">reversible</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span></em><a class="headerlink" href="#metaboenrich.network.Graph.reversible" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.network.Graph.base_reaction">
+<span class="sig-name descname"><span class="pre">base_reaction</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span></em><a class="headerlink" href="#metaboenrich.network.Graph.base_reaction" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.network.Graph.unmapped_reactions">
+<span class="sig-name descname"><span class="pre">unmapped_reactions</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span></em><a class="headerlink" href="#metaboenrich.network.Graph.unmapped_reactions" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.network.Graph.no_pair_reactions">
+<span class="sig-name descname"><span class="pre">no_pair_reactions</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span></em><a class="headerlink" href="#metaboenrich.network.Graph.no_pair_reactions" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="metaboenrich.network.Graph.merged_copies">
+<span class="sig-name descname"><span class="pre">merged_copies</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span></em><a class="headerlink" href="#metaboenrich.network.Graph.merged_copies" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="metaboenrich.network.Graph.n">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">n</span></span><a class="headerlink" href="#metaboenrich.network.Graph.n" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="metaboenrich.network.Graph.reactions_of">
+<span class="sig-name descname"><span class="pre">reactions_of</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">i</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/metaboenrich/network.html#Graph.reactions_of"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#metaboenrich.network.Graph.reactions_of" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Human</span><span class="o">-</span><span class="n">GEM</span> <span class="n">reaction</span> <span class="n">ids</span> <span class="n">behind</span> <span class="n">reaction</span> <span class="n">node</span> <span class="n">i</span><span class="p">,</span> <span class="n">merged</span> <span class="n">compartment</span> <span class="n">copies</span> <span class="n">included</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="metaboenrich.network.Graph.incidence">
+<span class="sig-name descname"><span class="pre">incidence</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/metaboenrich/network.html#Graph.incidence"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#metaboenrich.network.Graph.incidence" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Signed</span> <span class="n">edge</span><span class="o">-</span><span class="n">node</span> <span class="n">incidence</span> <span class="n">matrix</span> <span class="n">B</span> <span class="p">(</span><span class="n">m</span> <span class="n">x</span> <span class="n">n</span><span class="p">);</span> <span class="n">Laplacian</span> <span class="n">L</span> <span class="o">=</span> <span class="n">B</span><span class="o">^</span><span class="n">T</span> <span class="n">B</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="metaboenrich.network.Graph.components">
+<span class="sig-name descname"><span class="pre">components</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/metaboenrich/network.html#Graph.components"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#metaboenrich.network.Graph.components" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Connected</span><span class="o">-</span><span class="n">component</span> <span class="n">label</span> <span class="n">per</span> <span class="n">node</span> <span class="p">(</span><span class="n">undirected</span><span class="p">)</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="metaboenrich.network.Graph.reachable_from">
+<span class="sig-name descname"><span class="pre">reachable_from</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">start</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/metaboenrich/network.html#Graph.reachable_from"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#metaboenrich.network.Graph.reachable_from" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>Nodes reachable from `start` following directed arcs (for §2.2).
+</pre></div>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="metaboenrich.network.metabolite_degrees">
+<span class="sig-prename descclassname"><span class="pre">metaboenrich.network.</span></span><span class="sig-name descname"><span class="pre">metabolite_degrees</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_reaction_size</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/metaboenrich/network.html#metabolite_degrees"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#metaboenrich.network.metabolite_degrees" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Reactions</span> <span class="n">per</span> <span class="n">metabolite</span> <span class="p">(</span><span class="n">compartments</span> <span class="n">collapsed</span><span class="p">,</span> <span class="n">no</span> <span class="n">currency</span> <span class="n">handling</span><span class="p">)</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="metaboenrich.network.transport_genes">
+<span class="sig-prename descclassname"><span class="pre">metaboenrich.network.</span></span><span class="sig-name descname"><span class="pre">transport_genes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rules</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/metaboenrich/network.html#transport_genes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#metaboenrich.network.transport_genes" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="n">met_id</span><span class="p">:</span> <span class="p">{</span><span class="n">Ensembl</span> <span class="n">gene</span><span class="p">,</span> <span class="o">...</span><span class="p">}}</span> <span class="k">for</span> <span class="n">transporters</span><span class="o">.</span> <span class="n">Transport</span> <span class="n">reactions</span> <span class="n">have</span>
+<span class="n">the</span> <span class="n">same</span> <span class="n">metabolite</span> <span class="n">on</span> <span class="n">both</span> <span class="n">sides</span> <span class="n">once</span> <span class="n">compartments</span> <span class="n">are</span> <span class="n">merged</span><span class="p">,</span> <span class="n">so</span> <span class="n">they</span> <span class="n">are</span>
+<span class="ow">not</span> <span class="ow">in</span> <span class="n">the</span> <span class="n">graph</span><span class="p">;</span> <span class="n">this</span> <span class="n">keeps</span> <span class="n">their</span> <span class="n">genes</span> <span class="n">linked</span> <span class="n">to</span> <span class="n">what</span> <span class="n">they</span> <span class="n">carry</span><span class="o">.</span>
+<span class="n">Currency</span> <span class="n">metabolites</span> <span class="n">removed</span> <span class="n">everywhere</span> <span class="p">(</span><span class="n">H</span><span class="o">+</span><span class="p">,</span> <span class="n">Na</span><span class="o">+</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span> <span class="n">are</span> <span class="n">skipped</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="metaboenrich.network.build_graph">
+<span class="sig-prename descclassname"><span class="pre">metaboenrich.network.</span></span><span class="sig-name descname"><span class="pre">build_graph</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rules</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_reaction_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">20</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">drop_objective</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">atom_pairs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">drop_unmapped</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">drop_reactions</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">frozenset({})</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">merge</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">merge_names</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">merge_duplicates</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/metaboenrich/network.html#build_graph"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#metaboenrich.network.build_graph" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">atom_pairs</span><span class="p">:</span> <span class="n">optional</span> <span class="p">{</span><span class="n">reaction</span> <span class="nb">id</span><span class="p">:</span> <span class="p">[(</span><span class="n">substrate</span><span class="p">,</span> <span class="n">product</span><span class="p">,</span> <span class="n">n_carbons</span><span class="p">),</span> <span class="o">...</span><span class="p">]}</span>
+<span class="p">(</span><span class="n">see</span> <span class="n">metaboenrich</span><span class="o">.</span><span class="n">atoms</span><span class="p">)</span><span class="o">.</span> <span class="n">A</span> <span class="n">mapped</span> <span class="n">reaction</span> <span class="n">becomes</span> <span class="n">one</span> <span class="n">channel</span> <span class="n">node</span> <span class="n">per</span>
+<span class="n">carbon</span><span class="o">-</span><span class="n">sharing</span> <span class="n">pair</span> <span class="n">that</span> <span class="n">survives</span> <span class="n">the</span> <span class="n">currency</span> <span class="n">rules</span><span class="p">,</span> <span class="n">so</span> <span class="n">current</span> <span class="n">can</span> <span class="n">only</span>
+<span class="n">follow</span> <span class="n">carbon</span> <span class="n">skeletons</span> <span class="p">(</span><span class="n">glutamate</span> <span class="o">-&gt;</span> <span class="mi">2</span><span class="o">-</span><span class="n">oxoglutarate</span><span class="p">,</span> <span class="ow">not</span> <span class="n">glutamate</span> <span class="o">-&gt;</span>
+<span class="n">alanine</span><span class="p">,</span> <span class="ow">in</span> <span class="n">a</span> <span class="n">transaminase</span><span class="p">)</span><span class="o">.</span> <span class="n">A</span> <span class="n">mapped</span> <span class="n">reaction</span> <span class="n">left</span> <span class="k">with</span> <span class="n">no</span> <span class="n">pair</span> <span class="ow">is</span>
+<span class="n">dropped</span><span class="o">.</span> <span class="n">Unmapped</span> <span class="n">reactions</span> <span class="n">are</span> <span class="n">kept</span> <span class="n">whole</span> <span class="ow">and</span> <span class="n">listed</span> <span class="ow">in</span>
+<span class="n">graph</span><span class="o">.</span><span class="n">unmapped_reactions</span><span class="o">.</span> <span class="n">drop_reactions</span><span class="p">:</span> <span class="n">reaction</span> <span class="n">ids</span> <span class="n">left</span> <span class="n">out</span> <span class="n">entirely</span>
+<span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">g</span><span class="o">.</span> <span class="n">transporters</span><span class="p">,</span> <span class="n">see</span> <span class="n">metaboenrich</span><span class="o">.</span><span class="n">atoms</span><span class="o">.</span><span class="n">transport_reactions</span><span class="p">)</span><span class="o">.</span>
+<span class="n">merge</span> <span class="o">/</span> <span class="n">merge_names</span><span class="p">:</span> <span class="p">{</span><span class="n">met_id</span><span class="p">:</span> <span class="n">merged</span> <span class="nb">id</span><span class="p">}</span> <span class="ow">and</span> <span class="p">{</span><span class="n">merged</span> <span class="nb">id</span><span class="p">:</span> <span class="n">name</span><span class="p">};</span> <span class="n">merged</span>
+<span class="n">metabolites</span> <span class="n">become</span> <span class="n">one</span> <span class="n">node</span> <span class="p">(</span><span class="n">see</span> <span class="n">metaboenrich</span><span class="o">.</span><span class="n">atoms</span><span class="o">.</span><span class="n">acyl_coa_merge</span><span class="p">)</span><span class="o">.</span>
+<span class="n">Pools</span> <span class="n">are</span> <span class="n">checked</span> <span class="n">on</span> <span class="n">the</span> <span class="n">original</span> <span class="n">ids</span><span class="p">;</span> <span class="n">atom_pairs</span> <span class="ow">and</span> <span class="n">rules</span><span class="o">.</span><span class="n">edits</span> <span class="n">must</span>
+<span class="n">use</span> <span class="n">the</span> <span class="n">merged</span> <span class="n">ids</span><span class="o">.</span> <span class="n">merge_duplicates</span><span class="p">:</span> <span class="n">see</span> <span class="n">_merge_duplicate_reactions</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="gem.html" class="btn btn-neutral float-left" title="metaboenrich.gem: Human-GEM: SBML parser and pinned download" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="blend.html" class="btn btn-neutral float-right" title="metaboenrich.blend: Enzyme Function Score, steering and combination (–mode boost)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, The MetaboCatalyst team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+<div class="rst-versions mc-versions" data-toggle="rst-versions" role="note" aria-label="Versions" hidden>
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    <span class="mc-versions-label">MetaboCatalyst</span>
+    <span class="mc-versions-current">v: dev</span>
+    <span class="fa fa-caret-down"></span>
+  </span>
+  <div class="rst-other-versions">
+    <dl class="mc-versions-list">
+      <dt>Versions</dt>
+    </dl>
+    <dl>
+      <dt>On GitHub</dt>
+      <dd><a href="https://github.com/joreynajr/Metaboenrich-Currency-Gene-Predictor">Repository</a></dd>
+      <dd><a href="https://github.com/joreynajr/Metaboenrich-Currency-Gene-Predictor/issues">Issues</a></dd>
+    </dl>
+  </div>
+</div><script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

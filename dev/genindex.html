@@ -1,0 +1,787 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Index &mdash; MetaboCatalyst documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d75fae25" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/css/godot_like.css?v=5d4fd522" />
+
+  
+    <link rel="shortcut icon" href="_static/favicon.svg"/>
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=130a53a1"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=fecb921e"></script>
+      <script src="_static/design-tabs.js?v=f930bc37"></script>
+      <script src="_static/js/version_switcher.js?v=e8226c80"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="author" title="About these documents" href="about.html" />
+    <link rel="index" title="Index" href="#" />
+    <link rel="search" title="Search" href="search.html" />
+   
+  <meta name="docs-version" content="dev">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Open+Sans:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+  <script>
+    /* Apply the saved light/dark choice before the page paints, so there is no flash. */
+    (function () {
+      try {
+        var t = localStorage.getItem("mc-theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html">
+            
+              <img src="_static/logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Get Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="get_started/index.html">Get Started</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="get_started/installation.html">Installation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="get_started/installation.html#requirements">Requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="get_started/installation.html#install">Install</a></li>
+<li class="toctree-l3"><a class="reference internal" href="get_started/installation.html#what-is-included">What is included</a></li>
+<li class="toctree-l3"><a class="reference internal" href="get_started/installation.html#check-the-installation">Check the installation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="get_started/quickstart.html">Quick start</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="get_started/quickstart.html#run-the-bundled-example">Run the bundled example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="get_started/quickstart.html#run-your-own-comparison">Run your own comparison</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="user_guide/index.html">User Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/index.html#what-do-you-want-to-accomplish">What do you want to accomplish?</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="user_guide/input_daa_table.html">Input: the DAA table</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_guide/running.html">Running an analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_guide/how_it_works.html">How MetaboCatalyst ranks genes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_guide/modes.html">Other modes: current flow and the plain walk</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_guide/outputs.html">Outputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_guide/cytoscape.html">Viewing results in Cytoscape</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_guide/network.html">The network</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_guide/limitations.html">Known limitations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_guide/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_guide/versioning_and_upgrading.html">Versioning and upgrading</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Contributor Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="contributor_guide/index.html">Contributor Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="contributor_guide/dev_setup.html">Development setup</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="contributor_guide/dev_setup.html#repository-layout">Repository layout</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="contributor_guide/testing.html">Testing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="contributor_guide/testing.html#the-network-snapshot">The network snapshot</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="contributor_guide/writing_docs.html">Writing documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="contributor_guide/writing_docs.html#build-it-locally">Build it locally</a></li>
+<li class="toctree-l3"><a class="reference internal" href="contributor_guide/writing_docs.html#where-things-are">Where things are</a></li>
+<li class="toctree-l3"><a class="reference internal" href="contributor_guide/writing_docs.html#conventions">Conventions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="contributor_guide/writing_docs.html#how-publishing-works">How publishing works</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="contributor_guide/release_process.html">Release process</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Developer Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="developer_guide/index.html">Developer Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="developer_guide/cli.html">Command-line reference</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="developer_guide/cli.html#metaboenrich.__main__-build_parser-named-arguments">Named Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="developer_guide/python_usage.html">Running from Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="developer_guide/api/index.html">Python API</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="developer_guide/api/daa.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.daa</span></code>: DAA loading and identifier mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="developer_guide/api/gem.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.gem</span></code>: Human-GEM: SBML parser and pinned download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="developer_guide/api/network.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.network</span></code>: Network construction and currency rules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="developer_guide/api/blend.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.blend</span></code>: Enzyme Function Score, steering and combination (–mode boost)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="developer_guide/api/walk.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.walk</span></code>: Absorbing random walk</a></li>
+<li class="toctree-l3"><a class="reference internal" href="developer_guide/api/flow.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.flow</span></code>: Kirchhoff–Ohm current flow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="developer_guide/api/scoring.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.scoring</span></code>: Result tables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="developer_guide/api/cytoscape.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.cytoscape</span></code>: GraphML export for Cytoscape</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="developer_guide/data_files.html">Data files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="developer_guide/data_files.html#data-included-in-the-repository"><code class="docutils literal notranslate"><span class="pre">data/</span></code> (included in the repository)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="developer_guide/data_files.html#network-the-locked-role-based-network"><code class="docutils literal notranslate"><span class="pre">network/</span></code>: the locked role-based network</a></li>
+<li class="toctree-l3"><a class="reference internal" href="developer_guide/data_files.html#metaboenrich-reaction-edits-tsv-model-corrections"><code class="docutils literal notranslate"><span class="pre">metaboenrich/reaction_edits.tsv</span></code>: model corrections</a></li>
+<li class="toctree-l3"><a class="reference internal" href="developer_guide/data_files.html#currency-lists">Currency lists</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Project</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="roadmap.html">Roadmap</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="roadmap.html#next">Next</a></li>
+<li class="toctree-l2"><a class="reference internal" href="roadmap.html#later">Later</a></li>
+<li class="toctree-l2"><a class="reference internal" href="roadmap.html#completed">Completed</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="releases.html">Releases</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="releases.html#in-development">0.2.0 (in development)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="releases.html#id1">0.1.1 (2026-09-28)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="releases.html#id2">0.1.0 (2026-09-28)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="about.html">About Us</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="about.html#team">Team</a></li>
+<li class="toctree-l2"><a class="reference internal" href="about.html#how-to-cite">How to cite</a></li>
+<li class="toctree-l2"><a class="reference internal" href="about.html#license">License</a></li>
+<li class="toctree-l2"><a class="reference internal" href="about.html#contact">Contact</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">MetaboCatalyst</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Index</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/joreynajr/Metaboenrich-Currency-Gene-Predictor/blob/main/docs/source/genindex" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+<h1 id="index">Index</h1>
+
+<div class="genindex-jumpbox">
+ <a href="#A"><strong>A</strong></a>
+ | <a href="#B"><strong>B</strong></a>
+ | <a href="#C"><strong>C</strong></a>
+ | <a href="#D"><strong>D</strong></a>
+ | <a href="#E"><strong>E</strong></a>
+ | <a href="#F"><strong>F</strong></a>
+ | <a href="#G"><strong>G</strong></a>
+ | <a href="#H"><strong>H</strong></a>
+ | <a href="#I"><strong>I</strong></a>
+ | <a href="#K"><strong>K</strong></a>
+ | <a href="#L"><strong>L</strong></a>
+ | <a href="#M"><strong>M</strong></a>
+ | <a href="#N"><strong>N</strong></a>
+ | <a href="#P"><strong>P</strong></a>
+ | <a href="#Q"><strong>Q</strong></a>
+ | <a href="#R"><strong>R</strong></a>
+ | <a href="#S"><strong>S</strong></a>
+ | <a href="#T"><strong>T</strong></a>
+ | <a href="#U"><strong>U</strong></a>
+ | <a href="#V"><strong>V</strong></a>
+ | <a href="#W"><strong>W</strong></a>
+ | <a href="#X"><strong>X</strong></a>
+ 
+</div>
+<h2 id="A">A</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="developer_guide/api/walk.html#metaboenrich.walk.WalkPrep.absB_T">absB_T (metaboenrich.walk.WalkPrep attribute)</a>
+</li>
+      <li><a href="developer_guide/api/walk.html#metaboenrich.walk.WalkPrep.absorb">absorb (metaboenrich.walk.WalkPrep attribute)</a>
+</li>
+      <li><a href="developer_guide/api/walk.html#metaboenrich.walk.absorbing_walk">absorbing_walk() (in module metaboenrich.walk)</a>
+</li>
+      <li><a href="developer_guide/api/flow.html#metaboenrich.flow.FlowResult.accumulated">accumulated (metaboenrich.flow.FlowResult attribute)</a>
+</li>
+      <li><a href="developer_guide/api/walk.html#metaboenrich.walk.WalkPrep.ae">ae (metaboenrich.walk.WalkPrep attribute)</a>
+</li>
+      <li><a href="developer_guide/api/walk.html#metaboenrich.walk.WalkStates.arc_edge">arc_edge (metaboenrich.walk.WalkStates attribute)</a>
+</li>
+      <li><a href="developer_guide/api/walk.html#metaboenrich.walk.WalkStates.arc_sign">arc_sign (metaboenrich.walk.WalkStates attribute)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="developer_guide/api/walk.html#metaboenrich.walk.WalkStates.arc_u">arc_u (metaboenrich.walk.WalkStates attribute)</a>
+</li>
+      <li><a href="developer_guide/api/walk.html#metaboenrich.walk.WalkStates.arc_v">arc_v (metaboenrich.walk.WalkStates attribute)</a>
+</li>
+      <li><a href="developer_guide/api/network.html#metaboenrich.network.Graph.arcs">arcs (metaboenrich.network.Graph attribute)</a>
+</li>
+      <li><a href="developer_guide/api/walk.html#metaboenrich.walk.WalkStates.arrival">arrival (metaboenrich.walk.WalkStates attribute)</a>
+</li>
+      <li><a href="developer_guide/api/walk.html#metaboenrich.walk.WalkPrep.asg">asg (metaboenrich.walk.WalkPrep attribute)</a>
+</li>
+      <li><a href="developer_guide/api/walk.html#metaboenrich.walk.WalkPrep.au">au (metaboenrich.walk.WalkPrep attribute)</a>
+</li>
+      <li><a href="developer_guide/api/walk.html#metaboenrich.walk.WalkPrep.av">av (metaboenrich.walk.WalkPrep attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="B">B</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="developer_guide/api/gem.html#metaboenrich.gem.Reaction.backward">backward (metaboenrich.gem.Reaction attribute)</a>
+</li>
+      <li><a href="developer_guide/api/network.html#metaboenrich.network.Graph.base_reaction">base_reaction (metaboenrich.network.Graph attribute)</a>
+</li>
+      <li><a href="developer_guide/api/blend.html#metaboenrich.blend.block_x">block_x() (in module metaboenrich.blend)</a>
+</li>
+      <li><a href="developer_guide/api/blend.html#metaboenrich.blend.boost">boost() (in module metaboenrich.blend)</a>
+</li>
+      <li><a href="developer_guide/api/flow.html#metaboenrich.flow.FlowResult.bottleneck">bottleneck (metaboenrich.flow.FlowResult attribute)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="developer_guide/api/flow.html#metaboenrich.flow.FlowResult.bottleneck_frac">bottleneck_frac (metaboenrich.flow.FlowResult attribute)</a>
+</li>
+      <li><a href="developer_guide/api/flow.html#metaboenrich.flow.FlowResult.bottleneck_loo">bottleneck_loo (metaboenrich.flow.FlowResult attribute)</a>
+</li>
+      <li><a href="developer_guide/api/network.html#metaboenrich.network.build_graph">build_graph() (in module metaboenrich.network)</a>
+</li>
+      <li><a href="developer_guide/api/daa.html#metaboenrich.daa.build_lookup">build_lookup() (in module metaboenrich.daa)</a>
+</li>
+      <li><a href="developer_guide/api/daa.html#metaboenrich.daa.build_loose_index">build_loose_index() (in module metaboenrich.daa)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="C">C</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="developer_guide/api/network.html#metaboenrich.network.CurrencyRules.classify">classify() (metaboenrich.network.CurrencyRules method)</a>
+</li>
+      <li><a href="developer_guide/api/gem.html#metaboenrich.gem.Species.compartment">compartment (metaboenrich.gem.Species attribute)</a>
+</li>
+      <li><a href="developer_guide/api/network.html#metaboenrich.network.Graph.components">components() (metaboenrich.network.Graph method)</a>
+</li>
+      <li><a href="developer_guide/api/flow.html#metaboenrich.flow.FlowResult.conductivity">conductivity (metaboenrich.flow.FlowResult attribute)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="developer_guide/api/flow.html#metaboenrich.flow.FlowResult.conductivity_loo">conductivity_loo (metaboenrich.flow.FlowResult attribute)</a>
+</li>
+      <li><a href="developer_guide/api/network.html#metaboenrich.network.Graph.currency_audit">currency_audit (metaboenrich.network.Graph attribute)</a>
+</li>
+      <li><a href="developer_guide/api/network.html#metaboenrich.network.CurrencyRules">CurrencyRules (class in metaboenrich.network)</a>
+</li>
+      <li><a href="developer_guide/api/flow.html#metaboenrich.flow.current_flow">current_flow() (in module metaboenrich.flow)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="D">D</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="developer_guide/api/gem.html#metaboenrich.gem.download_human_gem">download_human_gem() (in module metaboenrich.gem)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="E">E</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="developer_guide/api/flow.html#metaboenrich.flow.FlowResult.edge_current">edge_current (metaboenrich.flow.FlowResult attribute)</a>
+</li>
+      <li><a href="developer_guide/api/flow.html#metaboenrich.flow.FlowResult.edge_max_current">edge_max_current (metaboenrich.flow.FlowResult attribute)</a>
+</li>
+      <li><a href="developer_guide/api/network.html#metaboenrich.network.Graph.edge_side">edge_side (metaboenrich.network.Graph attribute)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="developer_guide/api/network.html#metaboenrich.network.Graph.edges">edges (metaboenrich.network.Graph attribute)</a>
+</li>
+      <li><a href="developer_guide/api/network.html#metaboenrich.network.CurrencyRules.edits">edits (metaboenrich.network.CurrencyRules attribute)</a>
+</li>
+      <li><a href="developer_guide/api/flow.html#metaboenrich.flow.FlowResult.endpoint">endpoint (metaboenrich.flow.FlowResult attribute)</a>
+</li>
+      <li><a href="developer_guide/api/flow.html#metaboenrich.flow.FlowResult.excluded">excluded (metaboenrich.flow.FlowResult attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="F">F</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="developer_guide/api/network.html#metaboenrich.network.CurrencyRules.family_of">family_of (metaboenrich.network.CurrencyRules attribute)</a>
+</li>
+      <li><a href="developer_guide/api/flow.html#metaboenrich.flow.FlowResult">FlowResult (class in metaboenrich.flow)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="developer_guide/api/gem.html#metaboenrich.gem.Species.formula">formula (metaboenrich.gem.Species attribute)</a>
+</li>
+      <li><a href="developer_guide/api/network.html#metaboenrich.network.CurrencyRules.formulas">formulas (metaboenrich.network.CurrencyRules attribute)</a>
+</li>
+      <li><a href="developer_guide/api/gem.html#metaboenrich.gem.Reaction.forward">forward (metaboenrich.gem.Reaction attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="G">G</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="developer_guide/api/walk.html#metaboenrich.walk.WalkPrep.G">G (metaboenrich.walk.WalkPrep attribute)</a>
+</li>
+      <li><a href="developer_guide/api/blend.html#metaboenrich.blend.gene_block">gene_block() (in module metaboenrich.blend)</a>
+</li>
+      <li><a href="developer_guide/api/scoring.html#metaboenrich.scoring.gene_table">gene_table() (in module metaboenrich.scoring)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="developer_guide/api/gem.html#metaboenrich.gem.Model.genes">genes (metaboenrich.gem.Model attribute)</a>
+
+      <ul>
+        <li><a href="developer_guide/api/gem.html#metaboenrich.gem.Reaction.genes">(metaboenrich.gem.Reaction attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="developer_guide/api/blend.html#metaboenrich.blend.gof_x">gof_x() (in module metaboenrich.blend)</a>
+</li>
+      <li><a href="developer_guide/api/network.html#metaboenrich.network.Graph">Graph (class in metaboenrich.network)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="H">H</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="developer_guide/api/walk.html#metaboenrich.walk.WalkPrep.h">h (metaboenrich.walk.WalkPrep attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="I">I</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="developer_guide/api/gem.html#metaboenrich.gem.Model.id">id (metaboenrich.gem.Model attribute)</a>
+
+      <ul>
+        <li><a href="developer_guide/api/gem.html#metaboenrich.gem.Reaction.id">(metaboenrich.gem.Reaction attribute)</a>
+</li>
+        <li><a href="developer_guide/api/gem.html#metaboenrich.gem.Species.id">(metaboenrich.gem.Species attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="developer_guide/api/network.html#metaboenrich.network.CurrencyRules.in_family">in_family() (metaboenrich.network.CurrencyRules method)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="developer_guide/api/network.html#metaboenrich.network.Graph.incidence">incidence() (metaboenrich.network.Graph method)</a>
+</li>
+      <li><a href="developer_guide/api/network.html#metaboenrich.network.Graph.index">index (metaboenrich.network.Graph attribute)</a>
+</li>
+      <li><a href="developer_guide/api/gem.html#metaboenrich.gem.Reaction.is_objective">is_objective (metaboenrich.gem.Reaction attribute)</a>
+</li>
+      <li><a href="developer_guide/api/network.html#metaboenrich.network.Graph.is_reaction">is_reaction (metaboenrich.network.Graph attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="K">K</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="developer_guide/api/walk.html#metaboenrich.walk.WalkPrep.k_of">k_of (metaboenrich.walk.WalkPrep attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="L">L</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="developer_guide/api/walk.html#metaboenrich.walk.WalkPrep.leak">leak (metaboenrich.walk.WalkPrep attribute)</a>
+</li>
+      <li><a href="developer_guide/api/walk.html#metaboenrich.walk.WalkPrep.live_idx">live_idx (metaboenrich.walk.WalkPrep attribute)</a>
+</li>
+      <li><a href="developer_guide/api/daa.html#metaboenrich.daa.load_daa">load_daa() (in module metaboenrich.daa)</a>
+</li>
+      <li><a href="developer_guide/api/daa.html#metaboenrich.daa.load_name_bridge">load_name_bridge() (in module metaboenrich.daa)</a>
+</li>
+      <li><a href="developer_guide/api/network.html#metaboenrich.network.load_reaction_edits">load_reaction_edits() (in module metaboenrich.network)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="developer_guide/api/gem.html#metaboenrich.gem.load_sbml">load_sbml() (in module metaboenrich.gem)</a>
+</li>
+      <li><a href="developer_guide/api/gem.html#metaboenrich.gem.load_subsystems">load_subsystems() (in module metaboenrich.gem)</a>
+</li>
+      <li><a href="developer_guide/api/network.html#metaboenrich.network.CurrencyRules.loaded_core">loaded_core (metaboenrich.network.CurrencyRules attribute)</a>
+</li>
+      <li><a href="developer_guide/api/network.html#metaboenrich.network.CurrencyRules.loaded_tokens">loaded_tokens (metaboenrich.network.CurrencyRules attribute)</a>
+</li>
+      <li><a href="developer_guide/api/daa.html#metaboenrich.daa.loose_key">loose_key() (in module metaboenrich.daa)</a>
+</li>
+      <li><a href="developer_guide/api/walk.html#metaboenrich.walk.WalkPrep.lu">lu (metaboenrich.walk.WalkPrep attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="M">M</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="developer_guide/api/walk.html#metaboenrich.walk.WalkPrep.M">M (metaboenrich.walk.WalkPrep attribute)</a>
+</li>
+      <li><a href="developer_guide/api/daa.html#metaboenrich.daa.map_identifier">map_identifier() (in module metaboenrich.daa)</a>
+</li>
+      <li><a href="developer_guide/api/network.html#metaboenrich.network.CurrencyRules.members">members (metaboenrich.network.CurrencyRules attribute)</a>
+</li>
+      <li><a href="developer_guide/api/network.html#metaboenrich.network.Graph.merged_copies">merged_copies (metaboenrich.network.Graph attribute)</a>
+</li>
+      <li><a href="developer_guide/api/gem.html#metaboenrich.gem.Species.met_id">met_id (metaboenrich.gem.Species attribute)</a>
+</li>
+      <li>
+    metaboenrich.blend
+
+      <ul>
+        <li><a href="developer_guide/api/blend.html#module-metaboenrich.blend">module</a>
+</li>
+      </ul></li>
+      <li>
+    metaboenrich.cytoscape
+
+      <ul>
+        <li><a href="developer_guide/api/cytoscape.html#module-metaboenrich.cytoscape">module</a>
+</li>
+      </ul></li>
+      <li>
+    metaboenrich.daa
+
+      <ul>
+        <li><a href="developer_guide/api/daa.html#module-metaboenrich.daa">module</a>
+</li>
+      </ul></li>
+      <li>
+    metaboenrich.flow
+
+      <ul>
+        <li><a href="developer_guide/api/flow.html#module-metaboenrich.flow">module</a>
+</li>
+      </ul></li>
+      <li>
+    metaboenrich.gem
+
+      <ul>
+        <li><a href="developer_guide/api/gem.html#module-metaboenrich.gem">module</a>
+</li>
+      </ul></li>
+      <li>
+    metaboenrich.network
+
+      <ul>
+        <li><a href="developer_guide/api/network.html#module-metaboenrich.network">module</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li>
+    metaboenrich.scoring
+
+      <ul>
+        <li><a href="developer_guide/api/scoring.html#module-metaboenrich.scoring">module</a>
+</li>
+      </ul></li>
+      <li>
+    metaboenrich.walk
+
+      <ul>
+        <li><a href="developer_guide/api/walk.html#module-metaboenrich.walk">module</a>
+</li>
+      </ul></li>
+      <li><a href="developer_guide/api/network.html#metaboenrich.network.metabolite_degrees">metabolite_degrees() (in module metaboenrich.network)</a>
+</li>
+      <li><a href="developer_guide/api/gem.html#metaboenrich.gem.Model">Model (class in metaboenrich.gem)</a>
+</li>
+      <li>
+    module
+
+      <ul>
+        <li><a href="developer_guide/api/blend.html#module-metaboenrich.blend">metaboenrich.blend</a>
+</li>
+        <li><a href="developer_guide/api/cytoscape.html#module-metaboenrich.cytoscape">metaboenrich.cytoscape</a>
+</li>
+        <li><a href="developer_guide/api/daa.html#module-metaboenrich.daa">metaboenrich.daa</a>
+</li>
+        <li><a href="developer_guide/api/flow.html#module-metaboenrich.flow">metaboenrich.flow</a>
+</li>
+        <li><a href="developer_guide/api/gem.html#module-metaboenrich.gem">metaboenrich.gem</a>
+</li>
+        <li><a href="developer_guide/api/network.html#module-metaboenrich.network">metaboenrich.network</a>
+</li>
+        <li><a href="developer_guide/api/scoring.html#module-metaboenrich.scoring">metaboenrich.scoring</a>
+</li>
+        <li><a href="developer_guide/api/walk.html#module-metaboenrich.walk">metaboenrich.walk</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="N">N</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="developer_guide/api/network.html#metaboenrich.network.Graph.n">n (metaboenrich.network.Graph property)</a>
+</li>
+      <li><a href="developer_guide/api/walk.html#metaboenrich.walk.WalkStates.n_states">n_states (metaboenrich.walk.WalkStates attribute)</a>
+</li>
+      <li><a href="developer_guide/api/gem.html#metaboenrich.gem.Reaction.name">name (metaboenrich.gem.Reaction attribute)</a>
+
+      <ul>
+        <li><a href="developer_guide/api/gem.html#metaboenrich.gem.Species.name">(metaboenrich.gem.Species attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="developer_guide/api/daa.html#metaboenrich.daa.name_variants">name_variants() (in module metaboenrich.daa)</a>
+</li>
+      <li><a href="developer_guide/api/network.html#metaboenrich.network.CurrencyRules.names">names (metaboenrich.network.CurrencyRules attribute)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="developer_guide/api/flow.html#metaboenrich.flow.FlowResult.net_forward">net_forward (metaboenrich.flow.FlowResult attribute)</a>
+</li>
+      <li><a href="developer_guide/api/network.html#metaboenrich.network.Graph.no_pair_reactions">no_pair_reactions (metaboenrich.network.Graph attribute)</a>
+</li>
+      <li><a href="developer_guide/api/walk.html#metaboenrich.walk.WalkStates.node">node (metaboenrich.walk.WalkStates attribute)</a>
+</li>
+      <li><a href="developer_guide/api/network.html#metaboenrich.network.Graph.node_ids">node_ids (metaboenrich.network.Graph attribute)</a>
+</li>
+      <li><a href="developer_guide/api/network.html#metaboenrich.network.Graph.node_names">node_names (metaboenrich.network.Graph attribute)</a>
+</li>
+      <li><a href="developer_guide/api/scoring.html#metaboenrich.scoring.node_table">node_table() (in module metaboenrich.scoring)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="P">P</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="developer_guide/api/flow.html#metaboenrich.flow.FlowResult.pairs">pairs (metaboenrich.flow.FlowResult attribute)</a>
+</li>
+      <li><a href="developer_guide/api/network.html#metaboenrich.network.parse_formula">parse_formula() (in module metaboenrich.network)</a>
+</li>
+      <li><a href="developer_guide/api/scoring.html#metaboenrich.scoring.pathway_table">pathway_table() (in module metaboenrich.scoring)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="developer_guide/api/network.html#metaboenrich.network.CurrencyRules.pools">pools (metaboenrich.network.CurrencyRules attribute)</a>
+</li>
+      <li><a href="developer_guide/api/walk.html#metaboenrich.walk.WalkPrep.pos">pos (metaboenrich.walk.WalkPrep attribute)</a>
+</li>
+      <li><a href="developer_guide/api/walk.html#metaboenrich.walk.prepare_walk">prepare_walk() (in module metaboenrich.walk)</a>
+</li>
+      <li><a href="developer_guide/api/gem.html#metaboenrich.gem.Reaction.products">products (metaboenrich.gem.Reaction attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="Q">Q</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="developer_guide/api/walk.html#metaboenrich.walk.WalkPrep.q">q (metaboenrich.walk.WalkPrep attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="R">R</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="developer_guide/api/scoring.html#metaboenrich.scoring.rank_score">rank_score() (in module metaboenrich.scoring)</a>
+</li>
+      <li><a href="developer_guide/api/network.html#metaboenrich.network.Graph.reachable_from">reachable_from() (metaboenrich.network.Graph method)</a>
+</li>
+      <li><a href="developer_guide/api/gem.html#metaboenrich.gem.Reaction">Reaction (class in metaboenrich.gem)</a>
+</li>
+      <li><a href="developer_guide/api/blend.html#metaboenrich.blend.reaction_block">reaction_block() (in module metaboenrich.blend)</a>
+</li>
+      <li><a href="developer_guide/api/network.html#metaboenrich.network.Graph.reaction_genes">reaction_genes (metaboenrich.network.Graph attribute)</a>
+</li>
+      <li><a href="developer_guide/api/blend.html#metaboenrich.blend.reaction_sides">reaction_sides() (in module metaboenrich.blend)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="developer_guide/api/scoring.html#metaboenrich.scoring.reaction_table">reaction_table() (in module metaboenrich.scoring)</a>
+</li>
+      <li><a href="developer_guide/api/gem.html#metaboenrich.gem.Model.reactions">reactions (metaboenrich.gem.Model attribute)</a>
+</li>
+      <li><a href="developer_guide/api/network.html#metaboenrich.network.Graph.reactions_of">reactions_of() (metaboenrich.network.Graph method)</a>
+</li>
+      <li><a href="developer_guide/api/network.html#metaboenrich.network.CurrencyRules.removed">removed (metaboenrich.network.CurrencyRules attribute)</a>
+</li>
+      <li><a href="developer_guide/api/network.html#metaboenrich.network.resolve_currency">resolve_currency() (in module metaboenrich.network)</a>
+</li>
+      <li><a href="developer_guide/api/network.html#metaboenrich.network.Graph.reversible">reversible (metaboenrich.network.Graph attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="S">S</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="developer_guide/api/walk.html#metaboenrich.walk.WalkPrep.S_fwd">S_fwd (metaboenrich.walk.WalkPrep attribute)</a>
+</li>
+      <li><a href="developer_guide/api/flow.html#metaboenrich.flow.select_pairs">select_pairs() (in module metaboenrich.flow)</a>
+</li>
+      <li><a href="developer_guide/api/walk.html#metaboenrich.walk.WalkPrep.shortest">shortest (metaboenrich.walk.WalkPrep attribute)</a>
+</li>
+      <li><a href="developer_guide/api/blend.html#metaboenrich.blend.side_mean">side_mean() (in module metaboenrich.blend)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="developer_guide/api/gem.html#metaboenrich.gem.Species">Species (class in metaboenrich.gem)</a>
+</li>
+      <li><a href="developer_guide/api/gem.html#metaboenrich.gem.Model.species">species (metaboenrich.gem.Model attribute)</a>
+</li>
+      <li><a href="developer_guide/api/blend.html#metaboenrich.blend.steered_prep">steered_prep() (in module metaboenrich.blend)</a>
+</li>
+      <li><a href="developer_guide/api/gem.html#metaboenrich.gem.Reaction.substrates">substrates (metaboenrich.gem.Reaction attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="T">T</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="developer_guide/api/walk.html#metaboenrich.walk.WalkPrep.targets">targets (metaboenrich.walk.WalkPrep attribute)</a>
+</li>
+      <li><a href="developer_guide/api/walk.html#metaboenrich.walk.WalkPrep.tgt_states">tgt_states (metaboenrich.walk.WalkPrep attribute)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="developer_guide/api/network.html#metaboenrich.network.transport_genes">transport_genes() (in module metaboenrich.network)</a>
+</li>
+      <li><a href="developer_guide/api/scoring.html#metaboenrich.scoring.transporter_table">transporter_table() (in module metaboenrich.scoring)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="U">U</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="developer_guide/api/network.html#metaboenrich.network.Graph.unmapped_reactions">unmapped_reactions (metaboenrich.network.Graph attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="V">V</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="developer_guide/api/gem.html#metaboenrich.gem.Model.version">version (metaboenrich.gem.Model attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="W">W</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="developer_guide/api/flow.html#metaboenrich.flow.FlowResult.walk_info">walk_info (metaboenrich.flow.FlowResult attribute)</a>
+</li>
+      <li><a href="developer_guide/api/walk.html#metaboenrich.walk.walk_states">walk_states() (in module metaboenrich.walk)</a>
+</li>
+      <li><a href="developer_guide/api/walk.html#metaboenrich.walk.WalkPrep">WalkPrep (class in metaboenrich.walk)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="developer_guide/api/walk.html#metaboenrich.walk.WalkStates">WalkStates (class in metaboenrich.walk)</a>
+</li>
+      <li><a href="developer_guide/api/cytoscape.html#metaboenrich.cytoscape.write_graphml">write_graphml() (in module metaboenrich.cytoscape)</a>
+</li>
+      <li><a href="developer_guide/api/walk.html#metaboenrich.walk.WalkPrep.ws">ws (metaboenrich.walk.WalkPrep attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="X">X</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="developer_guide/api/gem.html#metaboenrich.gem.Species.xrefs">xrefs (metaboenrich.gem.Species attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, The MetaboCatalyst team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+<div class="rst-versions mc-versions" data-toggle="rst-versions" role="note" aria-label="Versions" hidden>
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    <span class="mc-versions-label">MetaboCatalyst</span>
+    <span class="mc-versions-current">v: dev</span>
+    <span class="fa fa-caret-down"></span>
+  </span>
+  <div class="rst-other-versions">
+    <dl class="mc-versions-list">
+      <dt>Versions</dt>
+    </dl>
+    <dl>
+      <dt>On GitHub</dt>
+      <dd><a href="https://github.com/joreynajr/Metaboenrich-Currency-Gene-Predictor">Repository</a></dd>
+      <dd><a href="https://github.com/joreynajr/Metaboenrich-Currency-Gene-Predictor/issues">Issues</a></dd>
+    </dl>
+  </div>
+</div><script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

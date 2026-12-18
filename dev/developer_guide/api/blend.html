@@ -1,0 +1,360 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>metaboenrich.blend: Enzyme Function Score, steering and combination (–mode boost) &mdash; MetaboCatalyst documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/godot_like.css?v=5d4fd522" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.svg"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=130a53a1"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=fecb921e"></script>
+      <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+      <script src="../../_static/js/version_switcher.js?v=e8226c80"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="author" title="About these documents" href="../../about.html" />
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="metaboenrich.walk: Absorbing random walk" href="walk.html" />
+    <link rel="prev" title="metaboenrich.network: Network construction and currency rules" href="network.html" />
+   
+  <meta name="docs-version" content="dev">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Open+Sans:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+  <script>
+    /* Apply the saved light/dark choice before the page paints, so there is no flash. */
+    (function () {
+      try {
+        var t = localStorage.getItem("mc-theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html">
+            
+              <img src="../../_static/logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Get Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../get_started/index.html">Get Started</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/installation.html">Installation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../get_started/installation.html#requirements">Requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../get_started/installation.html#install">Install</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../get_started/installation.html#what-is-included">What is included</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../get_started/installation.html#check-the-installation">Check the installation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/quickstart.html">Quick start</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../get_started/quickstart.html#run-the-bundled-example">Run the bundled example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../get_started/quickstart.html#run-your-own-comparison">Run your own comparison</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../user_guide/index.html">User Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../user_guide/index.html#what-do-you-want-to-accomplish">What do you want to accomplish?</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/input_daa_table.html">Input: the DAA table</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/running.html">Running an analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/how_it_works.html">How MetaboCatalyst ranks genes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/modes.html">Other modes: current flow and the plain walk</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/outputs.html">Outputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/cytoscape.html">Viewing results in Cytoscape</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/network.html">The network</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/limitations.html">Known limitations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user_guide/versioning_and_upgrading.html">Versioning and upgrading</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Contributor Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contributor_guide/index.html">Contributor Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../contributor_guide/dev_setup.html">Development setup</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../contributor_guide/dev_setup.html#repository-layout">Repository layout</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../contributor_guide/testing.html">Testing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../contributor_guide/testing.html#the-network-snapshot">The network snapshot</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../contributor_guide/writing_docs.html">Writing documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../contributor_guide/writing_docs.html#build-it-locally">Build it locally</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../contributor_guide/writing_docs.html#where-things-are">Where things are</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../contributor_guide/writing_docs.html#conventions">Conventions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../contributor_guide/writing_docs.html#how-publishing-works">How publishing works</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../contributor_guide/release_process.html">Release process</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Developer Guide</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Developer Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../cli.html">Command-line reference</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../cli.html#metaboenrich.__main__-build_parser-named-arguments">Named Arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../python_usage.html">Running from Python</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Python API</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="daa.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.daa</span></code>: DAA loading and identifier mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gem.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.gem</span></code>: Human-GEM: SBML parser and pinned download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="network.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.network</span></code>: Network construction and currency rules</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#"><code class="docutils literal notranslate"><span class="pre">metaboenrich.blend</span></code>: Enzyme Function Score, steering and combination (–mode boost)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="walk.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.walk</span></code>: Absorbing random walk</a></li>
+<li class="toctree-l3"><a class="reference internal" href="flow.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.flow</span></code>: Kirchhoff–Ohm current flow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scoring.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.scoring</span></code>: Result tables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cytoscape.html"><code class="docutils literal notranslate"><span class="pre">metaboenrich.cytoscape</span></code>: GraphML export for Cytoscape</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../data_files.html">Data files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../data_files.html#data-included-in-the-repository"><code class="docutils literal notranslate"><span class="pre">data/</span></code> (included in the repository)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../data_files.html#network-the-locked-role-based-network"><code class="docutils literal notranslate"><span class="pre">network/</span></code>: the locked role-based network</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../data_files.html#metaboenrich-reaction-edits-tsv-model-corrections"><code class="docutils literal notranslate"><span class="pre">metaboenrich/reaction_edits.tsv</span></code>: model corrections</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../data_files.html#currency-lists">Currency lists</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Project</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../roadmap.html">Roadmap</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../roadmap.html#next">Next</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../roadmap.html#later">Later</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../roadmap.html#completed">Completed</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../releases.html">Releases</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../releases.html#in-development">0.2.0 (in development)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../releases.html#id1">0.1.1 (2026-09-28)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../releases.html#id2">0.1.0 (2026-09-28)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../about.html">About Us</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../about.html#team">Team</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../about.html#how-to-cite">How to cite</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../about.html#license">License</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../about.html#contact">Contact</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">MetaboCatalyst</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Developer Guide</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Python API</a></li>
+      <li class="breadcrumb-item active"><code class="docutils literal notranslate"><span class="pre">metaboenrich.blend</span></code>: Enzyme Function Score, steering and combination (–mode boost)</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/joreynajr/Metaboenrich-Currency-Gene-Predictor/blob/main/docs/source/developer_guide/api/blend.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-metaboenrich.blend">
+<span id="metaboenrich-blend-enzyme-function-score-steering-and-combination-mode-boost"></span><h1><code class="docutils literal notranslate"><span class="pre">metaboenrich.blend</span></code>: Enzyme Function Score, steering and combination (–mode boost)<a class="headerlink" href="#module-metaboenrich.blend" title="Link to this heading"></a></h1>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Block</span> <span class="n">score</span> <span class="ow">and</span> <span class="n">boost</span><span class="p">:</span> <span class="n">local</span> <span class="n">evidence</span> <span class="n">folded</span> <span class="n">into</span> <span class="n">the</span> <span class="n">walk</span><span class="s1">'s gene ranking (D44).</span>
+
+<span class="n">Block</span> <span class="n">score</span> <span class="p">(</span><span class="n">D38</span> <span class="n">N1</span><span class="p">)</span><span class="o">.</span> <span class="n">Each</span> <span class="n">significant</span> <span class="n">metabolite</span> <span class="n">gets</span> <span class="n">x</span> <span class="o">=</span> <span class="o">+|</span><span class="n">log2FC</span><span class="o">|</span> <span class="k">if</span> <span class="n">it</span> <span class="n">increased</span> <span class="ow">and</span> <span class="o">-|</span><span class="n">log2FC</span><span class="o">|</span> <span class="k">if</span> <span class="n">it</span>
+<span class="n">decreased</span><span class="p">;</span> <span class="n">every</span> <span class="n">other</span> <span class="n">metabolite</span> <span class="mf">0.</span> <span class="n">A</span> <span class="n">reaction</span> <span class="n">node</span> <span class="n">scores</span>
+
+    <span class="n">block</span><span class="p">(</span><span class="n">r</span><span class="p">)</span> <span class="o">=</span> <span class="n">mean</span> <span class="n">x</span> <span class="n">over</span> <span class="n">its</span> <span class="n">measured</span> <span class="n">substrates</span> <span class="o">-</span> <span class="n">mean</span> <span class="n">x</span> <span class="n">over</span> <span class="n">its</span> <span class="n">measured</span> <span class="n">products</span>
+
+<span class="p">(</span><span class="n">D46</span><span class="p">:</span> <span class="n">a</span> <span class="n">mean</span><span class="p">,</span> <span class="ow">not</span> <span class="n">a</span> <span class="nb">sum</span><span class="p">,</span> <span class="n">so</span> <span class="n">a</span> <span class="n">reaction</span> <span class="k">with</span> <span class="n">several</span> <span class="n">products</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">scored</span> <span class="n">up</span> <span class="k">for</span> <span class="n">the</span> <span class="n">count</span><span class="p">;</span> <span class="n">an</span> <span class="n">unmeasured</span>
+<span class="n">metabolite</span> <span class="ow">is</span> <span class="n">left</span> <span class="n">out</span> <span class="n">rather</span> <span class="n">than</span> <span class="n">counted</span> <span class="k">as</span> <span class="n">unchanged</span><span class="p">;</span> <span class="n">a</span> <span class="n">side</span> <span class="k">with</span> <span class="n">nothing</span> <span class="n">measured</span> <span class="n">counts</span> <span class="mi">0</span><span class="p">),</span> <span class="k">with</span> <span class="n">substrates</span> <span class="ow">and</span> <span class="n">products</span> <span class="n">read</span> <span class="ow">in</span> <span class="n">the</span> <span class="n">direction</span> <span class="n">the</span> <span class="n">network</span> <span class="n">allows</span> <span class="p">(</span><span class="n">a</span> <span class="n">backward</span><span class="o">-</span><span class="n">only</span> <span class="n">reaction</span> <span class="n">swaps</span> <span class="n">them</span><span class="p">);</span>
+<span class="n">a</span> <span class="n">reversible</span> <span class="n">reaction</span> <span class="n">takes</span> <span class="o">|</span><span class="n">block</span><span class="p">(</span><span class="n">r</span><span class="p">)</span><span class="o">|.</span> <span class="n">A</span> <span class="n">positive</span> <span class="n">score</span> <span class="ow">is</span> <span class="n">the</span> <span class="n">footprint</span> <span class="n">of</span> <span class="n">a</span> <span class="n">block</span> <span class="n">at</span> <span class="n">r</span><span class="p">:</span> <span class="n">substrate</span> <span class="n">up</span> <span class="ow">and</span><span class="o">/</span><span class="ow">or</span>
+<span class="n">product</span> <span class="n">down</span><span class="o">.</span> <span class="n">A</span> <span class="n">gene</span> <span class="n">takes</span> <span class="n">its</span> <span class="n">best</span> <span class="n">reaction</span><span class="p">;</span> <span class="n">genes</span> <span class="k">with</span> <span class="n">no</span> <span class="n">positive</span> <span class="n">reaction</span> <span class="n">score</span> <span class="mf">0.</span>
+
+<span class="n">Boost</span><span class="o">.</span> <span class="n">With</span> <span class="n">the</span> <span class="n">walk</span><span class="s1">'s gene ranks over a gene universe of n genes (unscored genes tied at the bottom),</span>
+
+    <span class="n">position</span><span class="p">(</span><span class="n">g</span><span class="p">)</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="p">(</span><span class="n">walk</span> <span class="n">rank</span><span class="p">(</span><span class="n">g</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">n</span>
+    <span class="n">boost</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>    <span class="o">=</span> <span class="n">position</span><span class="p">(</span><span class="n">g</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">lam</span> <span class="o">*</span> <span class="n">block</span><span class="p">(</span><span class="n">g</span><span class="p">)),</span>   <span class="n">lam</span> <span class="o">=</span> <span class="mf">0.3</span>
+
+<span class="ow">and</span> <span class="n">genes</span> <span class="n">are</span> <span class="n">ranked</span> <span class="n">by</span> <span class="n">boost</span><span class="p">,</span> <span class="n">highest</span> <span class="n">first</span><span class="o">.</span> <span class="n">Block</span> <span class="n">evidence</span> <span class="n">only</span> <span class="n">lifts</span> <span class="n">a</span> <span class="n">gene</span><span class="p">;</span> <span class="n">a</span> <span class="n">gene</span> <span class="k">with</span> <span class="n">evidence</span> <span class="n">on</span> <span class="n">both</span>
+<span class="n">the</span> <span class="n">walk</span> <span class="ow">and</span> <span class="n">its</span> <span class="n">own</span> <span class="n">reaction</span> <span class="n">rises</span> <span class="n">above</span> <span class="n">genes</span> <span class="k">with</span> <span class="n">only</span> <span class="n">one</span><span class="o">.</span>
+
+<span class="n">Avoid</span> <span class="n">steering</span> <span class="p">(</span><span class="n">under</span> <span class="n">test</span><span class="p">,</span> <span class="n">after</span> <span class="n">D44</span><span class="p">)</span><span class="o">.</span> <span class="n">Before</span> <span class="n">the</span> <span class="n">walk</span><span class="p">,</span> <span class="n">the</span> <span class="n">block</span> <span class="n">score</span> <span class="n">also</span> <span class="n">steers</span> <span class="n">walkers</span><span class="p">:</span> <span class="n">at</span> <span class="n">a</span> <span class="n">metabolite</span> <span class="n">a</span>
+<span class="n">walker</span> <span class="n">picks</span> <span class="n">the</span> <span class="nb">next</span> <span class="n">reaction</span> <span class="n">direction</span> <span class="k">with</span> <span class="n">weight</span> <span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">beta</span> <span class="o">*</span> <span class="n">block</span> <span class="n">score</span> <span class="n">of</span> <span class="n">that</span> <span class="n">direction</span><span class="p">),</span> <span class="n">so</span> <span class="n">a</span> <span class="n">blocked</span>
+<span class="n">reaction</span> <span class="n">passes</span> <span class="n">fewer</span> <span class="n">walkers</span><span class="o">.</span> <span class="n">beta</span> <span class="o">=</span> <span class="mi">0</span> <span class="ow">is</span> <span class="n">the</span> <span class="n">plain</span> <span class="n">walk</span><span class="o">.</span> <span class="n">Default</span> <span class="n">AVOID_BETA</span> <span class="o">=</span> <span class="mi">2</span><span class="p">:</span> <span class="k">with</span> <span class="n">the</span> <span class="n">boost</span><span class="p">,</span> <span class="n">top</span><span class="o">-</span><span class="mi">1</span> <span class="n">hits</span>
+<span class="n">rise</span> <span class="kn">from</span><span class="w"> </span><span class="mi">7</span> <span class="n">to</span> <span class="mi">9</span><span class="o">-</span><span class="mi">10</span> <span class="k">for</span> <span class="nb">any</span> <span class="n">beta</span> <span class="kn">from</span><span class="w"> </span><span class="mi">2</span> <span class="n">to</span> <span class="mi">10</span> <span class="ow">and</span> <span class="n">the</span> <span class="n">top</span> <span class="mi">10</span> <span class="ow">is</span> <span class="n">flat</span> <span class="p">(</span><span class="mi">19</span><span class="o">-</span><span class="mi">21</span><span class="p">);</span> <span class="mi">2</span> <span class="ow">is</span> <span class="n">the</span> <span class="n">smallest</span> <span class="n">value</span> <span class="n">giving</span> <span class="n">the</span>
+<span class="n">full</span> <span class="n">effect</span> <span class="p">(</span><span class="n">tools</span><span class="o">/</span><span class="n">beta_high</span><span class="o">.</span><span class="n">py</span><span class="p">)</span><span class="o">.</span> <span class="n">Not</span> <span class="n">a</span> <span class="n">sharply</span> <span class="n">determined</span> <span class="n">parameter</span><span class="o">.</span>
+
+<span class="n">Polarity</span><span class="o">.</span> <span class="n">Loss</span> <span class="n">of</span> <span class="n">function</span> <span class="p">(</span><span class="n">LoF</span><span class="p">),</span> <span class="n">the</span> <span class="n">main</span> <span class="nb">list</span><span class="p">:</span> <span class="n">sources</span> <span class="o">=</span> <span class="n">increased</span><span class="p">,</span> <span class="n">block</span> <span class="o">=</span> <span class="n">substrate</span> <span class="n">up</span> <span class="o">/</span> <span class="n">product</span> <span class="n">down</span><span class="o">.</span>
+<span class="n">Gain</span> <span class="n">of</span> <span class="n">function</span> <span class="p">(</span><span class="n">GoF</span><span class="p">),</span> <span class="n">the</span> <span class="n">mirror</span> <span class="nb">list</span><span class="p">:</span> <span class="n">sources</span> <span class="o">=</span> <span class="n">decreased</span><span class="p">,</span> <span class="n">x</span> <span class="n">negated</span> <span class="p">(</span><span class="n">block</span> <span class="o">=</span> <span class="n">product</span> <span class="n">up</span> <span class="o">/</span> <span class="n">substrate</span> <span class="n">down</span><span class="p">),</span>
+<span class="n">steering</span> <span class="ow">and</span> <span class="n">boost</span> <span class="n">the</span> <span class="n">same</span><span class="o">.</span> <span class="n">The</span> <span class="n">GoF</span> <span class="nb">list</span> <span class="ow">is</span> <span class="n">built</span> <span class="ow">in</span> <span class="n">but</span> <span class="ow">not</span> <span class="n">yet</span> <span class="n">evaluated</span> <span class="p">(</span><span class="n">only</span> <span class="mi">3</span> <span class="n">gain</span><span class="o">-</span><span class="n">of</span><span class="o">-</span><span class="n">function</span> <span class="n">studies</span><span class="p">)</span><span class="o">.</span>
+</pre></div>
+</div>
+<dl class="py function">
+<dt class="sig sig-object py" id="metaboenrich.blend.reaction_sides">
+<span class="sig-prename descclassname"><span class="pre">metaboenrich.blend.</span></span><span class="sig-name descname"><span class="pre">reaction_sides</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">graph</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/metaboenrich/blend.html#reaction_sides"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#metaboenrich.blend.reaction_sides" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Per</span> <span class="n">reaction</span> <span class="n">node</span><span class="p">:</span> <span class="p">(</span><span class="n">substrates</span><span class="p">,</span> <span class="n">products</span><span class="p">,</span> <span class="n">reversible</span><span class="p">)</span> <span class="ow">in</span> <span class="n">the</span> <span class="n">direction</span> <span class="n">the</span> <span class="n">network</span> <span class="n">allows</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="metaboenrich.blend.block_x">
+<span class="sig-prename descclassname"><span class="pre">metaboenrich.blend.</span></span><span class="sig-name descname"><span class="pre">block_x</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sources</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">targets</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">phi</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sources_are</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'increased'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/metaboenrich/blend.html#block_x"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#metaboenrich.blend.block_x" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">x</span> <span class="n">per</span> <span class="n">metabolite</span> <span class="n">node</span><span class="p">:</span> <span class="o">+|</span><span class="n">log2FC</span><span class="o">|</span> <span class="k">for</span> <span class="n">an</span> <span class="n">increase</span><span class="p">,</span> <span class="o">-|</span><span class="n">log2FC</span><span class="o">|</span> <span class="k">for</span> <span class="n">a</span> <span class="n">decrease</span><span class="o">.</span> <span class="n">phi</span><span class="p">:</span> <span class="p">{</span><span class="n">node</span><span class="p">:</span> <span class="o">|</span><span class="n">log2FC</span><span class="o">|</span><span class="p">}</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="metaboenrich.blend.gof_x">
+<span class="sig-prename descclassname"><span class="pre">metaboenrich.blend.</span></span><span class="sig-name descname"><span class="pre">gof_x</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/metaboenrich/blend.html#gof_x"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#metaboenrich.blend.gof_x" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Gain</span><span class="o">-</span><span class="n">of</span><span class="o">-</span><span class="n">function</span> <span class="n">polarity</span><span class="p">:</span> <span class="n">x</span> <span class="n">negated</span><span class="p">,</span> <span class="n">so</span> <span class="n">the</span> <span class="n">block</span> <span class="n">score</span> <span class="n">reads</span> <span class="n">product</span> <span class="n">up</span> <span class="o">/</span> <span class="n">substrate</span> <span class="n">down</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="metaboenrich.blend.side_mean">
+<span class="sig-prename descclassname"><span class="pre">metaboenrich.blend.</span></span><span class="sig-name descname"><span class="pre">side_mean</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mets</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">measured</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/metaboenrich/blend.html#side_mean"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#metaboenrich.blend.side_mean" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>Mean block value over the measured metabolites in `mets` (0 if none is measured).
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="metaboenrich.blend.steered_prep">
+<span class="sig-prename descclassname"><span class="pre">metaboenrich.blend.</span></span><span class="sig-name descname"><span class="pre">steered_prep</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">graph</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">targets</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beta</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ws</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">measured</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/metaboenrich/blend.html#steered_prep"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#metaboenrich.blend.steered_prep" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>prepare_walk for full absorption at `targets`, with a walker's choice of reaction direction at a metabolite
+weighted by exp(-beta * block score of that direction) (mean x of the side entered minus mean x of the side left,
+over measured metabolites; clipped at +-10). measured: measured metabolite nodes (default: those with a value).
+Pass the result to absorbing_walk(..., prep=...) with the same targets (or ground, when the ground absorbs).
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="metaboenrich.blend.reaction_block">
+<span class="sig-prename descclassname"><span class="pre">metaboenrich.blend.</span></span><span class="sig-name descname"><span class="pre">reaction_block</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sides</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">measured</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/metaboenrich/blend.html#reaction_block"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#metaboenrich.blend.reaction_block" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="n">reaction</span> <span class="n">node</span><span class="p">:</span> <span class="n">block</span> <span class="n">score</span><span class="p">}</span> <span class="k">for</span> <span class="n">every</span> <span class="n">reaction</span> <span class="n">node</span> <span class="k">with</span> <span class="n">a</span> <span class="n">positive</span> <span class="n">score</span><span class="o">.</span>
+<span class="n">measured</span><span class="p">:</span> <span class="n">measured</span> <span class="n">metabolite</span> <span class="n">nodes</span> <span class="p">(</span><span class="n">default</span><span class="p">:</span> <span class="n">those</span> <span class="k">with</span> <span class="n">a</span> <span class="n">block</span> <span class="n">value</span><span class="p">)</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="metaboenrich.blend.gene_block">
+<span class="sig-prename descclassname"><span class="pre">metaboenrich.blend.</span></span><span class="sig-name descname"><span class="pre">gene_block</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sides</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">graph</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">universe</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">measured</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/metaboenrich/blend.html#gene_block"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#metaboenrich.blend.gene_block" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>pd.Series over `universe`: each gene's best reaction block score (0 if none).
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="metaboenrich.blend.boost">
+<span class="sig-prename descclassname"><span class="pre">metaboenrich.blend.</span></span><span class="sig-name descname"><span class="pre">boost</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">walk_rank</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">block</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lam</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.3</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/metaboenrich/blend.html#boost"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#metaboenrich.blend.boost" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Boost</span> <span class="n">scores</span> <span class="ow">and</span> <span class="n">ranks</span><span class="o">.</span> <span class="n">walk_rank</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span> <span class="n">of</span> <span class="n">the</span> <span class="n">walk</span><span class="s1">'s gene ranks over the universe (1 = best,</span>
+<span class="n">unscored</span> <span class="n">genes</span> <span class="n">tied</span> <span class="n">at</span> <span class="n">the</span> <span class="n">bottom</span><span class="p">);</span> <span class="n">block</span><span class="p">:</span> <span class="n">gene</span> <span class="n">block</span> <span class="n">scores</span> <span class="n">on</span> <span class="n">the</span> <span class="n">same</span> <span class="n">index</span><span class="o">.</span>
+<span class="n">Returns</span> <span class="n">a</span> <span class="n">DataFrame</span> <span class="k">with</span> <span class="n">position</span><span class="p">,</span> <span class="n">block</span> <span class="n">score</span><span class="p">,</span> <span class="n">boost</span> <span class="n">score</span> <span class="ow">and</span> <span class="n">boost</span> <span class="n">rank</span> <span class="p">(</span><span class="mi">1</span> <span class="o">=</span> <span class="n">best</span><span class="p">,</span> <span class="n">ties</span> <span class="n">averaged</span><span class="p">)</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="network.html" class="btn btn-neutral float-left" title="metaboenrich.network: Network construction and currency rules" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="walk.html" class="btn btn-neutral float-right" title="metaboenrich.walk: Absorbing random walk" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, The MetaboCatalyst team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+<div class="rst-versions mc-versions" data-toggle="rst-versions" role="note" aria-label="Versions" hidden>
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    <span class="mc-versions-label">MetaboCatalyst</span>
+    <span class="mc-versions-current">v: dev</span>
+    <span class="fa fa-caret-down"></span>
+  </span>
+  <div class="rst-other-versions">
+    <dl class="mc-versions-list">
+      <dt>Versions</dt>
+    </dl>
+    <dl>
+      <dt>On GitHub</dt>
+      <dd><a href="https://github.com/joreynajr/Metaboenrich-Currency-Gene-Predictor">Repository</a></dd>
+      <dd><a href="https://github.com/joreynajr/Metaboenrich-Currency-Gene-Predictor/issues">Issues</a></dd>
+    </dl>
+  </div>
+</div><script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
